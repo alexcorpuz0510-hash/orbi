@@ -863,14 +863,15 @@ function weekBars(ws,by){const sp=[],seen={};
   out+=`<span class="cbar${s.x.paid||s.x.got?' done':''}${s.cs?' cs':''}${s.ce?' ce':''}" style="grid-column:${s.c+1}/span ${s.n};grid-row:${l+2};--c:${COL[s.x.mod]}">${esc(s.x.title)}</span>`});
  Object.keys(more).forEach(j=>{out+=`<span class="cmore" style="grid-column:${+j+1};grid-row:${MAX+2}">+${more[j]} more</span>`});return out}
 let calTab='month',calF='all';
-function vClasses(){const L=P.classes||[];const nx=nextClass();const td=today().getDay();
- const head=`<div class="calhd" style="margin-bottom:14px"><div class="seg" style="margin:0"><button data-caltab="month">Month</button><button data-caltab="classes" class="on">Classes</button></div></div>`;
+function clsBlock(){return vClasses(true)}
+function vClasses(noHead){const L=P.classes||[];const nx=nextClass();const td=today().getDay();
+ const head='';
  if(!L.length)return head+`<div class="sec"><h2>Class schedule</h2><button class="btn" data-new="classes">+ Class</button></div><div class="empty">Add your subjects, days and times. Orbi will ring and remind you before each class.</div>`;
  const card=nx?`<div class="nxc" style="--cc:${clsCol(nx.o)}"><small>${days(nx.d)===0?'Next class':'Next class · '+DOWL[nx.d.getDay()]}</small><b>${esc(nx.o.name)}</b><span>${clsSub(nx.o)}</span><em>${relMin(nx.st-new Date())}</em></div>`:'';
  const order=[1,2,3,4,5,6,0].filter(i=>L.some(o=>(o.days||[]).map(Number).includes(i)));
  const col=i=>{const its=L.filter(o=>(o.days||[]).map(Number).includes(i)).sort((a,b)=>(hm(a.time)||0)-(hm(b.time)||0));return `<div class="tcol${i===td?' tdy':''}"><h4>${DOWL[i]}${i===td?' <span>Today</span>':''}</h4>${its.map(o=>`<button class="tcl" data-open="classes|${esc(o.id)}" style="--cc:${clsCol(o)}"><b>${esc(o.name)}</b><small>${esc(clsWhen(o))}</small>${o.section||o.room?`<small>${esc([o.section,o.room].filter(Boolean).join(' · '))}</small>`:''}${leadMin(o.remind)>=0?'<i aria-label="Reminder on">🔔</i>':''}</button>`).join('')}</div>`};
- return head+card+`<div class="sec"><h2>Weekly schedule</h2><button class="btn" data-new="classes">+ Class</button></div><div class="ttable">${order.map(col).join('')}</div><p class="note">Reminders ring while Orbi is open. Tap a class to edit it.</p>`}
-function vCal(){if(calTab==='classes')return vClasses();
+ return head+`<div class="sec" style="margin-top:22px"><h2>Weekly schedule</h2><button class="btn" data-new="classes">+ Class</button></div>${card}<div class="ttable">${order.map(col).join('')}</div><p class="note">Reminders ring while Orbi is open. Tap a class to edit it.</p>`}
+function vCal(){
  const y=calM.getFullYear(),m=calM.getMonth();const first=new Date(y,m,1);const start=addDays(first,-first.getDay());const end=addDays(start,41);
  const all=calF==='cls'?(()=>{const o=[];for(let i=0;i<42;i++){const d=addDays(start,i);classesOn(d).forEach(c=>o.push({mod:'cls',title:c.name,c:'classes',id:c.id,d,ds:ymd(d)}))}return o})():occ(start,end).filter(x=>calF==='all'||x.mod===calF);const by={};all.forEach(x=>(by[x.ds]=by[x.ds]||[]).push(x));
  const td=ymd(today());let cells='';
@@ -880,11 +881,11 @@ function vCal(){if(calTab==='classes')return vClasses();
   if(i%7===6){cells+=weekBars(addDays(d,-6),by)+'</div>'}}
  const sd=parse(sel);const items=by[sel]||[];const dcls=calF==='all'||calF==='cls'?classesOn(sd):[];
  const isNow=calM.getFullYear()===today().getFullYear()&&calM.getMonth()===today().getMonth()&&sel===td;
- return `<div class="calhd"><div class="seg" style="margin:0"><button data-caltab="month" class="on">Month</button><button data-caltab="classes">Classes</button></div><div class="cflt" role="group" aria-label="Show">${[['all','All','var(--acc)'],['cal','Events','var(--cal)'],['fin','Due dates','var(--fin)'],['doc','Documents','var(--doc)'],['cls','Classes','#22c3e6']].map(([k,l,c])=>`<button data-cf="${k}" class="${calF===k?'on':''}" style="--c:${c}" aria-pressed="${calF===k}">${k==='all'?'':'<i></i>'}${l}</button>`).join('')}</div></div><div class="mnav cln"><h2>${calM.toLocaleDateString('en-PH',{month:'long'})} <span>${calM.getFullYear()}</span></h2><div class="mbt">${isNow?'':'<button data-ctoday class="tdy">Today</button>'}<button data-cm="-1" aria-label="Previous month">‹</button><button data-cm="1" aria-label="Next month">›</button></div></div>
+ return `<div class="calhd"><div class="cflt" role="group" aria-label="Show">${[['all','All','var(--acc)'],['cal','Events','var(--cal)'],['fin','Due dates','var(--fin)'],['doc','Documents','var(--doc)'],['cls','Classes','#22c3e6']].map(([k,l,c])=>`<button data-cf="${k}" class="${calF===k?'on':''}" style="--c:${c}" aria-pressed="${calF===k}">${k==='all'?'':'<i></i>'}${l}</button>`).join('')}</div></div><div class="mnav cln"><h2>${calM.toLocaleDateString('en-PH',{month:'long'})} <span>${calM.getFullYear()}</span></h2><div class="mbt">${isNow?'':'<button data-ctoday class="tdy">Today</button>'}<button data-cm="-1" aria-label="Previous month">‹</button><button data-cm="1" aria-label="Next month">›</button></div></div>
  <div class="grid dowr">${['S','M','T','W','T','F','S'].map(d=>`<div class="dow">${d}</div>`).join('')}</div><div class="wks">${cells}</div>
- <div class="sec" style="margin-top:14px"><h2>${sd.toLocaleDateString('en-PH',{weekday:'short',month:'short',day:'numeric'})}</h2><button class="btn" data-new="events">+ Event</button></div>
+ <div class="sec" style="margin-top:14px"><h2>${sd.toLocaleDateString('en-PH',{weekday:'short',month:'short',day:'numeric'})}</h2>${calF==='cls'?'':'<button class="btn" data-new="events">+ Event</button>'}</div>
  ${items.length?[['Money',items.filter(isMoney)],['Events and reminders',items.filter(x=>!isMoney(x))]].filter(g=>g[1].length).map(([t,l])=>`<h3 class="lh">${t}</h3><div class="list">${l.map(x=>occRow(x,0)).join('')}</div>`).join(''):(dcls.length?'':`<div class="empty">${calF==='all'?'Nothing on this day.':'Nothing of this kind on this day.'}</div>`)}
- ${dcls.length?`<h3 class="lh">Classes</h3><div class="list">${dcls.map(o=>`<div class="item" data-open="classes|${esc(o.id)}" role="button" tabindex="0"><span class="ui sm" style="--tc:${clsCol(o)}">${ICN.book}</span><span class="it"><b>${esc(o.name)}</b><small>${clsSub(o)}</small></span><span class="chev">›</span></div>`).join('')}</div>`:''}`;
+ ${dcls.length?`<h3 class="lh">Classes</h3><div class="list">${dcls.map(o=>`<div class="item" data-open="classes|${esc(o.id)}" role="button" tabindex="0"><span class="ui sm" style="--tc:${clsCol(o)}">${ICN.book}</span><span class="it"><b>${esc(o.name)}</b><small>${clsSub(o)}</small></span><span class="chev">›</span></div>`).join('')}</div>`:''}${calF==='cls'?clsBlock():''}`;
 }
 
 function render(force){
@@ -1482,7 +1483,7 @@ async function botBrain(raw){const s=' '+raw.toLowerCase().replace(/[’']/g,"'"
  if(/\bhelp|what can you do\b/.test(s))return `I can:<br>• Tell you your <b>next class</b> or <b>today’s schedule</b><br>• <b>Remind you</b>: “Remind me to check papers at 4pm”, “in 20 minutes”, “tomorrow at 7am”<br>• <b>Add a class</b>: “Add class English on Tue Thu at 1pm to 2pm room 12”<br>• <b>Add an event</b>: “Add event Faculty meeting on Friday at 3pm”<br>• Tell you <b>payments due</b> or your <b>total money</b><br>• <b>Open</b> Finance, Documents, Calendar or Notes<br>• Turn the <b>sound</b> on or off<br><br>Tip: turn on <b>Hey ${esc(BOT.name)}</b> in Settings and just say my name first.`;
  if(/\b(mute|be quiet|sound off|turn off (the )?sound|stop talking)\b/.test(s)){BOT.sound=false;BOT.voice=false;saveBot();try{speechSynthesis.cancel()}catch(e){}return 'Okay, I’ll keep quiet. Alerts will still pop up on screen.'}
  if(/\b(unmute|sound on|turn on (the )?sound|talk again)\b/.test(s)){BOT.sound=true;BOT.voice=true;saveBot();playTone();return 'Sound is back on!'}
- const op=/\b(open|go to|show)\s+(finance|money|documents?|docs|calendar|notes|home|classes|schedule)\b/.exec(s);if(op){const k=op[2];if(/class|schedule/.test(k)){calTab='classes';location.hash='#calendar';render()}else location.hash='#'+({money:'finance',docs:'documents',document:'documents'}[k]||k);return `Opening ${esc(k)}.`}
+ const op=/\b(open|go to|show)\s+(finance|money|documents?|docs|calendar|notes|home|classes|schedule)\b/.exec(s);if(op){const k=op[2];if(/class|schedule/.test(k)){calF='cls';location.hash='#calendar';render()}else location.hash='#'+({money:'finance',docs:'documents',document:'documents'}[k]||k);return `Opening ${esc(k)}.`}
  // remind me
  const rm=/\b(remind me|reminder|paalala)\b/.test(s);
  if(rm){let what=strip(s,/\b(please|pls|can you|could you|set a|set an|add a|add an)\b/g,/\b(remind me|reminder|paalala)\b/g,TIMEP,DATEP,/\bin\s+\d+\s*(minutes?|mins?|hours?|hrs?)\b/g,/\b(to|about|that|na|i need to)\b\s*/,/\b(at|on|by|later)\s*$/g);
