@@ -371,6 +371,10 @@ nav a.on{background:transparent!important}
 .card::before,.upl::before,.side3::before,.atile::before,.tcol::before,.ftile::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:radial-gradient(220px circle at var(--mx) var(--my),rgba(255,255,255,.12),rgba(255,255,255,0) 70%);z-index:0}
 .card,.upl,.side3,.atile,.tcol,.ftile{position:relative}
 :root.day .card::before,:root.day .upl::before,:root.day .side3::before,:root.day .atile::before,:root.day .tcol::before,:root.day .ftile::before{background:radial-gradient(220px circle at var(--mx) var(--my),rgba(124,58,237,.08),rgba(124,58,237,0) 70%)}
+body>nav{transition:transform .55s cubic-bezier(.3,1.25,.4,1),opacity .35s ease;will-change:transform}
+body>nav.nvh{transform:translateY(calc(100% + 30px + env(safe-area-inset-bottom))) scale(.92);opacity:0;transition:transform .4s cubic-bezier(.4,0,.6,1),opacity .3s ease}
+body>nav.nvh .navbar,body>nav.nvh .fab{pointer-events:none}
+@media(prefers-reduced-motion:reduce){body>nav,body>nav.nvh{transition:opacity .2s}body>nav.nvh{transform:none}}
 @media(prefers-reduced-motion:reduce){.ov.on .sheet,.addm.on,.fcal.on .fcp,.alertb.on,.view.on,.jelly{animation:none!important}.npill{transition:none}.lgr{display:none}}
 .fcal{background:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;border:0!important;box-shadow:none!important}
 .bbub.below{bottom:auto;top:calc(100% + 10px);transform-origin:50% 0}.bbub.below::after{bottom:auto;top:-7px;transform:translateX(-50%) rotate(225deg)}
@@ -1418,6 +1422,16 @@ document.addEventListener('keydown',e=>{if(e.target.id==='tiles'&&(e.key==='Arro
 const VIEWS=['home','documents','finance','calendar','notes'];
 function route(){const h=location.hash.slice(1);view=VIEWS.includes(h)?h:'home';render();window.scrollTo(0,0)}
 window.addEventListener('hashchange',route);
+/* ---- hide the bottom bar while scrolling down ---- */
+(()=>{const nv=document.querySelector('body>nav');if(!nv)return;const pos=new WeakMap();let acc=0,lastDir=0;
+ const show=()=>{nv.classList.remove('nvh');acc=0};const hide=()=>{if(!document.querySelector('.ov.on,.addm.on'))nv.classList.add('nvh')};
+ document.addEventListener('scroll',e=>{const el=e.target===document?document.scrollingElement:e.target;if(!el||el.closest&&el.closest('.ov,.addm,.fcal,.chat,.seg,.cflt,.tiles,.hacc'))return;
+  const y=el.scrollTop,p=pos.has(el)?pos.get(el):0;pos.set(el,y);const d=y-p;if(!d)return;const dir=Math.sign(d);if(dir!==lastDir){acc=0;lastDir=dir}acc+=d;
+  const atEnd=el.scrollHeight-el.clientHeight-y<4;
+  if(y<24){show();return}
+  if(acc>28)hide();else if(acc<-18)show()},{capture:true,passive:true});
+ addEventListener('hashchange',show);document.addEventListener('pointerdown',e=>{if(e.target.closest('body>nav'))show()},{capture:true});
+ addEventListener('keydown',e=>{if(e.key==='Tab')show()})})();
 /* ---- liquid interactions ---- */
 (()=>{const RM=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
  const TAP='.btn,.fab,.hbtn,.datep,nav a,.seg button,.cflt button,.item,.up,.atile,.ftile,.tcl,.obtn,.addg button,.chips button,.mbt button,.fch button,.fch a,.wk>button,.srow,.mic';
@@ -1464,7 +1478,7 @@ function botLines(){const t=today(),tk=ymd(t),out=[],tp=BOT.topics,nm=esc(BOT.na
 let BS={v:0,x:-80,y:0,tx:0,dir:1,mode:'idle',until:0,last:0,idx:0,talkT:0,typing:0,drag:null,raf:0,nextTalk:0,greeted:false};
 const SPD={slow:.03,normal:.055,fast:.09},GAP={often:20e3,normal:45e3,rare:100e3};
 function botEl(){return $('#bot')}
-function botFloor(){const nb=document.querySelector('.navbar');const r=nb&&nb.getBoundingClientRect();return Math.max(80,(r&&r.top>0?r.top:innerHeight-90)-($('#bbody').offsetHeight||70)-6)}
+function botFloor(){const nv=document.querySelector('body>nav');const nb=document.querySelector('.navbar');const r=nb&&nb.getBoundingClientRect();const hid=nv&&nv.classList.contains('nvh');const top=hid||!r||r.top<=0||r.top>innerHeight?innerHeight-16:r.top;return Math.max(80,top-($('#bbody').offsetHeight||70)-6)}
 function botApply(){const el=botEl();if(!el)return;el.classList.toggle('big',innerWidth>=700);const fl=BS.drag||matchMedia('(prefers-reduced-motion: reduce)').matches?0:Math.sin(performance.now()/420)*2.2;el.style.transform=`translate3d(${BS.x.toFixed(2)}px,${(BS.y+fl).toFixed(2)}px,0)`;el.style.setProperty('--lean',(Math.min(1,Math.abs(BS.v)/.09)*9).toFixed(2)+'deg');el.classList.toggle('left',BS.dir<0);placeBubble()}
 function placeBubble(){const b=$('#bbub');if(!b||!b.classList.contains('on'))return;const bw=$('#bbody').offsetWidth||58,bh=$('#bbody').offsetHeight||70;const w=Math.min(b.offsetWidth,innerWidth-16),cx=BS.x+bw/2;let L=cx-w/2;L=Math.max(8,Math.min(innerWidth-8-w,L));const top=(parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--sat'))||0)+8;b.classList.toggle('below',BS.y-b.offsetHeight-10<top);b.style.setProperty('--bx',(L-cx).toFixed(0)+'px');b.style.setProperty('--tail',Math.max(16,Math.min(w-16,cx-L)).toFixed(0)+'px')}
 function botMode(m){const el=botEl();BS.mode=m;el.classList.toggle('walk',m==='walk');el.classList.toggle('talk',m==='talk')}
