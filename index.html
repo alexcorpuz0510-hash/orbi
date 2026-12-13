@@ -346,6 +346,30 @@ img.av{border-radius:50%;object-fit:cover;flex:none}
 .bcol{display:flex;gap:10px;flex-wrap:wrap}.bcol button{width:36px;height:36px;border-radius:50%;border:2px solid transparent;box-shadow:inset 0 0 0 2px var(--card)}.bcol button.on{border-color:var(--ink)}
 .bchk{display:flex;flex-wrap:wrap;gap:8px 16px;margin:4px 0}.bchk label{display:flex;align-items:center;gap:6px;font-size:14px}
 @media(prefers-reduced-motion:reduce){.bot *{animation:none!important}}
+.bot{will-change:transform}.bflip svg{transform:rotate(var(--lean,0deg));transform-origin:50% 85%;transition:transform .12s linear}
+.bot.walk .lg1,.bot.walk .lg2,.bot.walk .ar1,.bot.walk .ar2,.bot.walk .bt{animation:none}
+.bot.walk .lg1{transform:rotate(-14deg)}.bot.walk .lg2{transform:rotate(-8deg)}.bot.walk .ar1,.bot.walk .ar2{transform:rotate(-22deg)}
+.bot .lg,.bot .ar{transition:transform .35s ease}
+.bot .thr{opacity:0;transition:opacity .35s}.bot.walk .thr{opacity:1;animation:thr .18s ease-in-out infinite alternate}
+@keyframes thr{from{opacity:.75}to{opacity:1}}
+.calhd{display:flex;align-items:center;justify-content:space-between;gap:10px 16px;flex-wrap:wrap;margin:0 0 10px}.calhd .legend{margin:0}
+/* ---- glass (iOS-style) ---- */
+:root{--gl:rgba(28,24,44,.42);--gl2:rgba(40,34,62,.38);--glb:rgba(255,255,255,.13);--glh:rgba(255,255,255,.16);--gls:0 10px 30px rgba(0,0,0,.28)}
+:root.day{--gl:rgba(255,255,255,.55);--gl2:rgba(255,255,255,.45);--glb:rgba(255,255,255,.85);--glh:rgba(255,255,255,.9);--gls:0 10px 28px rgba(76,52,140,.12)}
+.card,.item,.upl,.side3,.hbtn,.datep,.navbar,.tcol,.ftile,.smeter,.seg button:not(.on),.mnav.cln .mbt button,.hacc .atile,.atile,.bbub,.alertb,.chips button,.ltile2{
+ background-color:var(--gl)!important;background-image:linear-gradient(160deg,var(--glh) 0%,rgba(255,255,255,0) 38%)!important;
+ border-color:var(--glb)!important;-webkit-backdrop-filter:blur(20px) saturate(170%);backdrop-filter:blur(20px) saturate(170%);
+ box-shadow:inset 0 1px 0 var(--glh),inset 0 -1px 0 rgba(255,255,255,.03),var(--gls)!important}
+.upl .item,.side3 .item,.list .item .item{-webkit-backdrop-filter:none;backdrop-filter:none}
+.atile{background-image:linear-gradient(160deg,var(--glh) 0%,rgba(255,255,255,0) 40%),linear-gradient(135deg,color-mix(in srgb,var(--tc) 22%,transparent),transparent 70%)!important}
+.navbar{background-color:var(--gl2)!important}
+.sheet,.addm,.fcal{background-color:color-mix(in srgb,var(--sheet) 72%,transparent)!important;background-image:linear-gradient(170deg,var(--glh),rgba(255,255,255,0) 30%)!important;-webkit-backdrop-filter:blur(30px) saturate(180%);backdrop-filter:blur(30px) saturate(180%);border-color:var(--glb)!important;box-shadow:inset 0 1px 0 var(--glh),0 24px 60px rgba(0,0,0,.4)!important}
+.ui{position:relative;overflow:hidden;background:linear-gradient(160deg,color-mix(in srgb,var(--tc) 34%,transparent),color-mix(in srgb,var(--tc) 14%,transparent))!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.28),inset 0 0 0 1px color-mix(in srgb,var(--tc) 30%,rgba(255,255,255,.08)),0 4px 12px color-mix(in srgb,var(--tc) 18%,transparent)}
+.ui::after{content:"";position:absolute;inset:0;border-radius:inherit;background:linear-gradient(180deg,rgba(255,255,255,.22),rgba(255,255,255,0) 48%);pointer-events:none}
+.fab{box-shadow:inset 0 1px 0 rgba(255,255,255,.45),inset 0 -6px 14px rgba(40,10,90,.35),0 10px 26px rgba(109,40,217,.45)!important}
+.fab::after{content:"";position:absolute;inset:2px 6px auto;height:45%;border-radius:999px;background:linear-gradient(180deg,rgba(255,255,255,.35),rgba(255,255,255,0));pointer-events:none}.fab{position:relative}
+.ltile,.logo .ltile{box-shadow:inset 0 1px 0 rgba(255,255,255,.4),0 8px 22px rgba(109,40,217,.4)}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.card,.item,.upl,.side3,.hbtn,.datep,.navbar,.tcol,.ftile,.smeter,.atile{background-color:var(--card)!important}}
 .dchk{display:flex;flex-wrap:wrap;gap:6px}.dchk label{position:relative}.dchk input{position:absolute;opacity:0;inset:0;margin:0}.dchk span{display:grid;place-items:center;min-width:46px;height:40px;padding:0 10px;border-radius:12px;background:var(--card2);border:1px solid var(--line);font-weight:700;font-size:14px;color:var(--mute)}.dchk input:checked+span{background:var(--acc);border-color:var(--acc);color:#fff}.dchk input:focus-visible+span{outline:2px solid var(--ink)}
 .nxc{position:relative;overflow:hidden;border-radius:20px;padding:16px 18px;margin-bottom:16px;background:linear-gradient(135deg,color-mix(in srgb,var(--cc) 85%,#000) ,color-mix(in srgb,var(--cc) 45%,#1b1530));color:#fff;display:grid;gap:2px}
 .nxc small{font-size:12px;font-weight:700;opacity:.85;text-transform:uppercase;letter-spacing:.05em}.nxc b{font-size:22px}.nxc span{font-size:14px;opacity:.9}.nxc em{position:absolute;right:16px;top:16px;font-style:normal;font-weight:800;background:rgba(255,255,255,.2);padding:4px 10px;border-radius:999px;font-size:13px}
@@ -846,7 +870,7 @@ function weekBars(ws,by){const sp=[],seen={};
  Object.keys(more).forEach(j=>{out+=`<span class="cmore" style="grid-column:${+j+1};grid-row:${MAX+2}">+${more[j]} more</span>`});return out}
 let calTab='month';
 function vClasses(){const L=P.classes||[];const nx=nextClass();const td=today().getDay();
- const head=`<div class="seg" style="margin:0 0 14px"><button data-caltab="month">Month</button><button data-caltab="classes" class="on">Classes</button></div>`;
+ const head=`<div class="calhd" style="margin-bottom:14px"><div class="seg" style="margin:0"><button data-caltab="month">Month</button><button data-caltab="classes" class="on">Classes</button></div></div>`;
  if(!L.length)return head+`<div class="sec"><h2>Class schedule</h2><button class="btn" data-new="classes">+ Class</button></div><div class="empty">Add your subjects, days and times. Orbi will ring and remind you before each class.</div>`;
  const card=nx?`<div class="nxc" style="--cc:${clsCol(nx.o)}"><small>${days(nx.d)===0?'Next class':'Next class · '+DOWL[nx.d.getDay()]}</small><b>${esc(nx.o.name)}</b><span>${clsSub(nx.o)}</span><em>${relMin(nx.st-new Date())}</em></div>`:'';
  const order=[1,2,3,4,5,6,0].filter(i=>L.some(o=>(o.days||[]).map(Number).includes(i)));
@@ -862,10 +886,9 @@ function vCal(){if(calTab==='classes')return vClasses();
   if(i%7===6){cells+=weekBars(addDays(d,-6),by)+'</div>'}}
  const sd=parse(sel);const items=by[sel]||occ(sd,sd);const dcls=classesOn(sd);
  const isNow=calM.getFullYear()===today().getFullYear()&&calM.getMonth()===today().getMonth()&&sel===td;
- return `<div class="seg" style="margin:0 0 10px"><button data-caltab="month" class="on">Month</button><button data-caltab="classes">Classes</button></div><div class="mnav cln"><h2>${calM.toLocaleDateString('en-PH',{month:'long'})} <span>${calM.getFullYear()}</span></h2><div class="mbt">${isNow?'':'<button data-ctoday class="tdy">Today</button>'}<button data-cm="-1" aria-label="Previous month">‹</button><button data-cm="1" aria-label="Next month">›</button></div></div>
+ return `<div class="calhd"><div class="seg" style="margin:0"><button data-caltab="month" class="on">Month</button><button data-caltab="classes">Classes</button></div><div class="legend"><span style="--c:var(--cal)">Events</span><span style="--c:var(--fin)">Due dates</span><span style="--c:var(--doc)">Document expiry</span></div></div><div class="mnav cln"><h2>${calM.toLocaleDateString('en-PH',{month:'long'})} <span>${calM.getFullYear()}</span></h2><div class="mbt">${isNow?'':'<button data-ctoday class="tdy">Today</button>'}<button data-cm="-1" aria-label="Previous month">‹</button><button data-cm="1" aria-label="Next month">›</button></div></div>
  <div class="grid dowr">${['S','M','T','W','T','F','S'].map(d=>`<div class="dow">${d}</div>`).join('')}</div><div class="wks">${cells}</div>
- <div class="legend"><span style="--c:var(--cal)">Events</span><span style="--c:var(--fin)">Due dates</span><span style="--c:var(--doc)">Document expiry</span></div>
- <div class="sec"><h2>${sd.toLocaleDateString('en-PH',{weekday:'short',month:'short',day:'numeric'})}</h2><button class="btn" data-new="events">+ Event</button></div>
+ <div class="sec" style="margin-top:14px"><h2>${sd.toLocaleDateString('en-PH',{weekday:'short',month:'short',day:'numeric'})}</h2><button class="btn" data-new="events">+ Event</button></div>
  ${items.length?[['Money',items.filter(isMoney)],['Events and reminders',items.filter(x=>!isMoney(x))]].filter(g=>g[1].length).map(([t,l])=>`<h3 class="lh">${t}</h3><div class="list">${l.map(x=>occRow(x,0)).join('')}</div>`).join(''):'<div class="empty">Nothing on this day.</div>'}
  ${dcls.length?`<h3 class="lh">Classes</h3><div class="list">${dcls.map(o=>`<div class="item" data-open="classes|${esc(o.id)}" role="button" tabindex="0"><span class="ui sm" style="--tc:${clsCol(o)}">${ICN.book}</span><span class="it"><b>${esc(o.name)}</b><small>${clsSub(o)}</small></span><span class="chev">›</span></div>`).join('')}</div>`:''}`;
 }
@@ -1352,7 +1375,7 @@ function botSVG(){const c=BOT.color,l=BOT.look,dk='rgba(0,0,0,.28)';
  if(l==='astro')head=`<circle cx="30" cy="20" r="15" fill="#f4f1ff"/><rect x="18" y="13" width="24" height="15" rx="7.5" fill="#1b1530"/><rect x="20" y="14.5" width="9" height="4" rx="2" fill="#fff" opacity=".35"/><g class="ey"><circle cx="25" cy="21" r="2.4" fill="#7dd3fc"/><circle cx="35" cy="21" r="2.4" fill="#7dd3fc"/></g><rect class="mo" x="27" y="24.5" width="6" height="1.8" rx=".9" fill="#7dd3fc"/><circle cx="16" cy="20" r="2.6" fill="${c}"/><circle cx="44" cy="20" r="2.6" fill="${c}"/>`;
  else if(l==='alien')head=`<line x1="22" y1="8" x2="18" y2="1" stroke="${c}" stroke-width="2" stroke-linecap="round"/><line x1="38" y1="8" x2="42" y2="1" stroke="${c}" stroke-width="2" stroke-linecap="round"/><circle class="ant" cx="18" cy="1" r="2.6" fill="#fde047"/><circle class="ant" cx="42" cy="1" r="2.6" fill="#fde047"/><ellipse cx="30" cy="20" rx="16" ry="14" fill="${c}"/><ellipse cx="30" cy="20" rx="16" ry="14" fill="url(#bgl)"/><g class="ey"><ellipse cx="23.5" cy="19" rx="4.2" ry="5.2" fill="#140f24"/><ellipse cx="36.5" cy="19" rx="4.2" ry="5.2" fill="#140f24"/><circle cx="24.6" cy="17.4" r="1.4" fill="#fff"/><circle cx="37.6" cy="17.4" r="1.4" fill="#fff"/></g><ellipse class="mo" cx="30" cy="28" rx="3" ry="1.4" fill="#140f24"/>`;
  else head=`<line x1="30" y1="6" x2="30" y2="1.5" stroke="#cfc6f5" stroke-width="2" stroke-linecap="round"/><circle class="ant" cx="30" cy="1.5" r="2.8" fill="#f472b6"/><rect x="13" y="6" width="34" height="26" rx="10" fill="${c}"/><rect x="13" y="6" width="34" height="26" rx="10" fill="url(#bgl)"/><rect x="17" y="11" width="26" height="15" rx="7" fill="#140f24"/><g class="ey"><rect x="21.5" y="14.5" width="5" height="6.5" rx="2.5" fill="#7dd3fc"/><rect x="33.5" y="14.5" width="5" height="6.5" rx="2.5" fill="#7dd3fc"/></g><rect class="mo" x="27" y="23" width="6" height="1.8" rx=".9" fill="#7dd3fc"/><rect x="10" y="15" width="4" height="9" rx="2" fill="${dk}"/><rect x="46" y="15" width="4" height="9" rx="2" fill="${dk}"/>`;
- return `<svg viewBox="0 -2 60 70" aria-hidden="true"><defs><linearGradient id="bgl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".28"/><stop offset="1" stop-color="#000" stop-opacity=".12"/></linearGradient></defs><ellipse cx="30" cy="66" rx="14" ry="2.5" fill="#000" opacity=".25"/>${legs}<g class="bt">${arms}${body}${head}</g></svg>`}
+ return `<svg viewBox="0 -2 60 70" aria-hidden="true"><defs><linearGradient id="bgl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".28"/><stop offset="1" stop-color="#000" stop-opacity=".12"/></linearGradient><radialGradient id="thg"><stop offset="0" stop-color="#7dd3fc" stop-opacity=".95"/><stop offset="1" stop-color="#a78bfa" stop-opacity="0"/></radialGradient></defs><ellipse cx="30" cy="68" rx="14" ry="2.5" fill="#000" opacity=".22"/><ellipse class="thr" cx="30" cy="66" rx="13" ry="4" fill="url(#thg)"/>${legs}<g class="bt">${arms}${body}${head}</g></svg>`}
 function botLines(){const t=today(),tk=ymd(t),out=[],tp=BOT.topics,nm=esc(BOT.name),seen=new Set();
  const dd=d=>Math.round((parse(ymd(d))-parse(tk))/864e5);const when=n=>n===0?'today':n===1?'tomorrow':'in '+n+' days';
  const fd=d=>d.toLocaleDateString('en-PH',{month:'short',day:'numeric'});
@@ -1366,11 +1389,11 @@ function botLines(){const t=today(),tk=ymd(t),out=[],tp=BOT.topics,nm=esc(BOT.na
  BOT.custom.filter(s=>s&&s.trim()).forEach(s=>out.push({p:5,text:esc(s.trim()),custom:1}));
  if(tp.tips)[`Tap me anytime for your next reminder.`,`Back up your data in Settings now and then. Future you will say thanks!`,`Drag me anywhere you like. I don’t mind.`,`Small savings add up. Even ₱50 a day is ₱1,500 a month.`].forEach(s=>out.push({p:6,text:s,tip:1}));
  return out}
-let BS={x:-80,y:0,tx:0,dir:1,mode:'idle',until:0,last:0,idx:0,talkT:0,typing:0,drag:null,raf:0,nextTalk:0,greeted:false};
+let BS={v:0,x:-80,y:0,tx:0,dir:1,mode:'idle',until:0,last:0,idx:0,talkT:0,typing:0,drag:null,raf:0,nextTalk:0,greeted:false};
 const SPD={slow:.03,normal:.055,fast:.09},GAP={often:20e3,normal:45e3,rare:100e3};
 function botEl(){return $('#bot')}
 function botFloor(){const nb=document.querySelector('.navbar');const r=nb&&nb.getBoundingClientRect();return Math.max(80,(r&&r.top>0?r.top:innerHeight-90)-($('#bbody').offsetHeight||70)-6)}
-function botApply(){const el=botEl();if(!el)return;el.classList.toggle('big',innerWidth>=700);el.style.transform=`translate(${BS.x.toFixed(1)}px,${BS.y.toFixed(1)}px)`;el.classList.toggle('left',BS.dir<0);placeBubble()}
+function botApply(){const el=botEl();if(!el)return;el.classList.toggle('big',innerWidth>=700);const fl=BS.drag||matchMedia('(prefers-reduced-motion: reduce)').matches?0:Math.sin(performance.now()/420)*2.2;el.style.transform=`translate3d(${BS.x.toFixed(2)}px,${(BS.y+fl).toFixed(2)}px,0)`;el.style.setProperty('--lean',(Math.min(1,Math.abs(BS.v)/.09)*9).toFixed(2)+'deg');el.classList.toggle('left',BS.dir<0);placeBubble()}
 function placeBubble(){const b=$('#bbub');if(!b||!b.classList.contains('on'))return;const w=b.offsetWidth,cx=BS.x+($('#bbody').offsetWidth||58)/2;let L=cx-w/2;L=Math.max(8,Math.min(innerWidth-8-w,L));b.style.setProperty('--bx',(L-cx).toFixed(0)+'px');b.style.setProperty('--tail',Math.max(16,Math.min(w-16,cx-L)).toFixed(0)+'px')}
 function botMode(m){const el=botEl();BS.mode=m;el.classList.toggle('walk',m==='walk');el.classList.toggle('talk',m==='talk')}
 function botSay(line,ms){if(!line)return;const b=$('#bbub'),t=$('#bbt');clearInterval(BS.typing);botMode('talk');b.dataset.go=line.go||'';
@@ -1389,8 +1412,9 @@ function botTick(now){BS.raf=requestAnimationFrame(botTick);const el=botEl();if(
  const dt=Math.min(64,now-(BS.last||now));BS.last=now;if(BS.drag)return;const floor=botFloor();
  if(BS.y<floor-1||BS.y>floor+1)BS.y+=(floor-BS.y)*Math.min(1,dt/180);
  const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;const maxX=innerWidth-62;
+ if(BS.mode!=='walk')BS.v*=Math.pow(.9,dt/16);
  if(BS.mode==='talk'){if(now>BS.until)botHush()}
- else if(BS.mode==='walk'&&!RM){const s=SPD[BOT.speed]*dt;const d=BS.tx-BS.x;if(Math.abs(d)<=s){BS.x=BS.tx;botMode('idle');BS.until=now+800+Math.random()*2600}else{BS.dir=Math.sign(d);BS.x+=BS.dir*s}}
+ else if(BS.mode==='walk'&&!RM){const mx=SPD[BOT.speed]*1.5,acc=mx/700;const d=BS.tx-BS.x;const want=Math.sign(d)*Math.min(mx,Math.sqrt(2*acc*Math.abs(d)));BS.v+=(want-BS.v)*Math.min(1,dt/220);BS.x+=BS.v*dt;if(Math.abs(d)<1.5&&Math.abs(BS.v)<.02){BS.x=BS.tx;BS.v=0;botMode('idle');BS.until=now+900+Math.random()*2600}else if(Math.abs(BS.v)>.005)BS.dir=Math.sign(BS.v)}
  else if(now>BS.until){if(BOT.on&&now>BS.nextTalk&&BS.nextTalk){botNext()}else if(!RM){BS.tx=Math.max(4,Math.min(maxX,Math.random()*maxX));if(Math.abs(BS.tx-BS.x)>40)botMode('walk');else BS.until=now+1500}else BS.until=now+5000}
  BS.x=Math.max(-70,Math.min(maxX+4,BS.x));botApply()}
 function botRender(){const el=botEl();if(!el)return;const show=BOT.on&&!document.querySelector('.lock:not([hidden])');el.hidden=!show;$('#bflip').innerHTML=botSVG();$('#bbody').setAttribute('aria-label',BOT.name+', your Orbi bot. Tap for your next reminder');
