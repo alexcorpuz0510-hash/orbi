@@ -21,6 +21,13 @@ Orbi is a personal life organizer:
 
 On Android, open the site in Chrome and tap **Install app**. On a computer, Chrome and Edge show an install icon in the address bar.
 
+## Android app (APK)
+
+Every update builds an Android app automatically (see `.github/workflows/android.yml`).
+Download **Orbi.apk** from the latest release: https://github.com/alexcorpuz0510-hash/orbi/releases/latest
+
+On your Android phone, open the file and allow **Install unknown apps** for your browser if asked.
+
 ## Put it online with GitHub Pages
 
 1. Push this folder to a GitHub repository.
