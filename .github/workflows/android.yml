@@ -29,17 +29,20 @@ jobs:
           mkdir -p app/www && cd app
           cp ../index.html ../config.js ../sw.js ../manifest.webmanifest www/ && cp -r ../icons www/
           npm init -y >/dev/null
-          npm i @capacitor/core@6 @capacitor/cli@6 @capacitor/android@6 @capacitor/assets@3 --no-audit --no-fund
+          npm i @capacitor/core@7 @capacitor/cli@7 @capacitor/android@7 @capacitor/status-bar@7 @capacitor/assets@3 --no-audit --no-fund
           cat > capacitor.config.json <<JSON
           {
             "appId": "io.github.alexcorpuz0510.orbi",
             "appName": "Orbi",
             "webDir": "www",
             "backgroundColor": "#0d0b14",
-            "android": { "backgroundColor": "#0d0b14" }
+            "android": { "backgroundColor": "#0d0b14", "adjustMarginsForEdgeToEdge": "force" },
+            "plugins": { "StatusBar": { "overlaysWebView": false, "style": "DARK", "backgroundColor": "#0d0b14" } }
           }
           JSON
           npx cap add android
+          # dark window behind the system bars so the edges match Orbi
+          sed -i 's#<item name="android:background">@null</item>#<item name="android:background">@null</item><item name="android:windowBackground">@android:color/black</item>#' android/app/src/main/res/values/styles.xml || true
           mkdir -p assets && cp ../android-assets/* assets/
           npx @capacitor/assets generate --android --iconBackgroundColor '#6d28d9' --splashBackgroundColor '#0d0b14' --splashBackgroundColorDark '#0d0b14' || true
           npx cap sync android
