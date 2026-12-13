@@ -19,7 +19,7 @@ button{cursor:pointer}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 #space{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none;display:block}
 html{background:var(--bg)}body{background:transparent}
-</style></head><body><canvas id="space" aria-hidden="true"></canvas><div id="bot" class="bot" hidden><div class="bbub" id="bbub" role="status" aria-live="polite"><span id="bbt"></span><button type="button" class="bbx" id="bbx" aria-label="Hide message">×</button></div><button type="button" class="bbody" id="bbody" aria-label="Orbi bot. Tap for your next reminder"><span class="bflip" id="bflip"></span></button></div>
+</style></head><body><canvas id="space" aria-hidden="true"></canvas><div class="alertb" id="alertb" role="alert" aria-live="assertive"><span class="ui" id="alic"></span><div><b id="alt"></b><small id="als"></small></div><button type="button" class="btn ghost sm" id="alok">OK</button></div><div id="bot" class="bot" hidden><div class="bbub" id="bbub" role="status" aria-live="polite"><span id="bbt"></span><button type="button" class="bbx" id="bbx" aria-label="Hide message">×</button></div><button type="button" class="bbody" id="bbody" aria-label="Orbi bot. Tap for your next reminder"><span class="bflip" id="bflip"></span></button></div>
 
 <style>
 .app{max-width:760px;margin:0 auto;padding:calc(env(safe-area-inset-top) + 10px) 16px calc(96px + env(safe-area-inset-bottom))}
@@ -335,6 +335,23 @@ img.av{border-radius:50%;object-fit:cover;flex:none}
 .bcol{display:flex;gap:10px;flex-wrap:wrap}.bcol button{width:36px;height:36px;border-radius:50%;border:2px solid transparent;box-shadow:inset 0 0 0 2px var(--card)}.bcol button.on{border-color:var(--ink)}
 .bchk{display:flex;flex-wrap:wrap;gap:8px 16px;margin:4px 0}.bchk label{display:flex;align-items:center;gap:6px;font-size:14px}
 @media(prefers-reduced-motion:reduce){.bot *{animation:none!important}}
+.dchk{display:flex;flex-wrap:wrap;gap:6px}.dchk label{position:relative}.dchk input{position:absolute;opacity:0;inset:0;margin:0}.dchk span{display:grid;place-items:center;min-width:46px;height:40px;padding:0 10px;border-radius:12px;background:var(--card2);border:1px solid var(--line);font-weight:700;font-size:14px;color:var(--mute)}.dchk input:checked+span{background:var(--acc);border-color:var(--acc);color:#fff}.dchk input:focus-visible+span{outline:2px solid var(--ink)}
+.nxc{position:relative;overflow:hidden;border-radius:20px;padding:16px 18px;margin-bottom:16px;background:linear-gradient(135deg,color-mix(in srgb,var(--cc) 85%,#000) ,color-mix(in srgb,var(--cc) 45%,#1b1530));color:#fff;display:grid;gap:2px}
+.nxc small{font-size:12px;font-weight:700;opacity:.85;text-transform:uppercase;letter-spacing:.05em}.nxc b{font-size:22px}.nxc span{font-size:14px;opacity:.9}.nxc em{position:absolute;right:16px;top:16px;font-style:normal;font-weight:800;background:rgba(255,255,255,.2);padding:4px 10px;border-radius:999px;font-size:13px}
+.ttable{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.tcol{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:10px;display:flex;flex-direction:column;gap:8px}.tcol.tdy{border-color:var(--acc)}
+.tcol h4{margin:0 0 2px;font-size:14px;display:flex;justify-content:space-between;align-items:center}.tcol h4 span{font-size:11px;color:var(--acc)}
+.tcl{position:relative;text-align:left;border:0;border-left:4px solid var(--cc);background:color-mix(in srgb,var(--cc) 14%,var(--card2));border-radius:10px;padding:8px 10px;display:flex;flex-direction:column;gap:1px;color:var(--ink)}
+.tcl b{font-size:14px}.tcl small{font-size:12px;color:var(--mute)}.tcl i{position:absolute;right:8px;top:7px;font-style:normal;font-size:11px}
+@media(max-width:480px){.ttable{grid-template-columns:1fr}}
+.alertb{position:fixed;left:50%;top:calc(12px + env(safe-area-inset-top));z-index:45;transform:translate(-50%,-140%);transition:transform .35s cubic-bezier(.2,.9,.3,1.2);width:min(440px,calc(100vw - 24px));background:var(--card);border:1px solid var(--line);border-left:5px solid var(--cc,var(--acc));border-radius:18px;padding:14px 16px;box-shadow:0 18px 40px rgba(0,0,0,.4);display:flex;gap:12px;align-items:center}
+.alertb.on{transform:translate(-50%,0)}.alertb .ui{flex:none}.alertb div{flex:1;min-width:0}.alertb b{display:block;font-size:15px}.alertb small{color:var(--mute);font-size:13px}
+.bbac{display:flex;gap:6px;margin-top:8px}.bbac button{border:1px solid var(--line);background:var(--card2);color:var(--ink);border-radius:999px;padding:4px 10px;font-size:12px;font-weight:700}
+.chat{display:flex;flex-direction:column;gap:8px;max-height:42vh;overflow-y:auto;padding:4px 2px 8px}
+.cm{max-width:85%;padding:9px 13px;border-radius:16px;font-size:14px;line-height:1.45}.cm.me{align-self:flex-end;background:var(--acc);color:#fff;border-bottom-right-radius:5px}.cm.bt{align-self:flex-start;background:var(--card2);border-bottom-left-radius:5px}.cm.bt b{color:var(--acc)}
+.chin{display:flex;gap:8px;align-items:center;margin-top:6px}.chin input{flex:1;min-width:0;height:48px;padding:0 14px;border-radius:14px;border:1px solid var(--line);background:var(--card2);color:var(--ink);font-size:15px;outline:none}.chin input:focus{border-color:var(--acc)}.mic{width:48px;height:48px;flex:none;border-radius:50%;border:0;background:var(--acc);color:#fff;display:grid;place-items:center}.mic svg{width:22px;height:22px}.mic.rec{background:var(--cal);animation:mpulse 1s ease-in-out infinite}
+@keyframes mpulse{0%,100%{box-shadow:0 0 0 0 rgba(255,90,106,.5)}50%{box-shadow:0 0 0 10px rgba(255,90,106,0)}}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}.chips button{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:6px 12px;font-size:13px}
 .smeter{padding:14px 16px;margin:0 0 6px}.smt{display:flex;justify-content:space-between;align-items:baseline;gap:8px;font-size:13px;color:var(--mute)}.smt b{color:var(--ink);font-size:15px}.smt.sm{font-size:12px;margin-top:6px}
 .sbar{height:10px;border-radius:6px;background:var(--card2);overflow:hidden;margin-top:10px}.sbar i{display:block;height:100%;border-radius:6px;transition:width .6s ease}
 .lgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px;margin-top:6px}
@@ -371,7 +388,7 @@ label.btn[aria-disabled=true]{opacity:.6;pointer-events:none}
 {
 const $=s=>document.querySelector(s);
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const C=['profiles','docs','wallets','tx','bills','cards','events','photos','notes','vault','files','budgets','income','iou'];
+const C=['profiles','docs','wallets','tx','bills','cards','events','photos','notes','vault','files','budgets','income','iou','classes'];
 const P={};let cur='main';try{cur=localStorage.getItem('alex-cur')||'main'}catch(e){}
 const PCOL={Red:'#e5342a',Blue:'#62a8ff',Green:'#3fcf8e',Amber:'#ffb020',Purple:'#b48cff',Pink:'#ff7eb6'};
 const profs=()=>{const l=[...S.profiles];if(!l.some(p=>p.id==='main'))l.unshift({id:'main',name:'Me',rel:'Me',color:'Red'});return l.sort((a,b)=>(b.id==='main')-(a.id==='main')||(isJoint(a)-isJoint(b)))};
@@ -472,6 +489,7 @@ const rel=n=>n===0?'Today':n===1?'Tomorrow':n===-1?'Yesterday':n<0?(-n)+' days a
 const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
 const IC=p=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${p}</svg>`;
 const ICN={doc:IC('<path d="M14 3H6a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/>'),card:IC('<rect x="2" y="5" width="20" height="14" rx="2.5"/><path d="M2 10h20M6 15h4"/>'),people:IC('<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M16 4.5a3.5 3.5 0 0 1 0 7M21.5 20a6 6 0 0 0-4-5.6"/>'),bank:IC('<path d="M3 10l9-6 9 6M5 10v8M9.5 10v8M14.5 10v8M19 10v8M3 20h18"/>'),bill:IC('<path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6"/>'),play:IC('<rect x="3" y="5" width="18" height="14" rx="3"/><path d="M10 9l5 3-5 3z"/>'),cash:IC('<rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/><path d="M6 12h.01M18 12h.01"/>'),cal:IC('<rect x="3" y="5" width="18" height="16" rx="2.5"/><path d="M3 10h18M8 3v4M16 3v4"/>'),cake:IC('<path d="M4 21h16v-8H4zM4 16c2 1.5 4 1.5 6 0s4-1.5 6 0 2.7 1 4 0M12 13V9M12 6.5a1.5 1.5 0 0 1-1.5-1.5c0-1 1.5-3 1.5-3s1.5 2 1.5 3A1.5 1.5 0 0 1 12 6.5z"/>'),wallet:IC('<path d="M20 7H5a2 2 0 0 1 0-4h12v4"/><path d="M3 5v14a2 2 0 0 0 2 2h15V7"/><path d="M16 14h.01"/>'),phone:IC('<rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M11 18h2"/>'),shield:IC('<path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M12 9v6M9 12h6"/>'),layers:IC('<path d="M12 3l9 5-9 5-9-5z"/><path d="M3 13l9 5 9-5"/>'),moon:IC('<path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/>'),sun:IC('<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>'),note:IC('<rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/>'),out:IC('<path d="M12 5v14M19 12l-7 7-7-7"/>'),inn:IC('<path d="M12 19V5M5 12l7-7 7 7"/>'),swap:IC('<path d="M7 4L3 8l4 4M3 8h14M17 20l4-4-4-4M21 16H7"/>')};
+ICN.book='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 21V5M8 7h7M8 11h5"/></svg>';
 let homeTab='pay';let homeHide=false;try{homeHide=localStorage.getItem('alex-hh')==='1'}catch(e){}
 let themePref='auto';try{themePref=localStorage.getItem('alex-theme')||'auto'}catch(e){}
 const isDay=()=>document.documentElement.classList.contains('day');
@@ -479,15 +497,25 @@ function applyTheme(){const r=document.documentElement;let day;if(themePref==='d
 applyTheme();new MutationObserver(()=>{if(themePref==='auto'){const was=isDay();applyTheme();if(was!==isDay())render()}}).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
 try{matchMedia('(prefers-color-scheme: light)').addEventListener('change',()=>{if(themePref==='auto'){applyTheme();render()}})}catch(e){}
 function setTheme(p){themePref=p;try{localStorage.setItem('alex-theme',p)}catch(e){}applyTheme();render()}
-function openAdd(){const m=$('#addm');if(!m.hidden){closeAdd();return}lastFocus=document.activeElement;const A=[['tx|Out',ICN.out,'var(--cal)','Expense'],['tx|In',ICN.inn,'var(--fin)','Income'],['tx|Transfer',ICN.swap,'var(--doc)','Transfer'],['bills',ICN.bill,'var(--acc)','Bill or loan'],['events',ICN.cal,'var(--cal)','Event'],['docs',ICN.doc,'var(--doc)','Document'],['iou|They owe me',ICN.people,'var(--warn)','Owed to me'],['cards',ICN.card,'var(--acc)','Card'],['income',ICN.cash,'var(--fin)','Income source']];
- const btn=([k,ic,c,l])=>`<button data-new="${k}"><span class="ui" style="--tc:${c}">${ic}</span>${l}</button>`;const ev=['events','docs'];
- m.innerHTML=`<div class="sh-h" style="margin-bottom:4px"><h2 style="font-size:19px">Add</h2><button type="button" class="x" id="addX" aria-label="Close">×</button></div><div class="fcgh" style="margin:4px 0 6px">Money</div><div class="addg">${A.filter(a=>!ev.includes(a[0])).map(btn).join('')}</div><div class="fcgh" style="margin:12px 0 6px">Events and documents</div><div class="addg">${A.filter(a=>ev.includes(a[0])).map(btn).join('')}</div>`;m.hidden=false;requestAnimationFrame(()=>{m.classList.add('on');$('#fab').classList.add('open');shade()})}
+function openAdd(){const m=$('#addm');if(!m.hidden){closeAdd();return}lastFocus=document.activeElement;const A=[['tx|Out',ICN.out,'var(--cal)','Expense'],['tx|In',ICN.inn,'var(--fin)','Income'],['tx|Transfer',ICN.swap,'var(--doc)','Transfer'],['bills',ICN.bill,'var(--acc)','Bill or loan'],['events',ICN.cal,'var(--cal)','Event'],['classes',ICN.book,'#22c3e6','Class'],['docs',ICN.doc,'var(--doc)','Document'],['iou|They owe me',ICN.people,'var(--warn)','Owed to me'],['cards',ICN.card,'var(--acc)','Card'],['income',ICN.cash,'var(--fin)','Income source']];
+ const btn=([k,ic,c,l])=>`<button data-new="${k}"><span class="ui" style="--tc:${c}">${ic}</span>${l}</button>`;const ev=['events','docs','classes'];
+ m.innerHTML=`<div class="sh-h" style="margin-bottom:4px"><h2 style="font-size:19px">Add</h2><button type="button" class="x" id="addX" aria-label="Close">×</button></div><div class="fcgh" style="margin:4px 0 6px">Money</div><div class="addg">${A.filter(a=>!ev.includes(a[0])).map(btn).join('')}</div><div class="fcgh" style="margin:12px 0 6px">Events, classes and documents</div><div class="addg">${A.filter(a=>ev.includes(a[0])).map(btn).join('')}</div>`;m.hidden=false;requestAnimationFrame(()=>{m.classList.add('on');$('#fab').classList.add('open');shade()})}
 function closeAdd(){const m=$('#addm');if(!m||m.hidden)return;m.classList.remove('on');$('#fab').classList.remove('open');shade();setTimeout(()=>{if(!m.classList.contains('on')){m.hidden=true;m.innerHTML=''}},220)}
-function openAddOld(){lastFocus=document.activeElement;const A=[['tx|Out',ICN.out,'var(--cal)','Expense'],['tx|In',ICN.inn,'var(--fin)','Income'],['tx|Transfer',ICN.swap,'var(--doc)','Transfer'],['bills',ICN.bill,'var(--acc)','Bill or loan'],['events',ICN.cal,'var(--cal)','Event'],['docs',ICN.doc,'var(--doc)','Document'],['iou|They owe me',ICN.people,'var(--warn)','Owed to me'],['cards',ICN.card,'var(--acc)','Card']];
+function openAddOld(){lastFocus=document.activeElement;const A=[['tx|Out',ICN.out,'var(--cal)','Expense'],['tx|In',ICN.inn,'var(--fin)','Income'],['tx|Transfer',ICN.swap,'var(--doc)','Transfer'],['bills',ICN.bill,'var(--acc)','Bill or loan'],['events',ICN.cal,'var(--cal)','Event'],['classes',ICN.book,'#22c3e6','Class'],['docs',ICN.doc,'var(--doc)','Document'],['iou|They owe me',ICN.people,'var(--warn)','Owed to me'],['cards',ICN.card,'var(--acc)','Card']];
  $('#sheet').innerHTML=`<div class="sh-h"><h2>Add</h2><button type="button" class="x" id="fx" aria-label="Close">×</button></div><div class="addg">${A.map(([k,ic,c,l])=>`<button data-new="${k}"><span class="ui" style="--tc:${c}">${ic}</span>${l}</button>`).join('')}</div><div class="frow"><button class="btn ghost" id="goNotes">${ICN.note} Open Notes</button><button class="btn ghost" data-new="income">+ Income source</button></div>`;
  $('#ov').classList.add('on');$('#fx').onclick=close}
 const MONEY=new Set(['bills','wallets','cards','income','iou']);const isMoney=x=>MONEY.has(x.c);
-const COL={doc:'var(--doc)',fin:'var(--fin)',cal:'var(--cal)'};
+const COL={doc:'var(--doc)',fin:'var(--fin)',cal:'var(--cal)',cls:'#22c3e6'};
+const DOW=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'],DOWL=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+const clsCol=o=>PCOL[o.color]||'#b48cff';
+const hm=s=>{const m=/^(\d{1,2}):(\d{2})/.exec(s||'');return m?+m[1]*60+ +m[2]:null};
+const fmtT=s=>{const v=hm(s);if(v==null)return '';const H=Math.floor(v/60),M=v%60;return ((H%12)||12)+(M?':'+String(M).padStart(2,'0'):'')+(H<12?' AM':' PM')};
+const leadMin=r=>({'5 minutes before':5,'10 minutes before':10,'15 minutes before':15,'30 minutes before':30,'1 hour before':60,'When it starts':0,'No reminder':-1})[r||'15 minutes before']??15;
+function classesOn(d){const k=ymd(d),w=d.getDay();return (P.classes||[]).filter(o=>(o.days||[]).map(Number).includes(w)&&(!o.from||o.from<=k)&&(!o.until||o.until>=k)).sort((a,b)=>(hm(a.time)||0)-(hm(b.time)||0))}
+const clsWhen=o=>fmtT(o.time)+(o.endTime?'–'+fmtT(o.endTime):'');
+const clsSub=o=>[clsWhen(o),o.section,o.room].filter(Boolean).map(esc).join(' · ');
+function nextClass(from){const now=from||new Date();for(let i=0;i<8;i++){const d=addDays(today(),i);const L=classesOn(d).filter(o=>{if(i>0)return true;const e=hm(o.endTime)??(hm(o.time)+60);return e>now.getHours()*60+now.getMinutes()});if(L.length){const o=L[0];const st=new Date(d);const m=hm(o.time);st.setHours(Math.floor(m/60),m%60,0,0);return{o,d,st}}}return null}
+const relMin=ms=>{const m=Math.round(ms/6e4);if(m<=0)return 'now';if(m<60)return 'in '+m+' min';const hh=Math.floor(m/60),mm=m%60;return 'in '+hh+' hr'+(mm?' '+mm+' min':'')};
 
 function status(t,ok){const s=$('#sync');s.textContent=t;s.title=t;s.className=ok?'ok':''}
 
@@ -505,7 +533,8 @@ const SCH={
  budgets:{t:'Budget',f:[['category','Category','select',0,CATS.filter(x=>!['Salary','Business','Gift','Savings'].includes(x))],['limit','Monthly limit (₱)','number',1]],hint:'Everything you spend in this category each month counts toward the limit.'},
  income:{t:'Income',f:[['name','Name','text',1,'e.g. Salary'],['amount','Amount each payday (₱)','number',1],['date','Next payday','date',1],['repeat','Repeats','select',0,['Twice a month (15th & 30th)','Monthly','Every 2 weeks','Weekly','Once']],['card','Goes to card','card'],['wallet','Or account','wallet'],['saveP','% to savings','number',0,'e.g. 20'],['emergP','% to emergency fund','number',0,'e.g. 10']],hint:'On each payday Orbi sets aside money for bills due before the next payday, then savings, emergency fund and spending money.'},
  iou:{t:'Debt',f:[['dir','Who owes?','select',0,['They owe me','I owe them']],['person','Person','person',1,'e.g. Juan'],['amount','Amount (₱)','number',1],['reason','For what?','text',0,'e.g. Shared electric bill, cash loan'],['date','Date','date',1],['due','Pay back by (optional)','date'],['card','Money came out of (optional)','card',0,'','lend']],hint:'Track money someone owes you, or money you owe. Lending money from a card moves it out of that card, but it isn’t counted as spending.'},
- events:{t:'Event',f:[['title','Title','text',1],['kind','Kind','select',0,['Event','Schedule','Trip','Holiday','Appointment']],['span','How long?','select',0,['One day','Several days']],['date','Date','date',1],['endDate','Until','date',0,'','md'],['allDay','Time','select',0,['Whole day','Specific time']],['time','Starts at','time',0,'','tm'],['endTime','Ends at (optional)','time',0,'','tm'],['repeat','Repeats','select',0,['None','Weekly','Monthly','Yearly']],['note','Note','text']]}
+ classes:{t:'Class',f:[['name','Subject','text',1,'e.g. Math 7'],['section','Class or section (optional)','text',0,'e.g. Grade 7 – Rizal'],['room','Room (optional)','text',0,'e.g. Room 204'],['days','Days','days',1],['time','Starts at','time',1],['endTime','Ends at','time',0],['remind','Remind me','select',0,['15 minutes before','5 minutes before','10 minutes before','30 minutes before','1 hour before','When it starts','No reminder']],['color','Color','select',0,['Purple','Blue','Green','Amber','Red','Pink']],['from','First day of term (optional)','date'],['until','Last day of term (optional)','date'],['note','Note','text']],hint:'Your weekly class schedule. Orbi reminds you with a sound before each class while the app is open.'},
+ events:{t:'Event',f:[['title','Title','text',1],['kind','Kind','select',0,['Event','Reminder','Schedule','Trip','Holiday','Appointment']],['span','How long?','select',0,['One day','Several days']],['date','Date','date',1],['endDate','Until','date',0,'','md'],['allDay','Time','select',0,['Whole day','Specific time']],['time','Starts at','time',0,'','tm'],['endTime','Ends at (optional)','time',0,'','tm'],['repeat','Repeats','select',0,['None','Weekly','Monthly','Yearly']],['note','Note','text']]}
 };
 
 /* ---------- storage ---------- */
@@ -613,13 +642,16 @@ function vHome(){
  const seen=new Set();const up=[];raw.forEach(x=>{const k=x.c+'|'+x.id;if(x.c==='events'||x.c==='income'||x.c==='profiles'){if(seen.has(k))return;seen.add(k)}up.push(x)});
  const empty=C.every(c=>['profiles','vault'].includes(c)||!P[c].length);
  const hasSample=C.some(c=>S[c].some(x=>x.sample));
- const icFor=x=>{if(x.c==='docs')return[ICN.doc,'var(--doc)'];if(x.c==='wallets'){const w=P.wallets.find(q=>q.id===x.id)||{};return w.usedBy?[ICN.people,'var(--acc)']:[ICN.bank,'var(--acc)']}if(x.c==='cards')return[ICN.card,'var(--acc)'];if(x.c==='bills'){const b=P.bills.find(q=>q.id===x.id)||{};return b.kind==='Subscription'?[ICN.play,'#b48cff']:[ICN.bill,'var(--acc)']}if(x.c==='income')return[ICN.cash,'var(--fin)'];if(x.c==='iou')return[ICN.people,'var(--warn)'];if(x.c==='profiles')return[ICN.cake,'#ff7eb6'];return[ICN.cal,'var(--cal)']};
+ const icFor=x=>{if(x.c==='docs')return[ICN.doc,'var(--doc)'];if(x.c==='wallets'){const w=P.wallets.find(q=>q.id===x.id)||{};return w.usedBy?[ICN.people,'var(--acc)']:[ICN.bank,'var(--acc)']}if(x.c==='cards')return[ICN.card,'var(--acc)'];if(x.c==='bills'){const b=P.bills.find(q=>q.id===x.id)||{};return b.kind==='Subscription'?[ICN.play,'#b48cff']:[ICN.bill,'var(--acc)']}if(x.c==='income')return[ICN.cash,'var(--fin)'];if(x.c==='iou')return[ICN.people,'var(--warn)'];if(x.c==='profiles')return[ICN.cake,'#ff7eb6'];if(x.c==='classes')return[ICN.book,clsCol(x.cls)];return[ICN.cal,'var(--cal)']};
  const attrFor=x=>x.c==='docs'?`data-dview="${esc(x.id)}"`:x.c==='wallets'?`data-loan="${esc(x.id)}"`:x.c==='cards'?`data-cview="${esc(x.id)}"`:`data-open="${esc(x.c)}|${esc(x.id)}"`;
- const when=x=>{const n=days(x.d);if(x.c==='events'){const ev=P.events.find(q=>q.id===x.id);const s0=ev&&parse(ev.date),e0=ev&&parse(ev.endDate);if(s0&&e0&&e0>s0&&!ev.repeat||s0&&e0&&e0>s0&&ev.repeat==='None'){const a=x.d,b=addDays(x.d,Math.round((e0-s0)/864e5));return fmtD(a)+'–'+(a.getMonth()===b.getMonth()?b.getDate():fmtD(b))+(n<=0?' · now':' · in '+n+'d')}}return n<0?(x.c==='docs'?'Expired ':'Overdue · ')+fmtD(x.d):n===0?'Today':n===1?'Tomorrow':fmtD(x.d)+' · in '+n+'d'};
+ const when=x=>{if(x.c==='classes')return esc(x.clsWhen);const n=days(x.d);if(x.c==='events'){const ev=P.events.find(q=>q.id===x.id);const s0=ev&&parse(ev.date),e0=ev&&parse(ev.endDate);if(s0&&e0&&e0>s0&&!ev.repeat||s0&&e0&&e0>s0&&ev.repeat==='None'){const a=x.d,b=addDays(x.d,Math.round((e0-s0)/864e5));return fmtD(a)+'–'+(a.getMonth()===b.getMonth()?b.getDate():fmtD(b))+(n<=0?' · now':' · in '+n+'d')}}return n<0?(x.c==='docs'?'Expired ':'Overdue · ')+fmtD(x.d):n===0?'Today':n===1?'Tomorrow':fmtD(x.d)+' · in '+n+'d'};
  const mini=x=>{let m=null;if(x.c==='wallets'){const w=P.wallets.find(q=>q.id===x.id);m=w&&loanMonths(w)}else if(x.c==='bills'){const b=P.bills.find(q=>q.id===x.id);const ti=b&&termInfo(b);m=ti?{paid:ti.T-ti.left,left:ti.left,total:ti.T}:null}return m?`<div class="mrow2">${segBar(m.paid,m.total)}<span>${m.left}/${m.total} mo left</span></div>`:''};
  const upRow=x=>{const[ic,col]=icFor(x);const n=days(x.d);const act=x.recv?(x.got?'':`<button class="obtn" data-recv="${esc(x.id)}|${x.ds}">Got it</button>`):x.pay?(x.paid?'<span class="in" style="font-weight:700;font-size:13px">Paid</span>':`<button class="obtn" data-paid="${esc(x.c)}|${esc(x.id)}|${x.ds}">Paid</button>`):'<span class="chev">›</span>';
   const title=x.c==='wallets'||x.c==='cards'?String(x.title).replace(/ payment$/,''):x.title;
   return `<div class="up" ${attrFor(x)} role="button" tabindex="0"><span class="ui sm" style="--tc:${col}">${ic}</span><div class="ut"><div class="ut1"><b>${esc(title)}</b>${x.amt&&!homeHide?`<em>${peso(x.amt)}</em>`:''}</div><small class="${n<0?'bad':n<=3?'late':''}">${when(x)}</small>${mini(x)}</div>${act}</div>`};
+ const nowM=new Date().getHours()*60+new Date().getMinutes();
+ const clsT=classesOn(t).filter(o=>(hm(o.endTime)??hm(o.time)+60)>nowM).map(o=>{const s=hm(o.time),e=hm(o.endTime)??s+60;return{c:'classes',id:o.id,title:o.name,d:t,ds:ymd(t),cls:o,clsWhen:(s<=nowM&&nowM<e?'Now · ':'Today · ')+clsWhen(o)+(o.room?' · '+o.room:'')+(s>nowM?' · '+relMin((s-nowM)*6e4):'')}});
+ up.unshift(...clsT);
  const pm=up.filter(isMoney),ev=up.filter(x=>!isMoney(x));
  const plans=P.income.map(o=>({o,p:payPlan(o)})).filter(x=>x.p).sort((a,b)=>a.p.n1-b.p.n1);
  const al=P.budgets.map(b=>({b,s:spentCat(b.category,t.getFullYear(),t.getMonth()),L:+b.limit||0})).filter(x=>x.L&&x.s/x.L>=.8);
@@ -801,7 +833,15 @@ function weekBars(ws,by){const sp=[],seen={};
  sp.forEach(s=>{let l=lanes.findIndex(e=>e<s.c);if(l<0){l=lanes.length;lanes.push(-1)}if(l>=MAX){for(let j=s.c;j<s.c+s.n;j++)more[j]=(more[j]||0)+1;return}lanes[l]=s.c+s.n-1;
   out+=`<span class="cbar${s.x.paid||s.x.got?' done':''}${s.cs?' cs':''}${s.ce?' ce':''}" style="grid-column:${s.c+1}/span ${s.n};grid-row:${l+2};--c:${COL[s.x.mod]}">${esc(s.x.title)}</span>`});
  Object.keys(more).forEach(j=>{out+=`<span class="cmore" style="grid-column:${+j+1};grid-row:${MAX+2}">+${more[j]} more</span>`});return out}
-function vCal(){
+let calTab='month';
+function vClasses(){const L=P.classes||[];const nx=nextClass();const td=today().getDay();
+ const head=`<div class="seg" style="margin:0 0 14px"><button data-caltab="month">Month</button><button data-caltab="classes" class="on">Classes</button></div>`;
+ if(!L.length)return head+`<div class="sec"><h2>Class schedule</h2><button class="btn" data-new="classes">+ Class</button></div><div class="empty">Add your subjects, days and times. Orbi will ring and remind you before each class.</div>`;
+ const card=nx?`<div class="nxc" style="--cc:${clsCol(nx.o)}"><small>${days(nx.d)===0?'Next class':'Next class · '+DOWL[nx.d.getDay()]}</small><b>${esc(nx.o.name)}</b><span>${clsSub(nx.o)}</span><em>${relMin(nx.st-new Date())}</em></div>`:'';
+ const order=[1,2,3,4,5,6,0].filter(i=>L.some(o=>(o.days||[]).map(Number).includes(i)));
+ const col=i=>{const its=L.filter(o=>(o.days||[]).map(Number).includes(i)).sort((a,b)=>(hm(a.time)||0)-(hm(b.time)||0));return `<div class="tcol${i===td?' tdy':''}"><h4>${DOWL[i]}${i===td?' <span>Today</span>':''}</h4>${its.map(o=>`<button class="tcl" data-open="classes|${esc(o.id)}" style="--cc:${clsCol(o)}"><b>${esc(o.name)}</b><small>${esc(clsWhen(o))}</small>${o.section||o.room?`<small>${esc([o.section,o.room].filter(Boolean).join(' · '))}</small>`:''}${leadMin(o.remind)>=0?'<i aria-label="Reminder on">🔔</i>':''}</button>`).join('')}</div>`};
+ return head+card+`<div class="sec"><h2>Weekly schedule</h2><button class="btn" data-new="classes">+ Class</button></div><div class="ttable">${order.map(col).join('')}</div><p class="note">Reminders ring while Orbi is open. Tap a class to edit it.</p>`}
+function vCal(){if(calTab==='classes')return vClasses();
  const y=calM.getFullYear(),m=calM.getMonth();const first=new Date(y,m,1);const start=addDays(first,-first.getDay());const end=addDays(start,41);
  const all=occ(start,end);const by={};all.forEach(x=>(by[x.ds]=by[x.ds]||[]).push(x));
  const td=ymd(today());let cells='';
@@ -809,13 +849,14 @@ function vCal(){
   if(i===35&&d.getMonth()!==m)break;if(i%7===0)cells+='<div class="wk">';
   cells+=`<button data-day="${k}" style="grid-column:${i%7+1}" class="${d.getMonth()!==m?'om ':''}${k===td?'today ':''}${k===sel?'sel':''}" aria-label="${d.toDateString()}${mods.length?', has items':''}"><span class="dn">${d.getDate()}</span></button>`;
   if(i%7===6){cells+=weekBars(addDays(d,-6),by)+'</div>'}}
- const sd=parse(sel);const items=by[sel]||occ(sd,sd);
+ const sd=parse(sel);const items=by[sel]||occ(sd,sd);const dcls=classesOn(sd);
  const isNow=calM.getFullYear()===today().getFullYear()&&calM.getMonth()===today().getMonth()&&sel===td;
- return `<div class="mnav cln"><h2>${calM.toLocaleDateString('en-PH',{month:'long'})} <span>${calM.getFullYear()}</span></h2><div class="mbt">${isNow?'':'<button data-ctoday class="tdy">Today</button>'}<button data-cm="-1" aria-label="Previous month">‹</button><button data-cm="1" aria-label="Next month">›</button></div></div>
+ return `<div class="seg" style="margin:0 0 10px"><button data-caltab="month" class="on">Month</button><button data-caltab="classes">Classes</button></div><div class="mnav cln"><h2>${calM.toLocaleDateString('en-PH',{month:'long'})} <span>${calM.getFullYear()}</span></h2><div class="mbt">${isNow?'':'<button data-ctoday class="tdy">Today</button>'}<button data-cm="-1" aria-label="Previous month">‹</button><button data-cm="1" aria-label="Next month">›</button></div></div>
  <div class="grid dowr">${['S','M','T','W','T','F','S'].map(d=>`<div class="dow">${d}</div>`).join('')}</div><div class="wks">${cells}</div>
  <div class="legend"><span style="--c:var(--cal)">Events</span><span style="--c:var(--fin)">Due dates</span><span style="--c:var(--doc)">Document expiry</span></div>
  <div class="sec"><h2>${sd.toLocaleDateString('en-PH',{weekday:'short',month:'short',day:'numeric'})}</h2><button class="btn" data-new="events">+ Event</button></div>
- ${items.length?[['Money',items.filter(isMoney)],['Events and reminders',items.filter(x=>!isMoney(x))]].filter(g=>g[1].length).map(([t,l])=>`<h3 class="lh">${t}</h3><div class="list">${l.map(x=>occRow(x,0)).join('')}</div>`).join(''):'<div class="empty">Nothing on this day.</div>'}`;
+ ${items.length?[['Money',items.filter(isMoney)],['Events and reminders',items.filter(x=>!isMoney(x))]].filter(g=>g[1].length).map(([t,l])=>`<h3 class="lh">${t}</h3><div class="list">${l.map(x=>occRow(x,0)).join('')}</div>`).join(''):'<div class="empty">Nothing on this day.</div>'}
+ ${dcls.length?`<h3 class="lh">Classes</h3><div class="list">${dcls.map(o=>`<div class="item" data-open="classes|${esc(o.id)}" role="button" tabindex="0"><span class="ui sm" style="--tc:${clsCol(o)}">${ICN.book}</span><span class="it"><b>${esc(o.name)}</b><small>${clsSub(o)}</small></span><span class="chev">›</span></div>`).join('')}</div>`:''}`;
 }
 
 function render(force){
@@ -841,6 +882,7 @@ function field([k,l,t,req,x,cls],val,c){
  if(t==='select')inp=`<select id="${id}">${x.map(o=>`<option${o===val?' selected':''}>${esc(o)}</option>`).join('')}</select>`;
  else if(t==='person'){const names=[...new Set([...S.iou.map(o=>o.person),...S.tx.map(o=>o.shareWith),...profs().filter(p=>!isJoint(p)&&p.id!==cur).map(p=>p.name)].filter(v=>typeof v==='string'&&v.trim()))];inp=`<input id="${id}" list="${id}_l" autocomplete="off" maxlength="40"${x?` placeholder="${esc(x)}"`:''}${req?' required':''} value="${esc(val)}"><datalist id="${id}_l">${names.map(n=>`<option value="${esc(n)}">`).join('')}</datalist>`}
  else if(t==='members'){const opts=profs().filter(p=>!isJoint(p));const sel=Array.isArray(val)?val:[];inp=`<div class="mchk" id="${id}">${opts.map(p=>`<label class="mrow"><input type="checkbox" value="${esc(p.id)}"${sel.includes(p.id)?' checked':''}> ${av(p,28)} <span>${esc(p.name)}</span></label>`).join('')}</div>`}
+ else if(t==='days'){const sel=Array.isArray(val)?val:[];inp=`<div class="dchk" id="${id}">${DOW.map((d,i)=>`<label><input type="checkbox" value="${i}"${sel.includes(i)||sel.includes(String(i))?' checked':''}><span>${d}</span></label>`).join('')}</div>`}
  else if(t==='card')inp=`<select id="${id}"><option value="">None / cash</option>${P.cards.map(c=>`<option value="${esc(c.id)}"${c.id===val?' selected':''}>${esc(c.name)} (${esc(c.use||'Spending')})</option>`).join('')}</select>`;
  else if(t==='wallet')inp=`<select id="${id}"><option value="">None</option>${P.wallets.map(w=>`<option value="${esc(w.id)}"${w.id===val?' selected':''}>${esc(w.name)} (${esc(w.kind)})</option>`).join('')}</select>`;
  else if(t==='textarea')inp=`<textarea id="${id}" rows="3">${esc(val)}</textarea>`;
@@ -871,13 +913,14 @@ function openForm(c,id,pre={},after=null){
  if(hasPh){drawThumbs();$('#phin').onchange=async e=>{for(const f of [...e.target.files]){try{const d=await shrink(f);const ph={id:uid(),data:d};if(c==='profiles'){photosOf('profiles|'+fid).forEach(p=>F.rm.add(p.id));F.pend=[ph]}else F.pend.push(ph)}catch(err){$('#ferr').textContent='Could not read that image.'}}e.target.value='';drawThumbs()}}
  if($('#fd'))$('#fd').onclick=e=>{const b=e.currentTarget;if(b.dataset.arm){close();photosOf(c+'|'+o.id).forEach(p=>del('photos',p.id));filesOf(c+'|'+o.id).forEach(f=>{del('files',f.id);dropAsset(f.assetId)});if(c==='profiles'){C.forEach(k=>{if(k!=='profiles')S[k].filter(x=>x.pid===o.id).forEach(x=>del(k,x.id))});if(cur===o.id)cur='main';try{localStorage.setItem('alex-cur',cur)}catch(e){}}del(c,o.id)}else{b.dataset.arm=1;b.textContent=c==='profiles'?'Tap again: deletes this user and all their data':'Tap again to delete';b.style.color='var(--cal)'}};
  $('#fm').onsubmit=e=>{e.preventDefault();const n={...(o||{})};let bad='';
-  sc.f.forEach(([k,l,t,req])=>{if(t==='members'){n[k]=[...document.querySelectorAll('#f_'+k+' input:checked')].map(x=>x.value);return}let val=$('#f_'+k).value.trim();if(val==='__new'){val=$('#f_'+k+'_new').value.trim();if(!val)bad=bad||'Type a name for the new '+l.toLowerCase().replace(/\?$/,'')+'.'}if(t==='number')val=val===''?'':Math.abs(Number(val));if(req&&(val===''||Number.isNaN(val)))bad=bad||l+' is required.';if(t==='last4'&&val&&!/^\d{4}$/.test(val))bad=bad||'Enter exactly 4 digits.';n[k]=val});
+  sc.f.forEach(([k,l,t,req])=>{if(t==='members'){n[k]=[...document.querySelectorAll('#f_'+k+' input:checked')].map(x=>x.value);return}if(t==='days'){n[k]=[...document.querySelectorAll('#f_'+k+' input:checked')].map(x=>+x.value);if(req&&!n[k].length)bad=bad||'Pick at least one day.';return}let val=$('#f_'+k).value.trim();if(val==='__new'){val=$('#f_'+k+'_new').value.trim();if(!val)bad=bad||'Type a name for the new '+l.toLowerCase().replace(/\?$/,'')+'.'}if(t==='number')val=val===''?'':Math.abs(Number(val));if(req&&(val===''||Number.isNaN(val)))bad=bad||l+' is required.';if(t==='last4'&&val&&!/^\d{4}$/.test(val))bad=bad||'Enter exactly 4 digits.';n[k]=val});
   if(c==='bills'){if(n.repeat==='Once'){n.term='';n.paidCount=''}else if(n.term!==''&&n.paidCount!==''&&+n.paidCount>=+n.term)bad=bad||'Payments already made must be less than the term.'}
   if(c==='tx'){if(n.type!=='Out'||!n.shareWith){n.shareWith='';n.shareAmt=''}else if(!(+n.shareAmt>0))bad=bad||'Type how much '+n.shareWith+' owes you.';else if(+n.shareAmt>+n.amount)bad=bad||'Their share can’t be more than the total.'}
   if(c==='docs'&&(n.kind==='Document'||n.kind==='Birth certificate')){n.expires='';if(n.kind==='Document')n.number=''}
   if(c==='events'){if(n.span==='Several days'){const a=parse(n.date),b2=parse(n.endDate);if(!b2||!a||b2<a)bad=bad||'Pick an end date on or after the start date.'}else n.endDate='';if(n.allDay!=='Specific time'){n.time='';n.endTime=''}}
   if(c==='profiles'){if(n.rel==='Joint account'){if((n.members||[]).length<2)bad=bad||'Pick at least 2 people who share this account.'}else n.members=[]}
   if(c==='tx'){if(n.type==='Transfer'){if(!(n.card||n.wallet)||!(n.toCard||n.toWallet))bad=bad||'Pick where the money comes from and where it goes.';else if((n.card&&n.card===n.toCard)||(!n.card&&!n.toCard&&n.wallet===n.toWallet))bad=bad||'From and to must be different.';n.category='Transfer'}else{n.toCard='';n.toWallet=''}}
+  if(c==='classes'&&n.endTime&&n.time&&n.endTime<=n.time)bad=bad||'The end time must be after the start time.';
   if(bad){$('#ferr').textContent=bad;return}
   if(c==='cards'){const cr=n.kind==='Credit';const val=cr?n.balance:n.start;const tmp={...n,id:fid};const s=o?cardSum(tmp):0;
    if(cr){if(val!=='')n.balance=val+s;n.start=o?o.start:''}
@@ -1224,8 +1267,11 @@ document.addEventListener('click',e=>{
  if(g('#notesB')||g('#goNotes')){close();location.hash='notes';return}
  if(g('#themeB')){setTheme(isDay()?'night':'day');return}
  if(g('#homeEye')){homeHide=!homeHide;try{localStorage.setItem('alex-hh',homeHide?'1':'0')}catch(x){}render();return}
- if(b=g('[data-bot]')){const [k,v]=b.dataset.bot.split(':');BOT[k]=v==='true'?true:v==='false'?false:v;saveBot();botRender();const sc=$('#sheet').scrollTop;openSettings();$('#sheet').scrollTop=sc;return}
+ if(b=g('[data-bot]')){const [k,v]=b.dataset.bot.split(':');BOT[k]=v==='true'?true:v==='false'?false:k==='evLead'?+v:v;if(k==='tone'){unlockAudio();setTimeout(()=>playTone(),50)}saveBot();botRender();const sc=$('#sheet').scrollTop;openSettings();$('#sheet').scrollTop=sc;return}
+ if(g('#botChat')){close();setTimeout(openChat,250);return}
+ if(g('#alTest')){unlockAudio();close();setTimeout(()=>fireAlert({title:'Test alert',sub:'This is how class reminders will look and sound.',col:'#22c3e6',say:'This is a test alert. Your classes will sound like this.'}),250);return}
  if(g('#botTry')){close();setTimeout(()=>{if(!BOT.on){BOT.on=true;saveBot();botRender()}botHush();botNext()},250);return}
+ if(b=g('[data-caltab]')){calTab=b.dataset.caltab;render();return}
  if(b=g('[data-theme-set]')){setTheme(b.dataset.themeSet);openSettings();return}
  if(g('#gear')){openSettings();return}
  if(g('#plock')){close();if(pinDoc())showLock();else{unlocked.clear();if(userPinTargets(cur).length)askUserPin(cur,()=>render(),true)}return}
@@ -1283,7 +1329,7 @@ const VIEWS=['home','documents','finance','calendar','notes'];
 function route(){const h=location.hash.slice(1);view=VIEWS.includes(h)?h:'home';render();window.scrollTo(0,0)}
 window.addEventListener('hashchange',route);
 /* ---------- Orbi bot ---------- */
-const BOTDEF={on:true,name:'Bolt',look:'robot',color:'#8b5cf6',speed:'normal',talk:'normal',topics:{pay:1,ev:1,doc:1,iou:1,tips:1},custom:[]};
+const BOTDEF={on:true,name:'Bolt',look:'robot',color:'#8b5cf6',speed:'normal',talk:'normal',topics:{cls:1,pay:1,ev:1,doc:1,iou:1,tips:1},custom:[],sound:true,tone:'chime',voice:true,evLead:15};
 let BOT=(()=>{try{const o=JSON.parse(localStorage.getItem('orbi-bot')||'{}');return{...BOTDEF,...o,topics:{...BOTDEF.topics,...(o.topics||{})},custom:Array.isArray(o.custom)?o.custom:[]}}catch(e){return{...BOTDEF}}})();
 const saveBot=()=>{try{localStorage.setItem('orbi-bot',JSON.stringify(BOT))}catch(e){}};
 const BOTCOL=['#8b5cf6','#3b82f6','#10b981','#f59e0b','#ef4444','#ec4899','#64748b'];
@@ -1302,6 +1348,7 @@ function botLines(){const t=today(),tk=ymd(t),out=[],tp=BOT.topics,nm=esc(BOT.na
  if(tp.pay){occ(addDays(t,-30),addDays(t,-1)).filter(x=>x.pay&&!x.paid).forEach(x=>out.push({p:0,text:`Heads up! <b>${esc(x.title)}</b>${x.amt?' ('+peso(x.amt)+')':''} was due ${fd(x.d)} and isn’t marked paid yet.`,go:'#finance'}));
   occ(t,addDays(t,7)).filter(x=>x.pay&&!x.paid).forEach(x=>{const n=dd(x.d);out.push({p:n<=1?0:2,text:`<b>${esc(x.title)}</b>${x.amt?' ('+peso(x.amt)+')':''} is due ${when(n)}${n>1?', on '+fd(x.d):''}.`,go:'#finance'})})}
  if(tp.ev)occ(t,addDays(t,3)).filter(x=>x.c==='events').forEach(x=>{const k=x.id+(x.os||x.ds);if(seen.has(k))return;seen.add(k);const n=dd(x.d);out.push({p:n===0?1:3,text:n===0?`Today: <b>${esc(x.title)}</b>${x.time?' at '+esc(x.time):''}${x.sub&&/^Day \d/.test(x.sub)?' ('+esc(x.sub)+')':''}. Good luck!`:`Coming up ${when(n)}: <b>${esc(x.title)}</b>${x.time?' at '+esc(x.time):''}.`,go:'#calendar'})});
+ if(tp.cls!==0){const nx=nextClass();if(nx&&days(nx.d)<=1){const ms=nx.st-new Date();out.push({p:ms<3*36e5&&ms>-36e5?0:3,text:ms<=0?`<b>${esc(nx.o.name)}</b> is going on now${nx.o.room?' in '+esc(nx.o.room):''}.`:`Next class: <b>${esc(nx.o.name)}</b>${nx.o.section?' ('+esc(nx.o.section)+')':''} ${days(nx.d)===1?'tomorrow at '+fmtT(nx.o.time):relMin(ms)+', at '+fmtT(nx.o.time)}${nx.o.room?' in '+esc(nx.o.room):''}.`,go:'#calendar'})}}
  if(tp.doc){P.docs.forEach(o=>{const d=parse(o.expires);if(!d)return;const n=dd(d);if(n<0&&n>-180)out.push({p:1,text:`Your <b>${esc(o.name)}</b> expired on ${fd(d)}. Time to renew it.`,go:'#documents'});else if(n>=0&&n<=60)out.push({p:n<=14?1:4,text:`Your <b>${esc(o.name)}</b> expires ${when(n)}${n>1?' ('+fd(d)+')':''}. Want to start renewing?`,go:'#documents'})})}
  if(tp.iou)(P.iou||[]).filter(o=>o.dir!=='I owe them'&&iouLeft(o)>0).slice(0,3).forEach(o=>out.push({p:4,text:`<b>${esc(o.person||'Someone')}</b> still owes you ${peso(iouLeft(o))}${o.reason?' for '+esc(o.reason):''}.`,go:'#finance'}));
  out.sort((a,b)=>a.p-b.p);
@@ -1318,13 +1365,15 @@ function botMode(m){const el=botEl();BS.mode=m;el.classList.toggle('walk',m==='w
 function botSay(line,ms){if(!line)return;const b=$('#bbub'),t=$('#bbt');clearInterval(BS.typing);botMode('talk');b.dataset.go=line.go||'';
  const head=`<small>${esc(BOT.name)}</small>`;b.classList.add('on');
  const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;const tmp=document.createElement('div');tmp.innerHTML=line.text;const plain=tmp.textContent;
- if(RM){t.innerHTML=head+line.text}else{let i=0;t.innerHTML=head+'<span class="bty"></span>';const sp=t.querySelector('.bty');BS.typing=setInterval(()=>{i+=2;sp.textContent=plain.slice(0,i);placeBubble();if(i>=plain.length){clearInterval(BS.typing);t.innerHTML=head+line.text;placeBubble()}},28)}
+ const fin=head+line.text+(line.noAct?'':botAct());if(RM){t.innerHTML=fin}else{let i=0;t.innerHTML=head+'<span class="bty"></span>';const sp=t.querySelector('.bty');BS.typing=setInterval(()=>{i+=2;sp.textContent=plain.slice(0,i);placeBubble();if(i>=plain.length){clearInterval(BS.typing);t.innerHTML=fin;placeBubble()}},28)}
+ if(line.speak)speakOut(plain);
  requestAnimationFrame(placeBubble);BS.until=performance.now()+(ms||Math.max(4500,plain.length*70));BS.nextTalk=BS.until+GAP[BOT.talk]}
 function botHush(){const b=$('#bbub');if(b)b.classList.remove('on');clearInterval(BS.typing);if(BS.mode==='talk'){botMode('idle');BS.until=performance.now()+1200}}
 function botNext(){const L=botLines();if(!L.length)return;
- if(!BS.greeted){BS.greeted=true;const n=L.filter(x=>!x.tip&&!x.custom).length;const hr=new Date().getHours();const g=hr<12?'Good morning':hr<18?'Good afternoon':'Good evening';
-  botSay({text:`${g}, <b>${esc(me().name||'friend')}</b>! I’m ${esc(BOT.name)}. ${n?`You have <b>${n}</b> thing${n>1?'s':''} coming up. Tap me and I’ll tell you.`:'Nothing urgent coming up. Nice!'}`});return}
+ if(!BS.greeted){BS.greeted=true;const n=L.filter(x=>!x.tip&&!x.custom).length;const ct=classesOn(today()).length;const hr=new Date().getHours();const g=hr<12?'Good morning':hr<18?'Good afternoon':'Good evening';
+  botSay({text:`${g}, <b>${esc(me().name||'friend')}</b>! I’m ${esc(BOT.name)}. ${ct?`You have <b>${ct}</b> class${ct>1?'es':''} today. `:''}${n?`You have <b>${n}</b> thing${n>1?'s':''} coming up. Tap me and I’ll tell you.`:'Nothing urgent coming up. Nice!'}`});return}
  BS.idx=BS.idx%L.length;botSay(L[BS.idx]);BS.idx++}
+function botAct(){return `<div class="bbac"><button type="button" data-bact="talk">🎤 Talk to me</button><button type="button" data-bact="next">Next</button></div>`}
 function botTick(now){BS.raf=requestAnimationFrame(botTick);const el=botEl();if(!el||el.hidden||document.hidden){BS.last=now;return}
  const dt=Math.min(64,now-(BS.last||now));BS.last=now;if(BS.drag)return;const floor=botFloor();
  if(BS.y<floor-1||BS.y>floor+1)BS.y+=(floor-BS.y)*Math.min(1,dt/180);
@@ -1337,14 +1386,104 @@ function botRender(){const el=botEl();if(!el)return;const show=BOT.on&&!document
  if(show&&!BS.raf){BS.y=botFloor();BS.x=-62;BS.tx=Math.min(innerWidth-70,innerWidth*.18+40);botMode(matchMedia('(prefers-reduced-motion: reduce)').matches?'idle':'walk');if(matchMedia('(prefers-reduced-motion: reduce)').matches)BS.x=12;BS.nextTalk=performance.now()+3500;BS.raf=requestAnimationFrame(botTick)}
  if(!show){botHush()}}
 (()=>{const el=botEl(),bd=$('#bbody');if(!el)return;let st=null,moved=false;
- bd.addEventListener('pointerdown',e=>{st={x:e.clientX,y:e.clientY,bx:BS.x,by:BS.y,t:performance.now()};moved=false;bd.setPointerCapture(e.pointerId)});
+ let lp=0;bd.addEventListener('pointerdown',e=>{unlockAudio();st={x:e.clientX,y:e.clientY,bx:BS.x,by:BS.y,t:performance.now()};moved=false;bd.setPointerCapture(e.pointerId);clearTimeout(lp);lp=setTimeout(()=>{if(st&&!moved){st=null;botHush();openChat()}},650)});
  bd.addEventListener('pointermove',e=>{if(!st)return;const dx=e.clientX-st.x,dy=e.clientY-st.y;if(!moved&&Math.hypot(dx,dy)>8){moved=true;BS.drag=1;el.classList.add('drag');botMode('idle')}if(moved){BS.x=st.bx+dx;BS.y=Math.max(60,Math.min(innerHeight-80,st.by+dy));if(dx)BS.dir=Math.sign(dx);botApply()}});
- const up=()=>{if(!st)return;if(moved){BS.drag=null;el.classList.remove('drag');BS.until=performance.now()+1200}else{if(BS.mode==='talk'&&$('#bbub').classList.contains('on')){botHush();setTimeout(botNext,150)}else botNext();el.classList.add('wave');setTimeout(()=>el.classList.remove('wave'),1300)}st=null};
+ const up=()=>{clearTimeout(lp);if(!st)return;if(moved){BS.drag=null;el.classList.remove('drag');BS.until=performance.now()+1200}else{if(BS.mode==='talk'&&$('#bbub').classList.contains('on')){botHush();setTimeout(botNext,150)}else botNext();el.classList.add('wave');setTimeout(()=>el.classList.remove('wave'),1300)}st=null};
  bd.addEventListener('pointerup',up);bd.addEventListener('pointercancel',()=>{if(st&&moved){BS.drag=null;el.classList.remove('drag')}st=null});
  bd.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();botNext()}});
- $('#bbub').addEventListener('click',e=>{if(e.target.closest('#bbx')){botHush();BS.nextTalk=performance.now()+GAP[BOT.talk];return}const go=$('#bbub').dataset.go;botHush();if(go&&location.hash!==go)location.hash=go});
+ $('#bbub').addEventListener('click',e=>{const ba=e.target.closest('[data-bact]');if(ba){if(ba.dataset.bact==='talk'){botHush();openChat()}else{botHush();setTimeout(botNext,120)}return}if(e.target.closest('#bbx')){botHush();BS.nextTalk=performance.now()+GAP[BOT.talk];return}const go=$('#bbub').dataset.go;botHush();if(go&&location.hash!==go)location.hash=go});
  addEventListener('resize',()=>{BS.x=Math.min(BS.x,innerWidth-62);BS.y=botFloor()});
  setTimeout(botRender,600)})();
+/* ---------- alerts, sound, voice ---------- */
+let ACX=null;function unlockAudio(){try{if(!ACX){const A=window.AudioContext||window.webkitAudioContext;if(A)ACX=new A()}if(ACX&&ACX.state==='suspended')ACX.resume()}catch(e){}}
+document.addEventListener('pointerdown',unlockAudio,{once:true,capture:true});
+function playTone(kind){if(!BOT.sound)return;unlockAudio();const a=ACX;if(!a)return;const t0=a.currentTime+.02;kind=kind||BOT.tone;
+ const note=(f,s,d,type='sine',v=.25)=>{const o=a.createOscillator(),g=a.createGain();o.type=type;o.frequency.value=f;g.gain.setValueAtTime(0,t0+s);g.gain.linearRampToValueAtTime(v,t0+s+.015);g.gain.exponentialRampToValueAtTime(.0008,t0+s+d);o.connect(g);g.connect(a.destination);o.start(t0+s);o.stop(t0+s+d+.05)};
+ if(kind==='bell'){for(let r=0;r<6;r++){note(988,r*.22,.5,'triangle',.22);note(1976,r*.22,.25,'sine',.06)}}
+ else if(kind==='beep'){[0,.28,.56].forEach(s=>note(880,s,.18,'square',.08))}
+ else{[[659,0],[784,.16],[988,.32],[1319,.5]].forEach(([f,s])=>{note(f,s,1.1,'sine',.2);note(f*2,s,.4,'sine',.04)})}}
+let VOICES=[];const loadV=()=>{try{VOICES=speechSynthesis.getVoices()}catch(e){}};if(window.speechSynthesis){loadV();speechSynthesis.onvoiceschanged=loadV}
+function speakOut(text){if(!BOT.voice||!window.speechSynthesis||!text)return;try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text.replace(/₱/g,'pesos ').replace(/\s+/g,' '));const v=VOICES.find(v=>/en-PH/i.test(v.lang))||VOICES.find(v=>/^en/i.test(v.lang));if(v)u.voice=v;u.rate=1.02;u.pitch=1.25;speechSynthesis.speak(u)}catch(e){}}
+let ALT=0;function fireAlert({title,sub,col,say,go}){const b=$('#alertb');$('#alt').textContent=title;$('#als').textContent=sub||'';b.style.setProperty('--cc',col||'var(--acc)');$('#alic').innerHTML=ICN.book;$('#alic').style.setProperty('--tc',col||'var(--acc)');b.dataset.go=go||'';b.classList.add('on');playTone();clearTimeout(ALT);ALT=setTimeout(()=>b.classList.remove('on'),45000);
+ if(BOT.on&&!$('#bot').hidden){botHush();botSay({text:esc(say||title),go,speak:true,noAct:true},9000)}else speakOut(say||title);
+ try{if(window.Notification&&Notification.permission==='granted'&&document.hidden)new Notification(title,{body:sub||'',icon:'icons/icon-192.png'})}catch(e){}}
+$('#alertb').addEventListener('click',e=>{const b=$('#alertb');b.classList.remove('on');if(!e.target.closest('#alok')&&b.dataset.go&&location.hash!==b.dataset.go)location.hash=b.dataset.go});
+let FIRED=(()=>{try{return JSON.parse(localStorage.getItem('orbi-fired')||'{}')}catch(e){return{}}})();
+function checkAlerts(){const now=new Date(),k=ymd(today()),nm=now.getHours()*60+now.getMinutes()+now.getSeconds()/60;const fire=(key,at,start,fn)=>{if(FIRED[key])return;if(nm>=at&&nm<start+1){FIRED[key]=Date.now();try{localStorage.setItem('orbi-fired',JSON.stringify(FIRED))}catch(e){}fn()}};
+ classesOn(today()).forEach(o=>{const L=leadMin(o.remind);if(L<0)return;const s=hm(o.time);if(s==null)return;fire('c|'+o.id+'|'+k+'|'+L,s-L,s,()=>{const left=Math.max(0,Math.round(s-nm));fireAlert({title:left?`${o.name} starts in ${left} min`:`${o.name} is starting now`,sub:[fmtT(o.time)+(o.endTime?'–'+fmtT(o.endTime):''),o.section,o.room].filter(Boolean).join(' · '),col:clsCol(o),say:`${left?`Heads up! ${o.name}${o.section?' with '+o.section:''} starts in ${left} minute${left>1?'s':''}`:`${o.name} is starting now`}${o.room?', in '+o.room:''}.`,go:'#calendar'})})});
+ occ(today(),today()).filter(x=>x.c==='events'&&x.time).forEach(x=>{const ev=(P.events||[]).find(q=>q.id===x.id)||{};const L=ev.kind==='Reminder'?0:+BOT.evLead||0;const s=hm(x.time);if(s==null)return;fire('e|'+x.id+'|'+k+'|'+L,s-L,s,()=>{const left=Math.max(0,Math.round(s-nm));fireAlert({title:ev.kind==='Reminder'?`Reminder: ${x.title}`:left?`${x.title} in ${left} min`:`${x.title} is starting`,sub:fmtT(x.time),col:'var(--cal)',say:ev.kind==='Reminder'?`Hey ${me().name||''}! Reminder: ${x.title}.`:left?`${x.title} starts in ${left} minutes.`:`${x.title} is starting now.`,go:'#calendar'})})});
+ const old=Date.now()-3*864e5;let ch=0;for(const key in FIRED)if(FIRED[key]<old){delete FIRED[key];ch=1}if(ch)try{localStorage.setItem('orbi-fired',JSON.stringify(FIRED))}catch(e){}}
+setInterval(checkAlerts,15000);setTimeout(checkAlerts,4000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)checkAlerts()});
+
+/* ---------- talk to the bot ---------- */
+let CHAT=[];const SR=window.SpeechRecognition||window.webkitSpeechRecognition;let REC=null;
+const MICI='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>';
+function openChat(){lastFocus=document.activeElement;unlockAudio();if(!CHAT.length)CHAT.push({me:0,h:`Hi ${esc(me().name||'')}! I’m <b>${esc(BOT.name)}</b>. Ask me what’s next, or tell me to remind you about something.`});
+ $('#sheet').innerHTML=`<div class="sh-h"><h2>Talk to ${esc(BOT.name)}</h2><button type="button" class="x" id="fx" aria-label="Close">×</button></div><div class="chat" id="chatl" aria-live="polite"></div>
+ <form class="chin" id="chf"><input id="chi" placeholder="Type or tap the mic…" autocomplete="off" maxlength="200" aria-label="Message to ${esc(BOT.name)}">${SR?`<button type="button" class="mic" id="micb" aria-label="Speak">${MICI}</button>`:''}<button class="btn" style="min-width:70px">Send</button></form>
+ <div class="chips">${['What’s my next class?','What do I have today?','Remind me to check papers at 4pm','Add class Science on Mon Wed Fri at 9am to 10am','Payments due','Help'].map(t=>`<button type="button" data-chip="${esc(t)}">${esc(t)}</button>`).join('')}</div>
+ ${SR?'':'<p class="hint">Voice isn’t available in this browser, so type instead. In Safari on iPad and iPhone, voice works when Orbi is installed from its website.</p>'}`;
+ $('#ov').classList.add('on');drawChat();$('#fx').onclick=close;$('#chf').onsubmit=e=>{e.preventDefault();const v=$('#chi').value.trim();if(v){$('#chi').value='';ask(v)}};
+ document.querySelectorAll('[data-chip]').forEach(b=>b.onclick=()=>ask(b.dataset.chip));if($('#micb'))$('#micb').onclick=listen;setTimeout(()=>$('#chi')&&$('#chi').focus(),80)}
+function drawChat(){const l=$('#chatl');if(!l)return;l.innerHTML=CHAT.slice(-30).map(m=>`<div class="cm ${m.me?'me':'bt'}">${m.me?esc(m.t):m.h}</div>`).join('');l.scrollTop=l.scrollHeight}
+async function ask(q){CHAT.push({me:1,t:q});drawChat();let r;try{r=await botBrain(q)}catch(e){r='Sorry, something went wrong. Try saying it another way.'}CHAT.push({me:0,h:r});drawChat();const d=document.createElement('div');d.innerHTML=r;speakOut(d.textContent)}
+function listen(){const b=$('#micb');if(!SR||!b)return;if(REC){try{REC.stop()}catch(e){}return}try{speechSynthesis&&speechSynthesis.cancel()}catch(e){}
+ try{REC=new SR();REC.lang='en-PH';REC.interimResults=true;REC.maxAlternatives=1;let fin='';
+  REC.onresult=e=>{let t='';for(const r of e.results){t+=r[0].transcript;if(r.isFinal)fin=t}$('#chi').value=t};
+  REC.onerror=e=>{CHAT.push({me:0,h:e.error==='not-allowed'||e.error==='service-not-allowed'?'I can’t hear you because microphone access is blocked here. Type instead, or allow the microphone for this site.':'I didn’t catch that. Tap the mic and try again.'});drawChat()};
+  REC.onend=()=>{b.classList.remove('rec');REC=null;const v=($('#chi')||{}).value;if(v&&v.trim()){$('#chi').value='';ask(v.trim())}};
+  REC.start();b.classList.add('rec')}catch(e){REC=null;CHAT.push({me:0,h:'Voice isn’t available here. Type instead.'});drawChat()}}
+// parsing helpers
+const MON=['jan','feb','mar','apr','may','jun','jul','aug','sep','oct','nov','dec'];
+function pTime(s){if(/\bnoon\b/.test(s))return '12:00';if(/\bmidnight\b/.test(s))return '00:00';const m=/\b(\d{1,2})(?::(\d{2}))?\s*(a\.?m\.?|p\.?m\.?|am|pm)?\b/.exec(s);if(!m)return null;let H=+m[1],M=+(m[2]||0);if(H>23||M>59)return null;const ap=(m[3]||'').replace(/\./g,'');
+ if(ap==='pm'&&H<12)H+=12;else if(ap==='am'&&H===12)H=0;else if(!ap&&H>=1&&H<=6)H+=12;return String(H).padStart(2,'0')+':'+String(M).padStart(2,'0')}
+function pDate(s){const t=today();if(/\btoday|tonight|this (morning|afternoon|evening)\b/.test(s))return t;if(/\btomorrow|tmrw|bukas\b/.test(s))return addDays(t,1);
+ const wd=DOWL.findIndex(d=>new RegExp('\\b(next )?'+d.toLowerCase()+'\\b').test(s));if(wd>=0){let n=(wd-t.getDay()+7)%7;if(n===0)n=7;return addDays(t,n)}
+ let m=/\b(jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\.?\s+(\d{1,2})\b/.exec(s)||null,mo,dd;if(m){mo=MON.indexOf(m[1]);dd=+m[2]}else{m=/\b(\d{1,2})\s+(jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\b/.exec(s);if(m){dd=+m[1];mo=MON.indexOf(m[2])}else{m=/\b(\d{1,2})\/(\d{1,2})\b/.exec(s);if(m){mo=+m[1]-1;dd=+m[2]}}}
+ if(mo>=0&&dd){let d=new Date(t.getFullYear(),mo,dd);if(d<t)d=new Date(t.getFullYear()+1,mo,dd);return d}return null}
+function pDays(s){if(/\b(weekdays|mon(day)?\s*(to|-|–|through)\s*fri(day)?)\b/.test(s))return[1,2,3,4,5];if(/\b(everyday|every day|daily)\b/.test(s))return[0,1,2,3,4,5,6];const out=[];const ab=['sun','mon','tue','wed','thu','fri','sat'];
+ ab.forEach((a,i)=>{if(new RegExp('\\b'+a+'[a-z]*\\b').test(s))out.push(i)});if(/\bmwf\b/.test(s))out.push(1,3,5);if(/\btth\b/.test(s))out.push(2,4);return[...new Set(out)].sort()}
+const strip=(s,...res)=>{res.forEach(r=>s=s.replace(r,' '));return s.replace(/\s+/g,' ').trim()};
+const fmtDay=d=>days(d)===0?'today':days(d)===1?'tomorrow':d.toLocaleDateString('en-PH',{weekday:'long',month:'short',day:'numeric'});
+async function botBrain(raw){const s=' '+raw.toLowerCase().replace(/[’']/g,"'").replace(/[?!]/g,'')+' ';const nm=esc(me().name||'');
+ const TIMEP=/\b(at|by|@)\s*\d{1,2}(:\d{2})?\s*(a\.?m\.?|p\.?m\.?|am|pm)?|\b\d{1,2}(:\d{2})?\s*(am|pm)\b|\bnoon\b|\bmidnight\b/g,DATEP=/\b(on\s+)?(today|tonight|tomorrow|tmrw|bukas|next\s+\w+day|(on\s+)?(sun|mon|tues?|wed(nes)?|thu(rs)?|fri|sat(ur)?)(day)?|(jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\.?\s+\d{1,2}|\d{1,2}\s+(jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*|\d{1,2}\/\d{1,2})\b/g;
+ if(/^\s*(hi|hello|hey|yo|good (morning|afternoon|evening)|kumusta)\b/.test(s))return `Hi ${nm}! What can I do for you?`;
+ if(/\b(thank|thanks|salamat|ty)\b/.test(s))return 'You’re welcome! 😊';
+ if(/\bhelp|what can you do\b/.test(s))return `I can:<br>• Tell you your <b>next class</b> or <b>today’s schedule</b><br>• <b>Remind you</b>: “Remind me to check papers at 4pm”, “in 20 minutes”, “tomorrow at 7am”<br>• <b>Add a class</b>: “Add class English on Tue Thu at 1pm to 2pm room 12”<br>• <b>Add an event</b>: “Add event Faculty meeting on Friday at 3pm”<br>• Tell you <b>payments due</b> or your <b>total money</b><br>• <b>Open</b> Finance, Documents, Calendar or Notes<br>• Turn the <b>sound</b> on or off`;
+ if(/\b(mute|be quiet|sound off|turn off (the )?sound|stop talking)\b/.test(s)){BOT.sound=false;BOT.voice=false;saveBot();try{speechSynthesis.cancel()}catch(e){}return 'Okay, I’ll keep quiet. Alerts will still pop up on screen.'}
+ if(/\b(unmute|sound on|turn on (the )?sound|talk again)\b/.test(s)){BOT.sound=true;BOT.voice=true;saveBot();playTone();return 'Sound is back on!'}
+ const op=/\b(open|go to|show)\s+(finance|money|documents?|docs|calendar|notes|home|classes|schedule)\b/.exec(s);if(op){const k=op[2];if(/class|schedule/.test(k)){calTab='classes';location.hash='#calendar';render()}else location.hash='#'+({money:'finance',docs:'documents',document:'documents'}[k]||k);return `Opening ${esc(k)}.`}
+ // remind me
+ const rm=/\b(remind me|reminder|paalala)\b/.test(s);
+ if(rm){let what=strip(s,/\b(please|pls|can you|could you|set a|set an|add a|add an)\b/g,/\b(remind me|reminder|paalala)\b/g,TIMEP,DATEP,/\bin\s+\d+\s*(minutes?|mins?|hours?|hrs?)\b/g,/\b(to|about|that|na|i need to)\b\s*/,/\b(at|on|by|later)\s*$/g);
+  what=what.replace(/^(to|about)\s+/,'');if(!what)return 'What should I remind you about? Try: “Remind me to submit grades at 3pm.”';
+  let d=null,time=null;const inm=/\bin\s+(\d+)\s*(minutes?|mins?|hours?|hrs?)\b/.exec(s);
+  if(inm){const ms=+inm[1]*(/^h/.test(inm[2])?60:1)*6e4;const at=new Date(Date.now()+ms);d=new Date(at.getFullYear(),at.getMonth(),at.getDate());time=String(at.getHours()).padStart(2,'0')+':'+String(at.getMinutes()).padStart(2,'0')}
+  else{time=pTime(s.replace(DATEP,' '));d=pDate(s)||today();if(!time)return `At what time should I remind you to <b>${esc(what)}</b>? Say it again with a time, like “at 4pm”.`;if(days(d)===0&&hm(time)<=new Date().getHours()*60+new Date().getMinutes()){if(!pDate(s))d=addDays(d,1)}}
+  const cap=what.charAt(0).toUpperCase()+what.slice(1);await save('events',{id:uid(),title:cap,kind:'Reminder',span:'One day',date:ymd(d),allDay:'Specific time',time,endTime:'',repeat:'None',note:'Added by '+BOT.name,pid:cur});
+  return `Got it! I’ll remind you to <b>${esc(what)}</b> ${fmtDay(d)} at <b>${fmtT(time)}</b>. 🔔`}
+ // add class
+ if(/\b(add|new|create)\b.*\b(class|subject)\b/.test(s)){const dys=pDays(s);const TRE=/(?:\b(?:at|from|to|until)\s+|[-–]\s*)(\d{1,2}(?::\d{2})?\s*(?:am|pm|a\.m\.|p\.m\.)?)|\b(\d{1,2}(?::\d{2})?\s*(?:am|pm|a\.m\.|p\.m\.))|\b(\d{1,2}:\d{2})\b/g;const tms=[...s.replace(DATEP,' ').matchAll(TRE)].map(m=>pTime(m[1]||m[2]||m[3])).filter(Boolean);
+  const room=(/\b(?:room|rm)\s*([\w-]+)/.exec(s)||[])[1];const SECR=/\b(?:(?:section|sec)\s+(?:grade\s+)?|grade\s+)[\w-]+(?:\s*-\s*\w+)?/;const sec=(SECR.exec(s)||[])[0];
+  let name=strip(s,/\b(please|pls|can you|could you)\b/g,/\b(add|new|create)\b(\s+a)?\s*(class|subject)\b/,/\b(?:room|rm)\s*[\w-]+/,SECR,TRE,/\b(every|on|at|from|to|until|and|weekdays|daily|everyday|mwf|tth)\b/g,/\b(sun|mon|tue|wed|thu|fri|sat)[a-z]*\b/g,/[,&–]/g,/\s-\s/g);
+  if(!name)return 'What’s the subject? Try: “Add class Math on Mon Wed at 8am to 9am room 204.”';if(!dys.length)return `Which days is <b>${esc(name)}</b>? Try adding “on Mon Wed Fri”.`;if(!tms.length)return `What time does <b>${esc(name)}</b> start? Try adding “at 8am to 9am”.`;
+  const cap=name.split(' ').map(w=>w.length<=2&&/^[a-z]+$/.test(w)?w.toUpperCase():w.charAt(0).toUpperCase()+w.slice(1)).join(' ');const o={id:uid(),name:cap,section:sec?sec.replace(/^(section|sec)\s+/,'').replace(/\b\w/g,c=>c.toUpperCase()):'',room:room?'Room '+room.toUpperCase():'',days:dys,time:tms[0],endTime:tms[1]&&tms[1]>tms[0]?tms[1]:'',remind:'15 minutes before',color:['Purple','Blue','Green','Amber','Red','Pink'][(P.classes||[]).length%6],from:'',until:'',note:'',pid:cur};await save('classes',o);
+  return `Added <b>${esc(cap)}</b> on ${dys.map(i=>DOW[i]).join(', ')} at ${clsWhen(o)}${o.room?' in '+esc(o.room):''}. I’ll ring 15 minutes before. 📚`}
+ // add event
+ if(/\b(add|create|schedule|new)\b.*\b(event|meeting|appointment)\b/.test(s)){const d=pDate(s);const time=pTime(s.replace(DATEP,' '));let what=strip(s,/\b(please|pls|can you|could you)\b/g,/\b(add|create|schedule|new)\b(\s+(an?|the))?(\s+event)?\b/,TIMEP,DATEP,/\b(called|named|for|on|at)\b\s*$/g,/^\s*(called|named)\s+/);if(!what)what='Event';if(!d)return `What day is <b>${esc(what)}</b>? Say it again with a day, like “on Friday”.`;
+  const cap=what.charAt(0).toUpperCase()+what.slice(1);await save('events',{id:uid(),title:cap,kind:/meeting/.test(s)?'Appointment':'Event',span:'One day',date:ymd(d),allDay:time?'Specific time':'Whole day',time:time||'',endTime:'',repeat:'None',note:'Added by '+BOT.name,pid:cur});
+  return `Added <b>${esc(cap)}</b> on ${fmtDay(d)}${time?' at '+fmtT(time):''}. 🗓️`}
+ // next class
+ if(/\b(next class|next subject|what class|my class|klase)\b/.test(s)){const nx=nextClass();if(!nx)return (P.classes||[]).length?'No more classes this week. 🎉':'You haven’t added any classes yet. Say “Add class Math on Mon Wed at 8am”.';const ms=nx.st-new Date();return `Your next class is <b>${esc(nx.o.name)}</b>${nx.o.section?' with '+esc(nx.o.section):''}, ${days(nx.d)===0?(ms<=0?'happening now':relMin(ms)+' at '+fmtT(nx.o.time)):fmtDay(nx.d)+' at '+fmtT(nx.o.time)}${nx.o.room?' in '+esc(nx.o.room):''}.`}
+ // schedule today / tomorrow / weekday
+ if(/\b(today|tomorrow|bukas|schedule|agenda|what do i have|what's on|whats on|plans)\b/.test(s)){const d=pDate(s)||today();const cl=classesOn(d);const it=occ(d,d).filter(x=>!x.paid&&!x.got);
+  if(!cl.length&&!it.length)return `Nothing on ${fmtDay(d)}. Enjoy! 🌙`;
+  return `Here’s ${fmtDay(d)}:<br>${cl.map(o=>`📚 <b>${esc(o.name)}</b> · ${esc(clsWhen(o))}${o.room?' · '+esc(o.room):''}`).concat(it.map(x=>`${x.pay?'💸':x.c==='docs'?'📄':'🗓️'} <b>${esc(x.title)}</b>${x.time?' · '+fmtT(x.time):''}${x.amt?' · '+peso(x.amt):''}`)).join('<br>')}`}
+ if(/\b(payment|payments|bills?|due|utang|owe)\b/.test(s)){const L=occ(addDays(today(),-30),addDays(today(),14)).filter(x=>x.pay&&!x.paid);if(!L.length)return 'No payments due in the next 2 weeks. 👍';return `Payments due:<br>${L.slice(0,8).map(x=>`💸 <b>${esc(x.title)}</b> · ${peso(x.amt)} · ${days(x.d)<0?'overdue':fmtDay(x.d)}`).join('<br>')}`}
+ if(/\b(how much money|total (funds|money)|balance|pera|money do i have)\b/.test(s)){const tot=P.cards.filter(c=>!isCr(c)).reduce((a,c)=>a+cardBal(c),0);return `You have about <b>${peso(tot)}</b> across your cards and accounts.`}
+ if(/\b(time|oras)\b/.test(s))return `It’s <b>${new Date().toLocaleTimeString('en-PH',{hour:'numeric',minute:'2-digit'})}</b>.`;
+ if(/\b(who are you|your name)\b/.test(s))return `I’m <b>${esc(BOT.name)}</b>, your Orbi helper. 🤖`;
+ return `Hmm, I didn’t get that. Try “What’s my next class?”, “Remind me to call Mom at 7pm” or “Help”.`}
 function botSettingsHTML(){const s=(k,v,l)=>`<button data-bot="${k}:${v}" class="${String(BOT[k])===String(v)?'on':''}">${l}</button>`;
  return `<h3 class="sh3">Orbi bot</h3>
  <div class="seg" style="margin:0 0 10px">${s('on','true','On')}${s('on','false','Off')}</div>
@@ -1353,9 +1492,16 @@ function botSettingsHTML(){const s=(k,v,l)=>`<button data-bot="${k}:${v}" class=
  <p class="hint" style="margin:10px 0 6px">Color</p><div class="bcol">${BOTCOL.map(c=>`<button data-bot="color:${c}" class="${BOT.color===c?'on':''}" style="background:${c}" aria-label="Color ${c}"></button>`).join('')}</div>
  <p class="hint" style="margin:10px 0 4px">Walking speed</p><div class="seg" style="margin:0">${s('speed','slow','Slow')}${s('speed','normal','Normal')}${s('speed','fast','Fast')}</div>
  <p class="hint" style="margin:10px 0 4px">How often it talks</p><div class="seg" style="margin:0">${s('talk','often','Often')}${s('talk','normal','Normal')}${s('talk','rare','Rarely')}</div>
- <p class="hint" style="margin:10px 0 4px">What it reminds you about</p><div class="bchk">${[['pay','Payments'],['ev','Events'],['doc','Document expiry'],['iou','Money owed to you'],['tips','Tips']].map(([k,l])=>`<label><input type="checkbox" data-bottopic="${k}" ${BOT.topics[k]?'checked':''}>${l}</label>`).join('')}</div>
+ <p class="hint" style="margin:10px 0 4px">What it reminds you about</p><div class="bchk">${[['cls','Classes'],['pay','Payments'],['ev','Events'],['doc','Document expiry'],['iou','Money owed to you'],['tips','Tips']].map(([k,l])=>`<label><input type="checkbox" data-bottopic="${k}" ${BOT.topics[k]?'checked':''}>${l}</label>`).join('')}</div>
  <label class="fl" style="margin-top:10px"><span>Your own messages (one per line)</span><textarea id="botCustom" rows="3" placeholder="e.g. Drink water!&#10;No milk tea this week">${esc(BOT.custom.join('\n'))}</textarea></label>
- <div class="frow"><button type="button" class="btn ghost" id="botTry">Say something now</button></div>`}
+ <div class="frow"><button type="button" class="btn ghost" id="botTry">Say something now</button><button type="button" class="btn ghost" id="botChat">🎤 Talk to ${esc(BOT.name)}</button></div>
+ <h3 class="sh3">Alerts and sound</h3>
+ <div class="seg" style="margin:0 0 6px">${s('sound','true','Sound on')}${s('sound','false','Sound off')}</div>
+ <p class="hint" style="margin:10px 0 4px">Alert sound</p><div class="seg" style="margin:0">${s('tone','chime','Chime')}${s('tone','bell','School bell')}${s('tone','beep','Beep')}</div>
+ <p class="hint" style="margin:10px 0 4px">${esc(BOT.name)} reads alerts out loud</p><div class="seg" style="margin:0">${s('voice','true','On')}${s('voice','false','Off')}</div>
+ <p class="hint" style="margin:10px 0 4px">Remind me before events with a time</p><div class="seg" style="margin:0">${s('evLead','0','On time')}${s('evLead','15','15 min')}${s('evLead','30','30 min')}${s('evLead','60','1 hour')}</div>
+ <div class="frow"><button type="button" class="btn ghost" id="alTest">Test the alert</button></div>
+ <p class="hint">Classes use the reminder time set on each class. Alerts ring while Orbi is open on screen. For alerts when it’s closed, ask Claude to add your classes to your phone’s calendar.</p>`}
 function bindBotSettings(){const n=$('#botName'),c=$('#botCustom');if(n)n.oninput=()=>{BOT.name=n.value.trim()||'Bolt';saveBot();botRender()};if(c)c.oninput=()=>{BOT.custom=c.value.split('\n').map(s=>s.trim()).filter(Boolean).slice(0,30);saveBot()};
  document.querySelectorAll('[data-bottopic]').forEach(x=>x.onchange=()=>{BOT.topics[x.dataset.bottopic]=x.checked?1:0;saveBot()})}
 (()=>{const cv=document.getElementById('space');if(!cv||!cv.getContext)return;const cx=cv.getContext('2d');const RM=matchMedia('(prefers-reduced-motion: reduce)');
