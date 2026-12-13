@@ -9,6 +9,7 @@ Orbi is a personal life organizer:
 - **Documents:** IDs, certificates and other records, with expiry reminders and attached files
 - **Calendar:** events, multi-day events, due dates and document expiry in one view
 - **Notes:** a vault for notes and logins, encrypted with a master password (AES-GCM), plus a Files library for photos, videos and any other file
+- **Orbi bot:** a little robot that walks around the screen and reminds you about payments, events and expiring documents. Change its name, look, color and messages in Settings
 - **Extras:** multiple users, joint accounts, a PIN lock, day and night mode, backup and restore
 
 ## Install on your iPad or phone

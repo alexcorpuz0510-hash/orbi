@@ -19,7 +19,7 @@ button{cursor:pointer}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 #space{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none;display:block}
 html{background:var(--bg)}body{background:transparent}
-</style></head><body><canvas id="space" aria-hidden="true"></canvas>
+</style></head><body><canvas id="space" aria-hidden="true"></canvas><div id="bot" class="bot" hidden><div class="bbub" id="bbub" role="status" aria-live="polite"><span id="bbt"></span><button type="button" class="bbx" id="bbx" aria-label="Hide message">×</button></div><button type="button" class="bbody" id="bbody" aria-label="Orbi bot. Tap for your next reminder"><span class="bflip" id="bflip"></span></button></div>
 
 <style>
 .app{max-width:760px;margin:0 auto;padding:calc(env(safe-area-inset-top) + 10px) 16px calc(96px + env(safe-area-inset-bottom))}
@@ -305,6 +305,36 @@ img.av{border-radius:50%;object-fit:cover;flex:none}
 .mag.magon{transition:translate .12s ease-out,scale .2s ease}
 .mag:active{scale:.94}
 @media(prefers-reduced-motion:reduce){.mag,.mag.magon{transition:none;translate:none!important}}
+.bot{position:fixed;left:0;top:0;z-index:5;pointer-events:none;will-change:transform}.bot[hidden]{display:none}
+.bbody{pointer-events:auto;width:58px;height:70px;padding:0;border:0;background:none;display:block;touch-action:none;cursor:grab;filter:drop-shadow(0 6px 10px rgba(0,0,0,.35))}
+.bot.big .bbody{width:72px;height:86px}.bflip{display:block;width:100%;height:100%;transition:transform .25s}.bot.left .bflip{transform:scaleX(-1)}
+.bflip svg{width:100%;height:100%;overflow:visible}
+.bot .lg{transform-box:fill-box;transform-origin:50% 0}.bot .ar{transform-box:fill-box;transform-origin:50% 8%}
+.bot.walk .lg1{animation:bleg .5s ease-in-out infinite}.bot.walk .lg2{animation:bleg .5s ease-in-out infinite reverse}
+.bot.walk .ar1{animation:barm .5s ease-in-out infinite reverse}.bot.walk .ar2{animation:barm .5s ease-in-out infinite}
+.bot.walk .bt{animation:bbob .25s ease-in-out infinite alternate}
+.bot.talk .bt{animation:btalk .35s ease-in-out infinite alternate}.bot.talk .mo{animation:bmouth .18s steps(2) infinite}
+.bot.wave .ar2{animation:bwave .3s ease-in-out 4 alternate}
+.bot .ey{transform-box:fill-box;transform-origin:center;animation:bblink 4.5s infinite}
+.bot .ant{animation:bant 1.6s ease-in-out infinite alternate}
+.bot.drag .bbody{cursor:grabbing}.bot.drag .bt{transform:rotate(-8deg)}
+@keyframes bleg{from{transform:rotate(22deg)}to{transform:rotate(-22deg)}}
+@keyframes barm{from{transform:rotate(18deg)}to{transform:rotate(-18deg)}}
+@keyframes bbob{from{transform:translateY(0)}to{transform:translateY(-2px)}}
+@keyframes btalk{from{transform:translateY(0) rotate(-2deg)}to{transform:translateY(-2px) rotate(2deg)}}
+@keyframes bmouth{0%{transform:scaleY(.3)}100%{transform:scaleY(1)}}
+@keyframes bwave{from{transform:rotate(-150deg)}to{transform:rotate(-110deg)}}
+@keyframes bblink{0%,94%,100%{transform:scaleY(1)}96%{transform:scaleY(.1)}}
+@keyframes bant{from{opacity:.55}to{opacity:1}}
+.bot .mo{transform-box:fill-box;transform-origin:center}
+.bbub{position:absolute;bottom:calc(100% + 8px);left:50%;pointer-events:auto;width:max-content;max-width:min(270px,80vw);background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:18px;padding:11px 30px 11px 14px;font-size:14px;line-height:1.4;font-weight:600;box-shadow:0 14px 34px rgba(0,0,0,.35);opacity:0;transform:translate(var(--bx,-50%),8px) scale(.92);transform-origin:50% 100%;transition:opacity .2s,transform .25s cubic-bezier(.2,.9,.3,1.3);visibility:hidden;cursor:pointer}
+.bbub.on{opacity:1;visibility:visible;transform:translate(var(--bx,-50%),0) scale(1)}
+.bbub::after{content:"";position:absolute;bottom:-7px;left:var(--tail,50%);width:12px;height:12px;background:var(--card);border-right:1px solid var(--line);border-bottom:1px solid var(--line);transform:translateX(-50%) rotate(45deg)}
+.bbub b{color:var(--acc)}.bbub small{display:block;font-size:11px;font-weight:700;color:var(--acc);margin-bottom:2px;letter-spacing:.03em}
+.bbx{position:absolute;top:6px;right:6px;width:22px;height:22px;border-radius:50%;border:0;background:var(--card2);color:var(--mute);font-size:14px;line-height:1;padding:0}
+.bcol{display:flex;gap:10px;flex-wrap:wrap}.bcol button{width:36px;height:36px;border-radius:50%;border:2px solid transparent;box-shadow:inset 0 0 0 2px var(--card)}.bcol button.on{border-color:var(--ink)}
+.bchk{display:flex;flex-wrap:wrap;gap:8px 16px;margin:4px 0}.bchk label{display:flex;align-items:center;gap:6px;font-size:14px}
+@media(prefers-reduced-motion:reduce){.bot *{animation:none!important}}
 .smeter{padding:14px 16px;margin:0 0 6px}.smt{display:flex;justify-content:space-between;align-items:baseline;gap:8px;font-size:13px;color:var(--mute)}.smt b{color:var(--ink);font-size:15px}.smt.sm{font-size:12px;margin-top:6px}
 .sbar{height:10px;border-radius:6px;background:var(--card2);overflow:hidden;margin-top:10px}.sbar i{display:block;height:100%;border-radius:6px;transition:width .6s ease}
 .lgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px;margin-top:6px}
@@ -1000,6 +1030,7 @@ let DL=null,RST=null;
 function openSettings(){lastFocus=document.activeElement;const p=pinDoc();const hasSample=C.some(c=>S[c].some(x=>x.sample));
  $('#sheet').innerHTML=`<div class="sh-h"><h2>Settings</h2><button type="button" class="x" id="fx" aria-label="Close">×</button></div>
  <h3 class="sh3" style="margin-top:6px">Appearance</h3><div class="seg" style="margin:0">${[['auto','Auto'],['day','Day'],['night','Night']].map(([k,l])=>`<button data-theme-set="${k}" class="${themePref===k?'on':''}">${l}</button>`).join('')}</div>
+ ${botSettingsHTML()}
  <h3 class="sh3">App lock</h3>
  ${p?`<p class="mute" style="margin:0">PIN lock is on. Orbi asks for it when it opens and after 2 minutes away.</p><div class="frow"><button class="btn" id="plock">Lock now</button><button class="btn ghost" id="pchg">Change PIN</button><button class="btn ghost" id="poff">Turn off</button></div>`:''}
  <form id="pset" ${p?'hidden':''}><label class="fl"><span>${p?'New PIN':'Choose a PIN'} (4 to 6 digits)</span><input id="pn1" type="password" inputmode="numeric" autocomplete="off" maxlength="6" pattern="[0-9]*"></label><label class="fl"><span>Type it again</span><input id="pn2" type="password" inputmode="numeric" autocomplete="off" maxlength="6" pattern="[0-9]*"></label><p class="hint bad" id="pse"></p><div class="frow"><button class="btn">Save PIN</button></div></form>
@@ -1014,6 +1045,7 @@ function openSettings(){lastFocus=document.activeElement;const p=pinDoc();const 
  ${hasSample?'<h3 class="sh3">Sample data</h3><button class="btn ghost" id="clrSample">Remove sample data</button>':''}
  <h3 class="sh3">Phone reminders</h3><p class="mute" style="margin:0">Orbi can’t send notifications by itself. Ask Claude in the chat to add your due dates to your phone’s calendar or reminders.</p>`;
  $('#ov').classList.add('on');$('#fx').onclick=close;
+ bindBotSettings();
  $('#rfile').onchange=async e=>{const f=e.target.files[0];e.target.value='';const ri=$('#rinfo');if(!f)return;try{const j=JSON.parse(await f.text());if(!j||(j.app!=='ALEX'&&j.app!=='Orbi')||typeof j.data!=='object')throw 0;const cnt=C.map(c=>[c,(Array.isArray(j.data[c])?j.data[c]:[]).filter(o=>o&&typeof o==='object'&&typeof o.id==='string'&&o.id.length<120).length]).filter(x=>x[1]);RST=j.data;const tot=cnt.reduce((s,x)=>s+x[1],0);
   ri.innerHTML=`<div class="card" style="margin-top:10px"><b>${esc(f.name)}</b><p class="hint">${j.created&&!isNaN(new Date(j.created))?'Made '+esc(new Date(j.created).toLocaleDateString('en-PH',{month:'long',day:'numeric',year:'numeric'}))+' · ':''}${tot} items</p><button class="btn" id="rgo" style="margin-top:8px">Restore ${tot} items</button></div>`}catch(x){RST=null;ri.innerHTML='<p class="hint bad">That file isn’t an ALEX backup.</p>'}}}
 const backupJSON=()=>JSON.stringify({app:'Orbi',version:1,created:new Date().toISOString(),data:Object.fromEntries(C.map(c=>[c,S[c]]))});
@@ -1192,6 +1224,8 @@ document.addEventListener('click',e=>{
  if(g('#notesB')||g('#goNotes')){close();location.hash='notes';return}
  if(g('#themeB')){setTheme(isDay()?'night':'day');return}
  if(g('#homeEye')){homeHide=!homeHide;try{localStorage.setItem('alex-hh',homeHide?'1':'0')}catch(x){}render();return}
+ if(b=g('[data-bot]')){const [k,v]=b.dataset.bot.split(':');BOT[k]=v==='true'?true:v==='false'?false:v;saveBot();botRender();const sc=$('#sheet').scrollTop;openSettings();$('#sheet').scrollTop=sc;return}
+ if(g('#botTry')){close();setTimeout(()=>{if(!BOT.on){BOT.on=true;saveBot();botRender()}botHush();botNext()},250);return}
  if(b=g('[data-theme-set]')){setTheme(b.dataset.themeSet);openSettings();return}
  if(g('#gear')){openSettings();return}
  if(g('#plock')){close();if(pinDoc())showLock();else{unlocked.clear();if(userPinTargets(cur).length)askUserPin(cur,()=>render(),true)}return}
@@ -1248,6 +1282,82 @@ document.addEventListener('keydown',e=>{if(e.target.id==='tiles'&&(e.key==='Arro
 const VIEWS=['home','documents','finance','calendar','notes'];
 function route(){const h=location.hash.slice(1);view=VIEWS.includes(h)?h:'home';render();window.scrollTo(0,0)}
 window.addEventListener('hashchange',route);
+/* ---------- Orbi bot ---------- */
+const BOTDEF={on:true,name:'Bolt',look:'robot',color:'#8b5cf6',speed:'normal',talk:'normal',topics:{pay:1,ev:1,doc:1,iou:1,tips:1},custom:[]};
+let BOT=(()=>{try{const o=JSON.parse(localStorage.getItem('orbi-bot')||'{}');return{...BOTDEF,...o,topics:{...BOTDEF.topics,...(o.topics||{})},custom:Array.isArray(o.custom)?o.custom:[]}}catch(e){return{...BOTDEF}}})();
+const saveBot=()=>{try{localStorage.setItem('orbi-bot',JSON.stringify(BOT))}catch(e){}};
+const BOTCOL=['#8b5cf6','#3b82f6','#10b981','#f59e0b','#ef4444','#ec4899','#64748b'];
+function botSVG(){const c=BOT.color,l=BOT.look,dk='rgba(0,0,0,.28)';
+ const legs=`<g class="lg lg1"><rect x="22" y="50" width="6" height="13" rx="3" fill="${c}"/><rect x="19" y="60" width="11" height="5" rx="2.5" fill="#2a2440"/></g><g class="lg lg2"><rect x="32" y="50" width="6" height="13" rx="3" fill="${c}"/><rect x="30" y="60" width="11" height="5" rx="2.5" fill="#2a2440"/></g>`;
+ const arms=`<g class="ar ar1"><rect x="10" y="35" width="6" height="15" rx="3" fill="${c}"/><circle cx="13" cy="51" r="3.2" fill="#e9e4ff"/></g><g class="ar ar2"><rect x="44" y="35" width="6" height="15" rx="3" fill="${c}"/><circle cx="47" cy="51" r="3.2" fill="#e9e4ff"/></g>`;
+ const body=`<rect x="16" y="33" width="28" height="20" rx="8" fill="${c}"/><rect x="16" y="33" width="28" height="20" rx="8" fill="url(#bgl)"/><circle cx="30" cy="43" r="4" fill="#fff" opacity=".9"/><circle cx="30" cy="43" r="2" fill="${c}"/>`;
+ let head;
+ if(l==='astro')head=`<circle cx="30" cy="20" r="15" fill="#f4f1ff"/><rect x="18" y="13" width="24" height="15" rx="7.5" fill="#1b1530"/><rect x="20" y="14.5" width="9" height="4" rx="2" fill="#fff" opacity=".35"/><g class="ey"><circle cx="25" cy="21" r="2.4" fill="#7dd3fc"/><circle cx="35" cy="21" r="2.4" fill="#7dd3fc"/></g><rect class="mo" x="27" y="24.5" width="6" height="1.8" rx=".9" fill="#7dd3fc"/><circle cx="16" cy="20" r="2.6" fill="${c}"/><circle cx="44" cy="20" r="2.6" fill="${c}"/>`;
+ else if(l==='alien')head=`<line x1="22" y1="8" x2="18" y2="1" stroke="${c}" stroke-width="2" stroke-linecap="round"/><line x1="38" y1="8" x2="42" y2="1" stroke="${c}" stroke-width="2" stroke-linecap="round"/><circle class="ant" cx="18" cy="1" r="2.6" fill="#fde047"/><circle class="ant" cx="42" cy="1" r="2.6" fill="#fde047"/><ellipse cx="30" cy="20" rx="16" ry="14" fill="${c}"/><ellipse cx="30" cy="20" rx="16" ry="14" fill="url(#bgl)"/><g class="ey"><ellipse cx="23.5" cy="19" rx="4.2" ry="5.2" fill="#140f24"/><ellipse cx="36.5" cy="19" rx="4.2" ry="5.2" fill="#140f24"/><circle cx="24.6" cy="17.4" r="1.4" fill="#fff"/><circle cx="37.6" cy="17.4" r="1.4" fill="#fff"/></g><ellipse class="mo" cx="30" cy="28" rx="3" ry="1.4" fill="#140f24"/>`;
+ else head=`<line x1="30" y1="6" x2="30" y2="1.5" stroke="#cfc6f5" stroke-width="2" stroke-linecap="round"/><circle class="ant" cx="30" cy="1.5" r="2.8" fill="#f472b6"/><rect x="13" y="6" width="34" height="26" rx="10" fill="${c}"/><rect x="13" y="6" width="34" height="26" rx="10" fill="url(#bgl)"/><rect x="17" y="11" width="26" height="15" rx="7" fill="#140f24"/><g class="ey"><rect x="21.5" y="14.5" width="5" height="6.5" rx="2.5" fill="#7dd3fc"/><rect x="33.5" y="14.5" width="5" height="6.5" rx="2.5" fill="#7dd3fc"/></g><rect class="mo" x="27" y="23" width="6" height="1.8" rx=".9" fill="#7dd3fc"/><rect x="10" y="15" width="4" height="9" rx="2" fill="${dk}"/><rect x="46" y="15" width="4" height="9" rx="2" fill="${dk}"/>`;
+ return `<svg viewBox="0 -2 60 70" aria-hidden="true"><defs><linearGradient id="bgl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".28"/><stop offset="1" stop-color="#000" stop-opacity=".12"/></linearGradient></defs><ellipse cx="30" cy="66" rx="14" ry="2.5" fill="#000" opacity=".25"/>${legs}<g class="bt">${arms}${body}${head}</g></svg>`}
+function botLines(){const t=today(),tk=ymd(t),out=[],tp=BOT.topics,nm=esc(BOT.name),seen=new Set();
+ const dd=d=>Math.round((parse(ymd(d))-parse(tk))/864e5);const when=n=>n===0?'today':n===1?'tomorrow':'in '+n+' days';
+ const fd=d=>d.toLocaleDateString('en-PH',{month:'short',day:'numeric'});
+ if(tp.pay){occ(addDays(t,-30),addDays(t,-1)).filter(x=>x.pay&&!x.paid).forEach(x=>out.push({p:0,text:`Heads up! <b>${esc(x.title)}</b>${x.amt?' ('+peso(x.amt)+')':''} was due ${fd(x.d)} and isn’t marked paid yet.`,go:'#finance'}));
+  occ(t,addDays(t,7)).filter(x=>x.pay&&!x.paid).forEach(x=>{const n=dd(x.d);out.push({p:n<=1?0:2,text:`<b>${esc(x.title)}</b>${x.amt?' ('+peso(x.amt)+')':''} is due ${when(n)}${n>1?', on '+fd(x.d):''}.`,go:'#finance'})})}
+ if(tp.ev)occ(t,addDays(t,3)).filter(x=>x.c==='events').forEach(x=>{const k=x.id+(x.os||x.ds);if(seen.has(k))return;seen.add(k);const n=dd(x.d);out.push({p:n===0?1:3,text:n===0?`Today: <b>${esc(x.title)}</b>${x.time?' at '+esc(x.time):''}${x.sub&&/^Day \d/.test(x.sub)?' ('+esc(x.sub)+')':''}. Good luck!`:`Coming up ${when(n)}: <b>${esc(x.title)}</b>${x.time?' at '+esc(x.time):''}.`,go:'#calendar'})});
+ if(tp.doc){P.docs.forEach(o=>{const d=parse(o.expires);if(!d)return;const n=dd(d);if(n<0&&n>-180)out.push({p:1,text:`Your <b>${esc(o.name)}</b> expired on ${fd(d)}. Time to renew it.`,go:'#documents'});else if(n>=0&&n<=60)out.push({p:n<=14?1:4,text:`Your <b>${esc(o.name)}</b> expires ${when(n)}${n>1?' ('+fd(d)+')':''}. Want to start renewing?`,go:'#documents'})})}
+ if(tp.iou)(P.iou||[]).filter(o=>o.dir!=='I owe them'&&iouLeft(o)>0).slice(0,3).forEach(o=>out.push({p:4,text:`<b>${esc(o.person||'Someone')}</b> still owes you ${peso(iouLeft(o))}${o.reason?' for '+esc(o.reason):''}.`,go:'#finance'}));
+ out.sort((a,b)=>a.p-b.p);
+ BOT.custom.filter(s=>s&&s.trim()).forEach(s=>out.push({p:5,text:esc(s.trim()),custom:1}));
+ if(tp.tips)[`Tap me anytime for your next reminder.`,`Back up your data in Settings now and then. Future you will say thanks!`,`Drag me anywhere you like. I don’t mind.`,`Small savings add up. Even ₱50 a day is ₱1,500 a month.`].forEach(s=>out.push({p:6,text:s,tip:1}));
+ return out}
+let BS={x:-80,y:0,tx:0,dir:1,mode:'idle',until:0,last:0,idx:0,talkT:0,typing:0,drag:null,raf:0,nextTalk:0,greeted:false};
+const SPD={slow:.03,normal:.055,fast:.09},GAP={often:20e3,normal:45e3,rare:100e3};
+function botEl(){return $('#bot')}
+function botFloor(){const nb=document.querySelector('.navbar');const r=nb&&nb.getBoundingClientRect();return Math.max(80,(r&&r.top>0?r.top:innerHeight-90)-($('#bbody').offsetHeight||70)-6)}
+function botApply(){const el=botEl();if(!el)return;el.classList.toggle('big',innerWidth>=700);el.style.transform=`translate(${BS.x.toFixed(1)}px,${BS.y.toFixed(1)}px)`;el.classList.toggle('left',BS.dir<0);placeBubble()}
+function placeBubble(){const b=$('#bbub');if(!b||!b.classList.contains('on'))return;const w=b.offsetWidth,cx=BS.x+($('#bbody').offsetWidth||58)/2;let L=cx-w/2;L=Math.max(8,Math.min(innerWidth-8-w,L));b.style.setProperty('--bx',(L-cx).toFixed(0)+'px');b.style.setProperty('--tail',Math.max(16,Math.min(w-16,cx-L)).toFixed(0)+'px')}
+function botMode(m){const el=botEl();BS.mode=m;el.classList.toggle('walk',m==='walk');el.classList.toggle('talk',m==='talk')}
+function botSay(line,ms){if(!line)return;const b=$('#bbub'),t=$('#bbt');clearInterval(BS.typing);botMode('talk');b.dataset.go=line.go||'';
+ const head=`<small>${esc(BOT.name)}</small>`;b.classList.add('on');
+ const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;const tmp=document.createElement('div');tmp.innerHTML=line.text;const plain=tmp.textContent;
+ if(RM){t.innerHTML=head+line.text}else{let i=0;t.innerHTML=head+'<span class="bty"></span>';const sp=t.querySelector('.bty');BS.typing=setInterval(()=>{i+=2;sp.textContent=plain.slice(0,i);placeBubble();if(i>=plain.length){clearInterval(BS.typing);t.innerHTML=head+line.text;placeBubble()}},28)}
+ requestAnimationFrame(placeBubble);BS.until=performance.now()+(ms||Math.max(4500,plain.length*70));BS.nextTalk=BS.until+GAP[BOT.talk]}
+function botHush(){const b=$('#bbub');if(b)b.classList.remove('on');clearInterval(BS.typing);if(BS.mode==='talk'){botMode('idle');BS.until=performance.now()+1200}}
+function botNext(){const L=botLines();if(!L.length)return;
+ if(!BS.greeted){BS.greeted=true;const n=L.filter(x=>!x.tip&&!x.custom).length;const hr=new Date().getHours();const g=hr<12?'Good morning':hr<18?'Good afternoon':'Good evening';
+  botSay({text:`${g}, <b>${esc(me().name||'friend')}</b>! I’m ${esc(BOT.name)}. ${n?`You have <b>${n}</b> thing${n>1?'s':''} coming up. Tap me and I’ll tell you.`:'Nothing urgent coming up. Nice!'}`});return}
+ BS.idx=BS.idx%L.length;botSay(L[BS.idx]);BS.idx++}
+function botTick(now){BS.raf=requestAnimationFrame(botTick);const el=botEl();if(!el||el.hidden||document.hidden){BS.last=now;return}
+ const dt=Math.min(64,now-(BS.last||now));BS.last=now;if(BS.drag)return;const floor=botFloor();
+ if(BS.y<floor-1||BS.y>floor+1)BS.y+=(floor-BS.y)*Math.min(1,dt/180);
+ const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;const maxX=innerWidth-62;
+ if(BS.mode==='talk'){if(now>BS.until)botHush()}
+ else if(BS.mode==='walk'&&!RM){const s=SPD[BOT.speed]*dt;const d=BS.tx-BS.x;if(Math.abs(d)<=s){BS.x=BS.tx;botMode('idle');BS.until=now+800+Math.random()*2600}else{BS.dir=Math.sign(d);BS.x+=BS.dir*s}}
+ else if(now>BS.until){if(BOT.on&&now>BS.nextTalk&&BS.nextTalk){botNext()}else if(!RM){BS.tx=Math.max(4,Math.min(maxX,Math.random()*maxX));if(Math.abs(BS.tx-BS.x)>40)botMode('walk');else BS.until=now+1500}else BS.until=now+5000}
+ BS.x=Math.max(-70,Math.min(maxX+4,BS.x));botApply()}
+function botRender(){const el=botEl();if(!el)return;const show=BOT.on&&!document.querySelector('.lock:not([hidden])');el.hidden=!show;$('#bflip').innerHTML=botSVG();$('#bbody').setAttribute('aria-label',BOT.name+', your Orbi bot. Tap for your next reminder');
+ if(show&&!BS.raf){BS.y=botFloor();BS.x=-62;BS.tx=Math.min(innerWidth-70,innerWidth*.18+40);botMode(matchMedia('(prefers-reduced-motion: reduce)').matches?'idle':'walk');if(matchMedia('(prefers-reduced-motion: reduce)').matches)BS.x=12;BS.nextTalk=performance.now()+3500;BS.raf=requestAnimationFrame(botTick)}
+ if(!show){botHush()}}
+(()=>{const el=botEl(),bd=$('#bbody');if(!el)return;let st=null,moved=false;
+ bd.addEventListener('pointerdown',e=>{st={x:e.clientX,y:e.clientY,bx:BS.x,by:BS.y,t:performance.now()};moved=false;bd.setPointerCapture(e.pointerId)});
+ bd.addEventListener('pointermove',e=>{if(!st)return;const dx=e.clientX-st.x,dy=e.clientY-st.y;if(!moved&&Math.hypot(dx,dy)>8){moved=true;BS.drag=1;el.classList.add('drag');botMode('idle')}if(moved){BS.x=st.bx+dx;BS.y=Math.max(60,Math.min(innerHeight-80,st.by+dy));if(dx)BS.dir=Math.sign(dx);botApply()}});
+ const up=()=>{if(!st)return;if(moved){BS.drag=null;el.classList.remove('drag');BS.until=performance.now()+1200}else{if(BS.mode==='talk'&&$('#bbub').classList.contains('on')){botHush();setTimeout(botNext,150)}else botNext();el.classList.add('wave');setTimeout(()=>el.classList.remove('wave'),1300)}st=null};
+ bd.addEventListener('pointerup',up);bd.addEventListener('pointercancel',()=>{if(st&&moved){BS.drag=null;el.classList.remove('drag')}st=null});
+ bd.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();botNext()}});
+ $('#bbub').addEventListener('click',e=>{if(e.target.closest('#bbx')){botHush();BS.nextTalk=performance.now()+GAP[BOT.talk];return}const go=$('#bbub').dataset.go;botHush();if(go&&location.hash!==go)location.hash=go});
+ addEventListener('resize',()=>{BS.x=Math.min(BS.x,innerWidth-62);BS.y=botFloor()});
+ setTimeout(botRender,600)})();
+function botSettingsHTML(){const s=(k,v,l)=>`<button data-bot="${k}:${v}" class="${String(BOT[k])===String(v)?'on':''}">${l}</button>`;
+ return `<h3 class="sh3">Orbi bot</h3>
+ <div class="seg" style="margin:0 0 10px">${s('on','true','On')}${s('on','false','Off')}</div>
+ <label class="fl"><span>Name</span><input id="botName" maxlength="16" value="${esc(BOT.name)}"></label>
+ <p class="hint" style="margin:10px 0 4px">Look</p><div class="seg" style="margin:0">${s('look','robot','Robot')}${s('look','astro','Astronaut')}${s('look','alien','Alien')}</div>
+ <p class="hint" style="margin:10px 0 6px">Color</p><div class="bcol">${BOTCOL.map(c=>`<button data-bot="color:${c}" class="${BOT.color===c?'on':''}" style="background:${c}" aria-label="Color ${c}"></button>`).join('')}</div>
+ <p class="hint" style="margin:10px 0 4px">Walking speed</p><div class="seg" style="margin:0">${s('speed','slow','Slow')}${s('speed','normal','Normal')}${s('speed','fast','Fast')}</div>
+ <p class="hint" style="margin:10px 0 4px">How often it talks</p><div class="seg" style="margin:0">${s('talk','often','Often')}${s('talk','normal','Normal')}${s('talk','rare','Rarely')}</div>
+ <p class="hint" style="margin:10px 0 4px">What it reminds you about</p><div class="bchk">${[['pay','Payments'],['ev','Events'],['doc','Document expiry'],['iou','Money owed to you'],['tips','Tips']].map(([k,l])=>`<label><input type="checkbox" data-bottopic="${k}" ${BOT.topics[k]?'checked':''}>${l}</label>`).join('')}</div>
+ <label class="fl" style="margin-top:10px"><span>Your own messages (one per line)</span><textarea id="botCustom" rows="3" placeholder="e.g. Drink water!&#10;No milk tea this week">${esc(BOT.custom.join('\n'))}</textarea></label>
+ <div class="frow"><button type="button" class="btn ghost" id="botTry">Say something now</button></div>`}
+function bindBotSettings(){const n=$('#botName'),c=$('#botCustom');if(n)n.oninput=()=>{BOT.name=n.value.trim()||'Bolt';saveBot();botRender()};if(c)c.oninput=()=>{BOT.custom=c.value.split('\n').map(s=>s.trim()).filter(Boolean).slice(0,30);saveBot()};
+ document.querySelectorAll('[data-bottopic]').forEach(x=>x.onchange=()=>{BOT.topics[x.dataset.bottopic]=x.checked?1:0;saveBot()})}
 (()=>{const cv=document.getElementById('space');if(!cv||!cv.getContext)return;const cx=cv.getContext('2d');const RM=matchMedia('(prefers-reduced-motion: reduce)');
  let W=0,H=0,dpr=1,stars=[],shoot=null,t0=performance.now(),last=0,raf=0,nextShoot=4000;
  const rnd=(a,b)=>a+Math.random()*(b-a);
