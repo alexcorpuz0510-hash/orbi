@@ -1407,7 +1407,7 @@ document.addEventListener('click',e=>{
  if(g('#notesB')||g('#goNotes')){close();location.hash='notes';return}
  if(g('#themeB')){setTheme(isDay()?'night':'day');return}
  if(g('#homeEye')){homeHide=!homeHide;try{localStorage.setItem('alex-hh',homeHide?'1':'0')}catch(x){}render();return}
- if(b=g('[data-bot]')){const [k,v]=b.dataset.bot.split(':');BOT[k]=v==='true'?true:v==='false'?false:k==='evLead'||k==='idle'?+v:v;if(k==='wake'){if(BOT.wake)wakeStart(true);else wakeStop()}if(k==='tone'){unlockAudio();setTimeout(()=>playTone(),50)}saveBot();botRender();const sc=$('#sheet').scrollTop;openSettings();$('#sheet').scrollTop=sc;return}
+ if(b=g('[data-bot]')){const [k,v]=b.dataset.bot.split(':');BOT[k]=v==='true'?true:v==='false'?false:k==='evLead'||k==='idle'?+v:v;if(k==='wake'){if(BOT.wake)wakeStart(true);else wakeStop()}if(k==='tone'){unlockAudio();setTimeout(()=>playTone(),50)}if(k==='vstyle'){BOT.voice=v!=='off';unlockAudio();setTimeout(()=>{if(v==='robot')speakOut('Beep boop. I am '+BOT.name+'.');else if(v==='beeps')roboSpeak('Beep boop, I am '+BOT.name+'!')},80)}saveBot();botRender();const sc=$('#sheet').scrollTop;openSettings();$('#sheet').scrollTop=sc;return}
  if(g('#botChat')){close();setTimeout(openChat,250);return}
  if(g('#alTest')){unlockAudio();close();setTimeout(()=>fireAlert({title:'Test alert',sub:'This is how class reminders will look and sound.',col:'#22c3e6',say:'This is a test alert. Your classes will sound like this.'}),250);return}
  if(g('#botTry')){close();setTimeout(()=>{if(!BOT.on){BOT.on=true;saveBot();botRender()}botHush();botNext()},250);return}
@@ -1497,7 +1497,7 @@ window.addEventListener('hashchange',route);
  const kick=()=>{const a=document.querySelector('nav a.on');if(a!==prev&&prev&&!RM()){pill.classList.add('go');setTimeout(()=>pill.classList.remove('go'),260)}prev=a;until=performance.now()+420;if(!raf)raf=requestAnimationFrame(track)};
  new MutationObserver(kick).observe(document.querySelector('.navbar'),{subtree:true,attributes:true,attributeFilter:['class']});addEventListener('resize',kick);setTimeout(kick,300)})();
 /* ---------- Orbi bot ---------- */
-const BOTDEF={on:true,wake:false,sfx:true,idle:60,name:'Orbi',look:'robot',color:'#8b5cf6',speed:'normal',talk:'normal',topics:{cls:1,pay:1,ev:1,doc:1,iou:1,tips:1},custom:[],sound:true,tone:'chime',voice:true,evLead:15};
+const BOTDEF={on:true,wake:false,sfx:true,idle:60,vstyle:'beeps',name:'Orbi',look:'robot',color:'#8b5cf6',speed:'normal',talk:'normal',topics:{cls:1,pay:1,ev:1,doc:1,iou:1,tips:1},custom:[],sound:true,tone:'chime',voice:true,evLead:15};
 let BOT=(()=>{try{const o=JSON.parse(localStorage.getItem('orbi-bot')||'{}');if(!o.name||o.name==='Bolt')o.name='Orbi';return{...BOTDEF,...o,topics:{...BOTDEF.topics,...(o.topics||{})},custom:Array.isArray(o.custom)?o.custom:[]}}catch(e){return{...BOTDEF}}})();
 const saveBot=()=>{try{localStorage.setItem('orbi-bot',JSON.stringify(BOT))}catch(e){}};
 const BOTCOL=['#8b5cf6','#3b82f6','#10b981','#f59e0b','#ef4444','#ec4899','#64748b'];
@@ -1533,9 +1533,10 @@ function botMode(m){const el=botEl();BS.mode=m;el.classList.toggle('walk',m==='w
 function botSay(line,ms){if(!line)return;const bw=$('#bbody').offsetWidth||58;if(!BS.drag){const lo=6,hi=innerWidth-bw-6;if(BS.x<lo||BS.x>hi){BS.x=Math.max(lo,Math.min(hi,BS.x));BS.tx=BS.x;BS.v=0}BS.y=Math.max(70,Math.min(innerHeight-90,BS.y))}const b=$('#bbub'),t=$('#bbt');clearInterval(BS.typing);botMode('talk');b.dataset.go=line.go||'';
  const head=`<small>${esc(BOT.name)}</small>`;b.classList.add('on');
  const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;const tmp=document.createElement('div');tmp.innerHTML=line.text;const plain=tmp.textContent;
- const fin=head+line.text+(line.noAct?'':botAct());if(RM){t.innerHTML=fin}else{let i=0;t.innerHTML=head+'<span class="bty"></span>';const sp=t.querySelector('.bty');BS.typing=setInterval(()=>{i+=2;sp.textContent=plain.slice(0,i);placeBubble();if(i>=plain.length){clearInterval(BS.typing);t.innerHTML=fin;placeBubble()}},28)}
- if(!line.quiet)robo('babble',Math.min(1.3,.25+plain.length*.012));
- if(line.speak)setTimeout(()=>speakOut(plain),BOT.sfx?350:0);
+ const fin=head+line.text+(line.noAct?'':botAct());if(RM){t.innerHTML=fin}else{let i=0;t.innerHTML=head+'<span class="bty"></span>';const sp=t.querySelector('.bty');const bp=BOT.voice&&BOT.vstyle==='beeps';BS.typing=setInterval(()=>{if(bp)blip(plain[i]);i+=2;sp.textContent=plain.slice(0,i);placeBubble();if(i>=plain.length){clearInterval(BS.typing);t.innerHTML=fin;placeBubble()}},28)}
+ const beeps=BOT.voice&&BOT.vstyle==='beeps';if(!line.quiet&&!beeps)robo('babble',Math.min(1.3,.25+plain.length*.012));
+ if(line.speak&&!beeps)setTimeout(()=>speakOut(plain),BOT.sfx?350:0);
+ if(beeps&&RM)roboSpeak(plain);
  requestAnimationFrame(placeBubble);BS.until=performance.now()+(ms||Math.max(4500,plain.length*70));BS.nextTalk=BS.until+GAP[BOT.talk]}
 function botHush(){const b=$('#bbub');if(b)b.classList.remove('on');clearInterval(BS.typing);if(BS.mode==='talk'){botMode('idle');BS.until=performance.now()+1200}}
 function botNext(){const L=botLines();if(!L.length)return;
@@ -1573,7 +1574,7 @@ function playTone(kind){if(!BOT.sound)return;unlockAudio();const a=ACX;if(!a)ret
  else if(kind==='beep'){[0,.28,.56].forEach(s=>note(880,s,.18,'square',.08))}
  else{[[659,0],[784,.16],[988,.32],[1319,.5]].forEach(([f,s])=>{note(f,s,1.1,'sine',.2);note(f*2,s,.4,'sine',.04)})}}
 let VOICES=[];const loadV=()=>{try{VOICES=speechSynthesis.getVoices()}catch(e){}};if(window.speechSynthesis){loadV();speechSynthesis.onvoiceschanged=loadV}
-function speakOut(text){if(!BOT.voice||!window.speechSynthesis||!text)return;try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text.replace(/₱/g,'pesos ').replace(/\s+/g,' '));const v=VOICES.find(v=>/en-PH/i.test(v.lang))||VOICES.find(v=>/^en/i.test(v.lang));if(v)u.voice=v;u.rate=1.02;u.pitch=1.25;speechSynthesis.speak(u)}catch(e){}}
+function speakOut(text,already){if(!BOT.voice||!text||BOT.vstyle==='off')return;if(BOT.vstyle!=='robot'){if(!already)roboSpeak(text);return}if(!window.speechSynthesis)return;try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text.replace(/₱/g,'pesos ').replace(/[\u{1F300}-\u{1FAFF}\u2600-\u27BF]/gu,'').replace(/\s+/g,' '));const rv=VOICES.find(v=>/zarvox|trinoids|ralph|fred|robot/i.test(v.name));const v=rv||VOICES.find(v=>/en-PH/i.test(v.lang))||VOICES.find(v=>/^en/i.test(v.lang));if(v)u.voice=v;u.rate=rv?1:.92;u.pitch=rv?1:.1;speechSynthesis.speak(u)}catch(e){}}
 let ALT=0;function fireAlert({title,sub,col,say,go}){if(PLAY.on)exitPlay();const b=$('#alertb');$('#alt').textContent=title;$('#als').textContent=sub||'';b.style.setProperty('--cc',col||'var(--acc)');$('#alic').innerHTML=ICN.book;$('#alic').style.setProperty('--tc',col||'var(--acc)');b.dataset.go=go||'';b.classList.add('on');playTone();clearTimeout(ALT);ALT=setTimeout(()=>b.classList.remove('on'),45000);
  if(BOT.on&&!$('#bot').hidden){botHush();botSay({text:esc(say||title),go,speak:true,noAct:true},9000)}else speakOut(say||title);
  try{if(window.Notification&&Notification.permission==='granted'&&document.hidden)new Notification(title,{body:sub||'',icon:'icons/icon-192.png'})}catch(e){}}
@@ -1686,6 +1687,13 @@ function robo(kind,len){if(!BOT.sfx||!BOT.sound)return;const a=ACX;if(!a||a.stat
  else if(kind==='yawn'){tone(500,260,0,.9,'triangle',.05);tone(260,330,.9,.4,'triangle',.03)}
  else if(kind==='tada'){[[523,0],[659,.1],[784,.2],[1046,.32]].forEach(([f,s])=>tone(f,f,s,.22,'square',.05))}
  else if(kind==='spin'){tone(300,1500,0,.4,'sawtooth',.03);tone(1500,500,.4,.3,'sawtooth',.03)}}
+function blip(ch,when){const a=ACX;if(!a||a.state!=='running'||!BOT.sound)return;const c=(ch||'a').toLowerCase();if(!/[a-z0-9]/.test(c))return;const t0=(when||a.currentTime)+.005;
+ const base=320+((c.charCodeAt(0)*37)%26)*26;const vow='aeiou'.includes(c);const d=vow?.075:.05;const o=a.createOscillator(),o2=a.createOscillator(),g=a.createGain(),f=a.createBiquadFilter();
+ o.type='square';o2.type='square';o.frequency.setValueAtTime(base,t0);o.frequency.linearRampToValueAtTime(base*(vow?1.18:.92),t0+d);o2.frequency.setValueAtTime(base*1.5,t0);o2.detune.value=12;
+ f.type='bandpass';f.frequency.value=1400;f.Q.value=1.2;g.gain.setValueAtTime(0,t0);g.gain.linearRampToValueAtTime(.045,t0+.008);g.gain.setValueAtTime(.045,t0+d*.7);g.gain.exponentialRampToValueAtTime(.0005,t0+d);
+ o.connect(f);o2.connect(f);f.connect(g);g.connect(a.destination);o.start(t0);o2.start(t0);o.stop(t0+d+.02);o2.stop(t0+d+.02)}
+function roboSpeak(text){if(!BOT.sfx&&BOT.vstyle!=='beeps')return;unlockAudio();const a=ACX;if(!a||a.state!=='running')return;let t=a.currentTime+.02;const s=text.replace(/₱/g,'P').slice(0,90);
+ for(let i=0;i<s.length;i+=2){const ch=s[i];if(/[.,!?;:…]/.test(ch)){t+=.12;continue}if(ch===' '){t+=.03;continue}blip(ch,t);t+=.06}}
 /* ---------- play mode (idle screensaver) ---------- */
 const PLAY={on:false,last:Date.now(),tx:0,ty:0,vx:0,vy:0,next:0,trick:0,sleepAt:0,swallow:false};
 const PLAYLINES=['Wheee! 🚀','Beep boop! Just floating around…','Is anyone there? 👀','I’m a little star ✨','Zoom zoom!','Space is so big…','I could do this all day!','Boop! 🤖','La la la 🎵','Catching stardust…','Look, no hands!','Doing my space dance 💃'];
@@ -1755,7 +1763,8 @@ function botSettingsHTML(){const s=(k,v,l)=>`<button data-bot="${k}:${v}" class=
  <h3 class="sh3">Alerts and sound</h3>
  <div class="seg" style="margin:0 0 6px">${s('sound','true','Sound on')}${s('sound','false','Sound off')}</div>
  <p class="hint" style="margin:10px 0 4px">Alert sound</p><div class="seg" style="margin:0">${s('tone','chime','Chime')}${s('tone','bell','School bell')}${s('tone','beep','Beep')}</div>
- <p class="hint" style="margin:10px 0 4px">${esc(BOT.name)} reads alerts out loud</p><div class="seg" style="margin:0">${s('voice','true','On')}${s('voice','false','Off')}</div>
+ <p class="hint" style="margin:10px 0 4px">${esc(BOT.name)}’s voice</p><div class="seg" style="margin:0">${s('vstyle','beeps','Robot beeps')}${s('vstyle','robot','Robot voice (words)')}${s('vstyle','off','Silent')}</div>
+ <p class="hint" style="margin:4px 0 0">Robot beeps: a beep for every word, like a cartoon robot. Robot voice: speaks the words with a robot voice (best on iPad and Mac, which have built-in robot voices).</p>
  <p class="hint" style="margin:10px 0 4px">Remind me before events with a time</p><div class="seg" style="margin:0">${s('evLead','0','On time')}${s('evLead','15','15 min')}${s('evLead','30','30 min')}${s('evLead','60','1 hour')}</div>
  <div class="frow"><button type="button" class="btn ghost" id="alTest">Test the alert</button></div>
  <p class="hint">Classes use the reminder time set on each class. Alerts ring while Orbi is open on screen. For alerts when it’s closed, ask Claude to add your classes to your phone’s calendar.</p>`}
