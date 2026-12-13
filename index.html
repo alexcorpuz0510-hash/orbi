@@ -1609,8 +1609,21 @@ function botRender(){const el=botEl();if(!el)return;const show=BOT.on&&!document
  addEventListener('resize',()=>{BS.x=Math.min(BS.x,innerWidth-62);BS.y=botFloor()});
  setTimeout(botRender,600)})();
 /* ---------- alerts, sound, voice ---------- */
-let ACX=null;function unlockAudio(){try{if(!ACX){const A=window.AudioContext||window.webkitAudioContext;if(A)ACX=new A()}if(ACX&&ACX.state==='suspended')ACX.resume()}catch(e){}}
-document.addEventListener('pointerdown',unlockAudio,{once:true,capture:true});
+let ACX=null,SILA=null,TTSWARM=false;
+const SILENT_WAV='data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEARKwAAIhYAQACABAAZGF0YQAAAAA=';
+function unlockAudio(){try{
+  /* iPhone: play as media so sounds work even with the ringer on silent */
+  try{if(navigator.audioSession&&navigator.audioSession.type!=='playback')navigator.audioSession.type='playback'}catch(e){}
+  if(!SILA){SILA=new Audio(SILENT_WAV);SILA.setAttribute('playsinline','');SILA.loop=true;SILA.volume=0}
+  if(SILA.paused){const p=SILA.play();if(p&&p.catch)p.catch(()=>{})}
+  if(!ACX){const A=window.AudioContext||window.webkitAudioContext;if(A)ACX=new A()}
+  if(ACX&&ACX.state!=='running'){const p=ACX.resume();if(p&&p.catch)p.catch(()=>{});
+   /* a tiny silent sound finishes the unlock on older iPhones */
+   try{const b=ACX.createBuffer(1,1,22050),s=ACX.createBufferSource();s.buffer=b;s.connect(ACX.destination);s.start(0)}catch(e){}}
+  if(!TTSWARM&&window.speechSynthesis){TTSWARM=true;try{const u=new SpeechSynthesisUtterance(' ');u.volume=0;speechSynthesis.speak(u)}catch(e){}}
+ }catch(e){}}
+['pointerdown','touchend','click','keydown'].forEach(t=>document.addEventListener(t,()=>{if(!ACX||ACX.state!=='running'||!SILA||SILA.paused)unlockAudio()},{capture:true,passive:true}));
+document.addEventListener('visibilitychange',()=>{if(document.hidden){try{SILA&&SILA.pause()}catch(e){}}});
 function playTone(kind){if(!BOT.sound)return;unlockAudio();const a=ACX;if(!a)return;const t0=a.currentTime+.02;kind=kind||BOT.tone;
  const note=(f,s,d,type='sine',v=.25)=>{const o=a.createOscillator(),g=a.createGain();o.type=type;o.frequency.value=f;g.gain.setValueAtTime(0,t0+s);g.gain.linearRampToValueAtTime(v,t0+s+.015);g.gain.exponentialRampToValueAtTime(.0008,t0+s+d);o.connect(g);g.connect(a.destination);o.start(t0+s);o.stop(t0+s+d+.05)};
  if(kind==='bell'){for(let r=0;r<6;r++){note(988,r*.22,.5,'triangle',.22);note(1976,r*.22,.25,'sine',.06)}}
