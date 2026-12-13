@@ -28,6 +28,8 @@ Download **Orbi.apk** from the latest release: https://github.com/alexcorpuz0510
 
 On your Android phone, open the file and allow **Install unknown apps** for your browser if asked.
 
+Every build is signed with the same development key (`android-assets/debug.keystore`, the standard Android debug password `android`), so a newer Orbi.apk installs over the old one and keeps your data. Because that key is public, only install Orbi.apk from this repository's Releases page.
+
 ## Put it online with GitHub Pages
 
 1. Push this folder to a GitHub repository.
