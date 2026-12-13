@@ -3,7 +3,7 @@ name: Build Android APK
 on:
   push:
     branches: [main]
-    paths: ['index.html', 'sw.js', 'manifest.webmanifest', 'icons/**', 'android-assets/**', '.github/workflows/android.yml']
+    paths: ['index.html', 'config.js', 'sw.js', 'manifest.webmanifest', 'icons/**', 'android-assets/**', '.github/workflows/android.yml']
   workflow_dispatch:
 
 permissions:
@@ -27,7 +27,7 @@ jobs:
       - name: Make the Capacitor project
         run: |
           mkdir -p app/www && cd app
-          cp ../index.html ../sw.js ../manifest.webmanifest www/ && cp -r ../icons www/
+          cp ../index.html ../config.js ../sw.js ../manifest.webmanifest www/ && cp -r ../icons www/
           npm init -y >/dev/null
           npm i @capacitor/core@6 @capacitor/cli@6 @capacitor/android@6 @capacitor/assets@3 --no-audit --no-fund
           cat > capacitor.config.json <<JSON

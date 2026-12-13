@@ -39,6 +39,15 @@ Every build is signed with the same development key (`android-assets/debug.keyst
 
 GitHub Pages on a free account needs a **public** repository. The code has no personal data in it, but anyone with the link can open an empty copy of the app.
 
+## Orbi accounts (sync on every device)
+
+Orbi can sync your data and files across your iPhone, iPad, Android and computer with a free Supabase account:
+
+1. Create a free account at https://supabase.com and a new project called **orbi**.
+2. In the project, open **SQL Editor → New query**, paste everything from `supabase-setup.sql`, and tap **Run**.
+3. Open **Project Settings → API** and copy the **Project URL** and the **anon public** key into `config.js`.
+4. In Orbi, go to **Settings → Orbi account** and create your account. Sign in with the same email on every device.
+
 ## Where your data lives
 
 In this installed version, everything stays **on your device**, inside the browser's storage for the Orbi site:

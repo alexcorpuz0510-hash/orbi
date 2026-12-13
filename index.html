@@ -3,6 +3,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Orbi</title>
 <script>window.ORBI_STANDALONE=true</script>
+<script src="config.js"></script>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" href="icons/favicon.png">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
@@ -572,10 +573,10 @@ const blobUrl=id=>(LOCAL?'files/':'/_blob/')+encodeURIComponent(id);
 const FCACHE='orbi-files';
 const LOCALASSETS=LOCAL&&window.caches?{
  async upload(blob,o){const id=Array.from(crypto.getRandomValues(new Uint8Array(16)),b=>b.toString(16).padStart(2,'0')).join('');const type=(o&&o.type)||blob.type||'application/octet-stream';
-  const c=await caches.open(FCACHE);await c.put(new URL(blobUrl(id),location.href).href,new Response(blob,{headers:{'Content-Type':type,'X-Size':String(blob.size)}}));return{id,url:blobUrl(id),sizeBytes:blob.size,contentType:type}},
+  const c=await caches.open(FCACHE);await c.put(new URL(blobUrl(id),location.href).href,new Response(blob,{headers:{'Content-Type':type,'X-Size':String(blob.size)}}));if(ACC.user){try{const {error}=await ACC.sb.storage.from('files').upload(ACC.user.id+'/'+id,blob,{contentType:type,upsert:true});if(error)throw error}catch(e){status('File saved on this device only')}}return{id,url:blobUrl(id),sizeBytes:blob.size,contentType:type}},
  async list(){const c=await caches.open(FCACHE);const ks=await c.keys();let bytes=0;for(const k of ks){const r=await c.match(k);bytes+=+(r&&r.headers.get('X-Size'))||0}let maxBytes=0;try{const e=await navigator.storage.estimate();maxBytes=Math.max(e.quota||0,bytes)}catch(e){}
   if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(()=>{});return{assets:[],usage:{files:ks.length,bytes,maxFiles:0,maxBytes}}},
- async delete(id){const c=await caches.open(FCACHE);return{deleted:await c.delete(new URL(blobUrl(id),location.href).href)}}}:null;
+ async delete(id){if(ACC.user){try{await ACC.sb.storage.from('files').remove([ACC.user.id+'/'+id])}catch(e){}}const c=await caches.open(FCACHE);return{deleted:await c.delete(new URL(blobUrl(id),location.href).href)}}}:null;
 const fext=f=>(String(f.name||'').split('.').pop()||'').toLowerCase();
 function fkind(f){const t=String(f.type||'').toLowerCase(),e=fext(f);
  if(t.includes('pdf')||e==='pdf')return{k:'pdf',label:'PDF'};
@@ -595,7 +596,7 @@ async function storeFile(file){const a=await getAssets();if(!a)throw{message:'Fi
  if(OKSET.has(t)){if(file.size>32*1048576)throw{message:file.name+' is over 32 MB.'};try{const r=await a.upload(file,{type:t});return{assetId:r.id,name:file.name,size:file.size,type:t==='video/mp4'&&real!==t?real:(r.contentType||t)}}catch(e){if(!(e&&(e.code==='unsupported_type'||e.code==='invalid_request')))throw e}}
  if(file.size>WRAPMAX)throw{message:file.name+' is too big. This type of file can be up to '+fsize(WRAPMAX)+'.'};
  const b=new Blob([b64of(await file.arrayBuffer())],{type:'text/plain'});const r=await a.upload(b,{type:'text/plain'});return{assetId:r.id,name:file.name,size:file.size,type:real,wrap:1}}
-async function getBlob(f){if(LOCAL&&window.caches){const m=await (await caches.open(FCACHE)).match(new URL(blobUrl(f.assetId),location.href).href);if(!m)throw 0;return m.blob()}const r=await fetch(blobUrl(f.assetId));if(!r.ok)throw 0;if(!f.wrap)return r.blob();const s=(await r.text()).trim();const bin=atob(s);const u=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)u[i]=bin.charCodeAt(i);return new Blob([u],{type:f.type||'application/octet-stream'})}
+async function getBlob(f){if(LOCAL&&window.caches){const m=await (await caches.open(FCACHE)).match(new URL(blobUrl(f.assetId),location.href).href);if(m)return m.blob();const b=await accFetchFile(f);if(!b)throw 0;return b}const r=await fetch(blobUrl(f.assetId));if(!r.ok)throw 0;if(!f.wrap)return r.blob();const s=(await r.text()).trim();const bin=atob(s);const u=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)u[i]=bin.charCodeAt(i);return new Blob([u],{type:f.type||'application/octet-stream'})}
 let STU=null;async function refreshUsage(){const a=await getAssets();if(!a){STU=null;return}try{const l=await a.list();STU=l.usage;drawMeter()}catch(e){}}
 function drawMeter(){document.querySelectorAll('.smeter').forEach(el=>{if(!STU||!STU.maxBytes){el.innerHTML='<div class="smt"><b>Storage</b><span>Available when signed in</span></div>';return}const p=Math.min(100,STU.bytes/STU.maxBytes*100),fp=STU.maxFiles?STU.files/STU.maxFiles*100:0,lv=Math.max(p,fp);const c=lv>=90?'var(--red)':lv>=70?'var(--warn)':'var(--fin)';
  el.innerHTML=`<div class="smt"><b>Storage</b><span>${fsize(STU.bytes)} of ${fsize(STU.maxBytes)} used</span></div><div class="sbar"><i style="width:${Math.max(p,STU.bytes?1.5:0).toFixed(1)}%;background:${c}"></i></div><div class="smt sm"><span style="color:${c};font-weight:700">${lv>=90?'Almost full':lv>=70?'Getting full':'Plenty of space'}</span><span>${p<1&&STU.bytes?'<1':Math.round(p)}% · ${STU.files}${STU.maxFiles?' of '+STU.maxFiles:''} files</span></div>`})}
@@ -701,11 +702,11 @@ const SCH={
 async function save(c,o){
  o.id=o.id||uid();o.updated=Date.now();if(c!=='profiles'&&c!=='vault'&&!o.pid)o.pid=cur;
  const i=S[c].findIndex(x=>x.id===o.id);if(i>=0)S[c][i]=o;else S[c].push(o);
- cache();render();
+ cache();render();if(ACC.user)accQueue(c,o,false);
  if(db){try{await db.doc(base+'/lists/'+c+'/'+o.id).set(o)}catch(e){status('Not synced — kept on this device')}}
 }
 async function del(c,id){
- S[c]=S[c].filter(x=>x.id!==id);cache();render();
+ S[c]=S[c].filter(x=>x.id!==id);cache();render();if(ACC.user)accQueue(c,{id,updated:Date.now()},true);
  if(db){try{await db.doc(base+'/lists/'+c+'/'+id).delete()}catch(e){status('Not synced — kept on this device')}}
 }
 
@@ -1252,6 +1253,7 @@ let DL=null,RST=null;
 function openSettings(){lastFocus=document.activeElement;const p=pinDoc();const hasSample=C.some(c=>S[c].some(x=>x.sample));
  $('#sheet').innerHTML=`<div class="sh-h"><h2>Settings</h2><button type="button" class="x" id="fx" aria-label="Close">×</button></div>
  <h3 class="sh3" style="margin-top:6px">Appearance</h3><div class="seg" style="margin:0">${[['auto','Auto'],['day','Day'],['night','Night']].map(([k,l])=>`<button data-theme-set="${k}" class="${themePref===k?'on':''}">${l}</button>`).join('')}</div>
+ ${LOCAL?'<h3 class="sh3" style="margin-top:6px">Orbi account</h3><div id="accbox">'+accHTML()+'</div>':''}
  ${botSettingsHTML()}
  <h3 class="sh3">App lock</h3>
  ${p?`<p class="mute" style="margin:0">PIN lock is on. Orbi asks for it when it opens and after 2 minutes away.</p><div class="frow"><button class="btn" id="plock">Lock now</button><button class="btn ghost" id="pchg">Change PIN</button><button class="btn ghost" id="poff">Turn off</button></div>`:''}
@@ -1446,6 +1448,7 @@ document.addEventListener('click',e=>{
  if(g('#notesB')||g('#goNotes')){close();location.hash='notes';return}
  if(g('#themeB')){setTheme(isDay()?'night':'day');return}
  if(g('#homeEye')){homeHide=!homeHide;try{localStorage.setItem('alex-hh',homeHide?'1':'0')}catch(x){}render();return}
+ if(b=g('[data-acc]')){accAct(b.dataset.acc);return}
  if(b=g('[data-bot]')){const [k,v]=b.dataset.bot.split(':');BOT[k]=v==='true'?true:v==='false'?false:k==='evLead'||k==='idle'?+v:v;if(k==='wake'){if(BOT.wake)wakeStart(true);else wakeStop()}if(k==='tone'){unlockAudio();setTimeout(()=>playTone(),50)}if(k==='vstyle'){BOT.voice=v!=='off';unlockAudio();setTimeout(()=>{if(v==='robot')speakOut('Beep boop. I am '+BOT.name+'.');else if(v==='beeps')roboSpeak('Beep boop, I am '+BOT.name+'!')},80)}saveBot();botRender();const sc=$('#sheet').scrollTop;openSettings();$('#sheet').scrollTop=sc;return}
  if(g('#botChat')){close();setTimeout(openChat,250);return}
  if(g('#ssvTry')){close();setTimeout(()=>{PLAY.last=Date.now();enterPlay()},450);return}
@@ -1908,11 +1911,52 @@ route();
 if(pinDoc())showLock();else if(needsPin(cur))askUserPin(cur,()=>render(),true);
 status(P.docs.length+P.tx.length?'This device':'Ready');
 
+/* ---------- Orbi account (installed app) ---------- */
+var ACC={sb:null,user:null,q:new Map(),t:0,ch:null,last:0,busy:false,err:''};
+function accCfg(){const c=window.ORBI_SUPABASE;return LOCAL&&c&&c.url&&c.key?c:null}
+function loadSB(){return new Promise((res,rej)=>{if(window.supabase)return res(window.supabase);const s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js';s.onload=()=>res(window.supabase);s.onerror=rej;document.head.appendChild(s)})}
+async function accInit(){const cfg=accCfg();if(!cfg)return;try{const L=await loadSB();ACC.sb=L.createClient(cfg.url,cfg.key,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}})}catch(e){ACC.err='Can’t reach the account service. Check your internet.';return}
+ const {data}=await ACC.sb.auth.getSession();ACC.user=data&&data.session?data.session.user:null;
+ ACC.sb.auth.onAuthStateChange((ev,s)=>{const u=s?s.user:null;const was=ACC.user;ACC.user=u;if(u&&(!was||was.id!==u.id))accPull();if(!u)accStop();accUI()});
+ if(ACC.user)accPull();addEventListener('online',()=>{if(ACC.user){accFlush();accPull()}});document.addEventListener('visibilitychange',()=>{if(!document.hidden&&ACC.user&&Date.now()-ACC.last>60e3)accPull()})}
+function accRowApply(r){if(!r||!C.includes(r.col))return false;const arr=S[r.col];const i=arr.findIndex(x=>x.id===r.id);const loc=i>=0?arr[i]:null;
+ if(r.deleted){if(loc&&(+loc.updated||0)<=+r.updated){arr.splice(i,1);return true}return false}
+ if(!loc||(+loc.updated||0)<+r.updated){if(i>=0)arr[i]=r.data;else arr.push(r.data);return true}return false}
+async function accPull(){if(!ACC.user||ACC.busy)return;ACC.busy=true;status('Syncing…');try{const rows=[];for(let from=0;;from+=1000){const {data,error}=await ACC.sb.from('items').select('col,id,data,updated,deleted').range(from,from+999);if(error)throw error;rows.push(...data);if(data.length<1000)break}
+  const srv=new Map(rows.map(r=>[r.col+'|'+r.id,r]));let ch=false;rows.forEach(r=>{if(accRowApply(r))ch=true});
+  C.forEach(c=>S[c].forEach(o=>{if(!o||!o.id)return;const s=srv.get(c+'|'+o.id);if(!s||(!s.deleted&&(+o.updated||0)>+s.updated))ACC.q.set(c+'|'+o.id,{col:c,id:o.id,data:o,updated:+o.updated||Date.now(),deleted:false})}));
+  if(ch){cache();render()}await accFlush();ACC.last=Date.now();status('Synced',true);accLive();accPrefetch()}catch(e){status('Sync paused: '+((e&&e.message)||'offline'))}finally{ACC.busy=false;accUI()}}
+function accQueue(c,o,deleted){ACC.q.set(c+'|'+o.id,{col:c,id:o.id,data:deleted?null:o,updated:+o.updated||Date.now(),deleted:!!deleted});clearTimeout(ACC.t);ACC.t=setTimeout(accFlush,700)}
+async function accFlush(){if(!ACC.user||!ACC.q.size)return;const rows=[...ACC.q.values()].map(r=>({...r,user_id:ACC.user.id}));ACC.q.clear();
+ for(let i=0;i<rows.length;i+=200){const part=rows.slice(i,i+200);const {error}=await ACC.sb.from('items').upsert(part,{onConflict:'user_id,col,id'});if(error){part.forEach(r=>ACC.q.set(r.col+'|'+r.id,r));status('Not synced yet — will retry');return}}ACC.last=Date.now();status('Synced',true)}
+function accLive(){if(ACC.ch||!ACC.user)return;ACC.ch=ACC.sb.channel('orbi-items').on('postgres_changes',{event:'*',schema:'public',table:'items',filter:'user_id=eq.'+ACC.user.id},p=>{if(accRowApply(p.new)){cache();render()}}).subscribe()}
+function accStop(){if(ACC.ch){try{ACC.sb.removeChannel(ACC.ch)}catch(e){}ACC.ch=null}ACC.q.clear()}
+async function accFetchFile(f){if(!ACC.user||!f||!f.assetId)return null;try{const {data,error}=await ACC.sb.storage.from('files').download(ACC.user.id+'/'+f.assetId);if(error||!data)return null;const b=data.type?data:new Blob([data],{type:f.type||'application/octet-stream'});const c=await caches.open(FCACHE);await c.put(new URL(blobUrl(f.assetId),location.href).href,new Response(b,{headers:{'Content-Type':f.type||b.type||'application/octet-stream','X-Size':String(b.size)}}));return b}catch(e){return null}}
+async function accPrefetch(){if(!window.caches)return;const c=await caches.open(FCACHE);for(const f of (S.files||[])){if(!f.assetId||(+f.size||0)>8*1048576)continue;if(await c.match(new URL(blobUrl(f.assetId),location.href).href))continue;await accFetchFile(f)}render()}
+function accUI(){const el=$('#accbox');if(el)el.innerHTML=accHTML()}
+function accHTML(){if(!LOCAL)return '';if(!accCfg())return `<p class="mute" style="margin:0">Orbi accounts aren’t switched on in this copy yet. Once they are, you can sign in here to sync on every device.</p>`;
+ if(!ACC.sb)return `<p class="mute" style="margin:0">${esc(ACC.err||'Connecting…')}</p>`;
+ if(ACC.user)return `<p style="margin:0 0 6px">Signed in as <b>${esc(ACC.user.email||'')}</b></p><p class="hint" style="margin:0 0 8px">${ACC.last?'Last synced '+new Date(ACC.last).toLocaleTimeString('en-PH',{hour:'numeric',minute:'2-digit'}):'Syncing…'} · your data and files sync on every device where you sign in.</p><div class="frow"><button type="button" class="btn ghost" data-acc="sync">Sync now</button><button type="button" class="btn ghost" data-acc="out">Sign out</button></div>`;
+ return `<p class="hint" style="margin:0 0 8px">Sign in to keep your Orbi in sync on your phone, iPad, Android and computer.</p>
+ <label class="fl"><span>Email</span><input id="acc_e" type="email" autocomplete="username" inputmode="email"></label>
+ <label class="fl"><span>Password (at least 8 characters)</span><input id="acc_p" type="password" autocomplete="current-password"></label>
+ <p class="err" id="acc_m" role="alert"></p>
+ <div class="frow"><button type="button" class="btn" data-acc="in">Sign in</button><button type="button" class="btn ghost" data-acc="up">Create account</button></div>
+ <button type="button" class="alink" data-acc="forgot" style="background:none;border:0;padding:6px 0;color:var(--acc);font-weight:600">Forgot password?</button>`}
+async function accAct(k){const m=$('#acc_m');const say=(t,ok)=>{if(m){m.textContent=t;m.style.color=ok?'var(--fin)':''}};const e=($('#acc_e')||{}).value?.trim(),p=($('#acc_p')||{}).value||'';
+ try{if(k==='sync'){await accFlush();await accPull();return}
+  if(k==='out'){await accFlush();await ACC.sb.auth.signOut();ACC.user=null;accUI();return}
+  if(!e||!/@/.test(e))return say('Type your email.');
+  if(k==='forgot'){const {error}=await ACC.sb.auth.resetPasswordForEmail(e,{redirectTo:location.origin+location.pathname});if(error)throw error;return say('Check your email for a link to reset your password.',1)}
+  if(p.length<8)return say('Use at least 8 characters for your password.');
+  if(k==='up'){const {data,error}=await ACC.sb.auth.signUp({email:e,password:p,options:{emailRedirectTo:location.origin+location.pathname}});if(error)throw error;if(!data.session)return say('Almost done! Open the email we sent you to confirm your account, then sign in.',1);return}
+  if(k==='in'){say('Signing in…',1);const {error}=await ACC.sb.auth.signInWithPassword({email:e,password:p});if(error)throw error;say('Signed in. Syncing…',1)}}
+ catch(err){say((err&&err.message)||'Something went wrong. Try again.')}}
 /* ---------- private sync ---------- */
 (async()=>{
  try{
   if(LOCAL){DL={save:async({filename,data})=>{const b=data instanceof Blob?data:new Blob([data]);const u=URL.createObjectURL(b);const a=document.createElement('a');a.href=u;a.download=filename;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),10000);return{status:'saved'}}}}
-  if(!window.claude||!claude.use){status('Saved on this device only');return}
+  if(!window.claude||!claude.use){status('Saved on this device only');accInit();return}
   claude.use('downloads').then(d=>{DL=d}).catch(()=>{});
   const [d,u]=await Promise.all([claude.use('db'),claude.use('user')]);
   if(!d||!u){status('Saved on this device only');return}

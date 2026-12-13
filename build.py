@@ -3,6 +3,7 @@ Usage: python3 build.py path/to/artifact/index.html"""
 import sys, re
 src = open(sys.argv[1] if len(sys.argv) > 1 else 'src/index.html', encoding='utf-8').read()
 head = '''<script>window.ORBI_STANDALONE=true</script>
+<script src="config.js"></script>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" href="icons/favicon.png">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
