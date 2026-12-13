@@ -26,8 +26,8 @@ button{cursor:pointer}
 :focus-visible{outline:2px solid var(--red);outline-offset:2px}
 .mute{color:var(--mute)}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
-#space{transition:opacity .9s;position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none;display:block}
-html{background:var(--bg)}body{background:transparent}
+#space{transition:opacity .9s;position:fixed;top:0;left:0;right:0;width:100%;height:calc(100vh + env(safe-area-inset-bottom) + 40px);height:calc(100lvh + env(safe-area-inset-bottom) + 40px);z-index:-1;pointer-events:none;display:block}
+html{background:var(--bg);min-height:100%;min-height:100lvh}body{background:transparent}
 </style></head><body><canvas id="space" aria-hidden="true"></canvas><div class="alertb" id="alertb" role="alert" aria-live="assertive"><span class="ui" id="alic"></span><div><b id="alt"></b><small id="als"></small></div><button type="button" class="btn ghost sm" id="alok">OK</button></div><div class="zclock" id="zclock" aria-hidden="true"><div class="zt" id="zt"></div><div class="zd" id="zd"></div><div class="zn" id="zn"></div></div><div class="zface" id="zface" aria-hidden="true"></div><div class="zenhint" id="zenhint">Touch anywhere to come back</div><div id="bot" class="bot" hidden><div class="bbub" id="bbub" role="status" aria-live="polite"><span id="bbt"></span><button type="button" class="bbx" id="bbx" aria-label="Hide message">×</button></div><button type="button" class="bbody" id="bbody" aria-label="Orbi bot. Tap for your next reminder"><span class="ear" aria-hidden="true"></span><span class="zz" aria-hidden="true">z z</span><span class="bflip" id="bflip"></span></button></div>
 
 <style>
@@ -1873,7 +1873,7 @@ function bindBotSettings(){const n=$('#botName'),c=$('#botCustom');if(n)n.oninpu
 (()=>{const cv=document.getElementById('space');if(!cv||!cv.getContext)return;const cx=cv.getContext('2d');const RM=matchMedia('(prefers-reduced-motion: reduce)');
  let W=0,H=0,dpr=1,stars=[],shoot=null,t0=performance.now(),last=0,raf=0,nextShoot=4000;
  const rnd=(a,b)=>a+Math.random()*(b-a);
- function size(){dpr=Math.min(2,window.devicePixelRatio||1);W=innerWidth;H=innerHeight;cv.width=W*dpr;cv.height=H*dpr;cx.setTransform(dpr,0,0,dpr,0,0);
+ function size(){dpr=Math.min(2,window.devicePixelRatio||1);const rc=cv.getBoundingClientRect();W=Math.max(innerWidth,Math.round(rc.width));H=Math.max(innerHeight,Math.round(rc.height));cv.width=W*dpr;cv.height=H*dpr;cx.setTransform(dpr,0,0,dpr,0,0);
   const n=Math.round(Math.min(260,W*H/5200));stars=Array.from({length:n},()=>({x:Math.random()*W,y:Math.random()*H,r:Math.random()<.08?rnd(1.2,1.9):rnd(.35,1.05),a:rnd(.35,1),tw:rnd(.6,2.2),ph:rnd(0,6.28),z:rnd(.15,1),hue:Math.random()<.18?'200,190,255':Math.random()<.1?'255,220,200':'255,255,255'}))}
  function frame(now){raf=requestAnimationFrame(frame);if(document.hidden)return;if(now-last<33)return;const dt=Math.min(100,now-(last||now));last=now;const t=(now-t0)/1000;
   const day=document.documentElement.classList.contains('day');cx.clearRect(0,0,W,H);
