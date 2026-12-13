@@ -394,6 +394,8 @@ body>nav.nvh .navbar,body>nav.nvh .fab{pointer-events:none}
 .fcp .grid button,.fcp [data-fd]{border-radius:14px}
 .cflt{display:flex;gap:6px;flex-wrap:wrap}.cflt button{display:inline-flex;align-items:center;gap:6px;height:34px;padding:0 13px;border-radius:999px;border:1px solid var(--glb);background:var(--gl);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);color:var(--mute);font-size:13px;font-weight:700;transition:background .2s,color .2s,border-color .2s}
 @media(max-width:600px){.calhd .cflt{flex-wrap:nowrap;overflow-x:auto;width:100%;scrollbar-width:none;padding-bottom:2px}.calhd .cflt::-webkit-scrollbar{display:none}.cflt button{flex:none}}
+.cfadd{width:34px;height:34px;flex:none;border-radius:50%;border:1px dashed var(--glb);background:var(--gl);color:var(--ink);font-size:17px;line-height:1;display:grid;place-items:center;padding:0}.cflt .cfe{margin-left:2px;font-size:12px;opacity:.8}
+.ccinc{display:flex;flex-wrap:wrap;gap:8px}.ccinc label{position:relative}.ccinc input{position:absolute;opacity:0;inset:0;margin:0}.ccinc span{display:inline-flex;align-items:center;min-height:38px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:var(--card2);font-size:14px;font-weight:600;color:var(--mute)}.ccinc input:checked+span{background:var(--acc);border-color:var(--acc);color:#fff}.ccinc input:focus-visible+span{outline:2px solid var(--ink)}
 .cflt i{width:8px;height:8px;border-radius:50%;background:var(--c)}.cflt button.on{background:color-mix(in srgb,var(--c) 24%,var(--gl));border-color:color-mix(in srgb,var(--c) 60%,transparent);color:var(--ink)}
 .bot{will-change:transform}.bflip svg{transform:rotate(var(--lean,0deg));transform-origin:50% 85%;transition:transform .12s linear}
 .bot.walk .lg1,.bot.walk .lg2,.bot.walk .ar1,.bot.walk .ar2,.bot.walk .bt{animation:none}
@@ -472,7 +474,7 @@ label.btn[aria-disabled=true]{opacity:.6;pointer-events:none}
 {
 const $=s=>document.querySelector(s);
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const C=['profiles','docs','wallets','tx','bills','cards','events','photos','notes','vault','files','budgets','income','iou','classes'];
+const C=['profiles','docs','wallets','tx','bills','cards','events','photos','notes','vault','files','budgets','income','iou','classes','calcats'];
 const P={};let cur='main';try{cur=localStorage.getItem('alex-cur')||'main'}catch(e){}
 const PCOL={Red:'#e5342a',Blue:'#62a8ff',Green:'#3fcf8e',Amber:'#ffb020',Purple:'#b48cff',Pink:'#ff7eb6'};
 const profs=()=>{const l=[...S.profiles];if(!l.some(p=>p.id==='main'))l.unshift({id:'main',name:'Me',rel:'Me',color:'Red'});return l.sort((a,b)=>(b.id==='main')-(a.id==='main')||(isJoint(a)-isJoint(b)))};
@@ -918,6 +920,24 @@ function weekBars(ws,by){const sp=[],seen={};
   out+=`<span class="cbar${s.x.paid||s.x.got?' done':''}${s.cs?' cs':''}${s.ce?' ce':''}" style="grid-column:${s.c+1}/span ${s.n};grid-row:${l+2};--c:${COL[s.x.mod]}">${esc(s.x.title)}</span>`});
  Object.keys(more).forEach(j=>{out+=`<span class="cmore" style="grid-column:${+j+1};grid-row:${MAX+2}">+${more[j]} more</span>`});return out}
 let calTab='month',calF='all';
+const CATSRC=()=>{const kinds=[...new Set(['Event','Reminder','Schedule','Trip','Holiday','Appointment',...(S.events||[]).map(e=>e.kind).filter(Boolean)])];
+ return kinds.map(k=>['kind:'+k,k+' (events)']).concat([['birthdays','Birthdays'],['pay','Payments and bills'],['income','Paydays'],['iou','Money owed'],['docs','Document expiry'],['classes','Classes']])};
+function ccMatch(cat,x){const inc=cat.inc||[];if(x.c==='events'){const ev=(P.events||[]).find(e=>e.id===x.id);return inc.includes('kind:'+((ev&&ev.kind)||'Event'))}
+ if(x.c==='profiles')return inc.includes('birthdays');if(x.c==='docs')return inc.includes('docs');if(x.c==='income')return inc.includes('income');if(x.c==='iou')return inc.includes('iou');if(x.pay)return inc.includes('pay');return false}
+function openCatForm(id){const o=id?(P.calcats||[]).find(c=>c.id===id):null;lastFocus=document.activeElement;const sel=new Set(o?o.inc:[]);const col=o?o.color:'Purple';
+ $('#sheet').innerHTML=`<form id="cfm" novalidate><div class="sh-h"><h2>${o?'Edit':'New'} category</h2><button type="button" class="x" id="fx" aria-label="Close">×</button></div>
+ <p class="hint">Make your own calendar tab. Pick what it shows.</p>
+ <label class="fl"><span>Name</span><input id="cf_name" maxlength="24" required placeholder="e.g. School, Trips, Family" value="${o?esc(o.name):''}"></label>
+ <div class="fl"><span>Color</span><div class="bcol" id="cf_col">${Object.entries(PCOL).map(([k,v])=>`<button type="button" data-ccol="${k}" class="${k===col?'on':''}" style="background:${v}" aria-label="${k}"></button>`).join('')}</div></div>
+ <div class="fl"><span>Show these</span><div class="ccinc">${CATSRC().map(([k,l])=>`<label><input type="checkbox" value="${esc(k)}"${sel.has(k)?' checked':''}><span>${esc(l)}</span></label>`).join('')}</div></div>
+ <p class="err" id="cf_err" role="alert"></p>
+ <button class="btn" style="width:100%">${o?'Save':'Add category'}</button>${o?'<button type="button" class="btn ghost" id="cf_del" style="width:100%;margin-top:8px;color:var(--cal)">Delete category</button>':''}</form>`;
+ $('#ov').classList.add('on');$('#fx').onclick=close;setTimeout(()=>{const n=$('#cf_name');if(n&&!o)n.focus()},60);
+ document.querySelectorAll('[data-ccol]').forEach(b=>b.onclick=()=>{document.querySelectorAll('[data-ccol]').forEach(x=>x.classList.toggle('on',x===b))});
+ if($('#cf_del'))$('#cf_del').onclick=e=>{const b=e.currentTarget;if(b.dataset.arm){del('calcats',o.id);calF='all';close()}else{b.dataset.arm=1;b.textContent='Tap again to delete'}};
+ $('#cfm').onsubmit=e=>{e.preventDefault();const name=$('#cf_name').value.trim();const inc=[...document.querySelectorAll('.ccinc input:checked')].map(x=>x.value);const color=(document.querySelector('[data-ccol].on')||{}).dataset?.ccol||'Purple';
+  if(!name){$('#cf_err').textContent='Type a name.';return}if(!inc.length){$('#cf_err').textContent='Pick at least one thing to show.';return}
+  const n={...(o||{}),name,color,inc};if(!o)n.id=uid();save('calcats',n);calF='cc:'+n.id;close()}}
 function clsBlock(){return vClasses(true)}
 function vClasses(noHead){const L=P.classes||[];const nx=nextClass();const td=today().getDay();
  const head='';
@@ -928,15 +948,16 @@ function vClasses(noHead){const L=P.classes||[];const nx=nextClass();const td=to
  return head+`<div class="sec" style="margin-top:22px"><h2>Weekly schedule</h2><button class="btn" data-new="classes">+ Class</button></div>${card}<div class="ttable">${order.map(col).join('')}</div><p class="note">Reminders ring while Orbi is open. Tap a class to edit it.</p>`}
 function vCal(){
  const y=calM.getFullYear(),m=calM.getMonth();const first=new Date(y,m,1);const start=addDays(first,-first.getDay());const end=addDays(start,41);
- const all=calF==='cls'?(()=>{const o=[];for(let i=0;i<42;i++){const d=addDays(start,i);classesOn(d).forEach(c=>o.push({mod:'cls',title:c.name,c:'classes',id:c.id,d,ds:ymd(d)}))}return o})():occ(start,end).filter(x=>calF==='all'||x.mod===calF).concat(calF==='all'?(()=>{const o=[];for(let i=0;i<42;i++){const d=addDays(start,i);classesOn(d).forEach(c=>o.push({mod:'cls',title:c.name,c:'classes',id:c.id,d,ds:ymd(d)}))}return o})():[]);const by={};all.forEach(x=>(by[x.ds]=by[x.ds]||[]).push(x));
+ const ccat=calF.startsWith('cc:')?(P.calcats||[]).find(c=>'cc:'+c.id===calF):null;if(calF.startsWith('cc:')&&!ccat)calF='all';if(ccat)COL.cc=PCOL[ccat.color]||'#b48cff';
+ const all=ccat?occ(start,end).filter(x=>ccMatch(ccat,x)).concat(ccat.inc.includes('classes')?(()=>{const o=[];for(let i=0;i<42;i++){const d=addDays(start,i);classesOn(d).forEach(c=>o.push({mod:'cls',title:c.name,c:'classes',id:c.id,d,ds:ymd(d)}))}return o})():[]).map(x=>({...x,mod:'cc'})):calF==='cls'?(()=>{const o=[];for(let i=0;i<42;i++){const d=addDays(start,i);classesOn(d).forEach(c=>o.push({mod:'cls',title:c.name,c:'classes',id:c.id,d,ds:ymd(d)}))}return o})():occ(start,end).filter(x=>calF==='all'||x.mod===calF).concat(calF==='all'?(()=>{const o=[];for(let i=0;i<42;i++){const d=addDays(start,i);classesOn(d).forEach(c=>o.push({mod:'cls',title:c.name,c:'classes',id:c.id,d,ds:ymd(d)}))}return o})():[]);const by={};all.forEach(x=>(by[x.ds]=by[x.ds]||[]).push(x));
  const td=ymd(today());let cells='';
  for(let i=0;i<42;i++){const d=addDays(start,i),k=ymd(d);const mods=[...new Set((by[k]||[]).map(x=>x.mod))];
   if(i===35&&d.getMonth()!==m)break;if(i%7===0)cells+='<div class="wk">';
   cells+=`<button data-day="${k}" style="grid-column:${i%7+1}" class="${d.getMonth()!==m?'om ':''}${k===td?'today ':''}${k===sel?'sel':''}" aria-label="${d.toDateString()}${mods.length?', has items':''}"><span class="dn">${d.getDate()}</span></button>`;
   if(i%7===6){cells+=weekBars(addDays(d,-6),by)+'</div>'}}
- const sd=parse(sel);const items=by[sel]||[];const dcls=calF==='all'||calF==='cls'?classesOn(sd):[];
+ const sd=parse(sel);const items=by[sel]||[];const dcls=calF==='all'||calF==='cls'||(ccat&&ccat.inc.includes('classes'))?classesOn(sd):[];if(ccat)COL.cc=PCOL[ccat.color]||'#b48cff';
  const isNow=calM.getFullYear()===today().getFullYear()&&calM.getMonth()===today().getMonth()&&sel===td;
- return `<div class="calhd"><div class="cflt" role="group" aria-label="Show">${[['all','All','var(--acc)'],['cal','Events','var(--cal)'],['fin','Due dates','var(--fin)'],['doc','Documents','var(--doc)'],['cls','Classes','#22c3e6']].map(([k,l,c])=>`<button data-cf="${k}" class="${calF===k?'on':''}" style="--c:${c}" aria-pressed="${calF===k}">${k==='all'?'':'<i></i>'}${l}</button>`).join('')}</div></div><div class="mnav cln"><h2>${calM.toLocaleDateString('en-PH',{month:'long'})} <span>${calM.getFullYear()}</span></h2><div class="mbt">${isNow?'':'<button data-ctoday class="tdy">Today</button>'}<button data-cm="-1" aria-label="Previous month">‹</button><button data-cm="1" aria-label="Next month">›</button></div></div>
+ return `<div class="calhd"><div class="cflt" role="group" aria-label="Show">${[['all','All','var(--acc)'],['cal','Events','var(--cal)'],['fin','Due dates','var(--fin)'],['doc','Documents','var(--doc)'],['cls','Classes','#22c3e6']].concat((P.calcats||[]).map(c=>['cc:'+c.id,c.name,PCOL[c.color]||'#b48cff'])).map(([k,l,c])=>`<button data-cf="${esc(k)}" class="${calF===k?'on':''}" style="--c:${c}" aria-pressed="${calF===k}">${k==='all'?'':'<i></i>'}${esc(l)}${calF===k&&k.startsWith('cc:')?'<span class="cfe" aria-label="Edit category">✎</span>':''}</button>`).join('')}<button class="cfadd" data-cfnew aria-label="Add a category">＋</button></div></div><div class="mnav cln"><h2>${calM.toLocaleDateString('en-PH',{month:'long'})} <span>${calM.getFullYear()}</span></h2><div class="mbt">${isNow?'':'<button data-ctoday class="tdy">Today</button>'}<button data-cm="-1" aria-label="Previous month">‹</button><button data-cm="1" aria-label="Next month">›</button></div></div>
  <div class="grid dowr">${['S','M','T','W','T','F','S'].map(d=>`<div class="dow">${d}</div>`).join('')}</div><div class="wks">${cells}</div>
  <div class="sec" style="margin-top:14px"><h2>${sd.toLocaleDateString('en-PH',{weekday:'short',month:'short',day:'numeric'})}</h2>${calF==='cls'?'':'<button class="btn" data-new="events">+ Event</button>'}</div>
  ${items.length?[['Money',items.filter(isMoney)],['Events and reminders',items.filter(x=>!isMoney(x))]].filter(g=>g[1].length).map(([t,l])=>`<h3 class="lh">${t}</h3><div class="list">${l.map(x=>occRow(x,0)).join('')}</div>`).join(''):(dcls.length?'':`<div class="empty">${calF==='all'?'Nothing on this day.':'Nothing of this kind on this day.'}</div>`)}
@@ -1355,7 +1376,8 @@ document.addEventListener('click',e=>{
  if(g('#botChat')){close();setTimeout(openChat,250);return}
  if(g('#alTest')){unlockAudio();close();setTimeout(()=>fireAlert({title:'Test alert',sub:'This is how class reminders will look and sound.',col:'#22c3e6',say:'This is a test alert. Your classes will sound like this.'}),250);return}
  if(g('#botTry')){close();setTimeout(()=>{if(!BOT.on){BOT.on=true;saveBot();botRender()}botHush();botNext()},250);return}
- if(b=g('[data-cf]')){calF=b.dataset.cf;render();return}
+ if(g('[data-cfnew]')){openCatForm();return}
+ if(b=g('[data-cf]')){const k=b.dataset.cf;if(k===calF&&k.startsWith('cc:')){openCatForm(k.slice(3));return}calF=k;render();return}
  if(b=g('[data-caltab]')){calTab=b.dataset.caltab;render();return}
  if(b=g('[data-theme-set]')){setTheme(b.dataset.themeSet);openSettings();return}
  if(g('#gear')){openSettings();return}
