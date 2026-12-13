@@ -388,7 +388,7 @@ body.zen.face .zface svg{width:100vw!important;height:100vh!important;max-height
 body.zen.face #space{opacity:0;transition:opacity .9s}
 body.zen.face{background:#000}
 body.zen.face .zenhint{color:rgba(125,211,252,.35)!important;z-index:28}
-.zface .eyes{filter:drop-shadow(0 0 10px rgba(125,211,252,.55))}#fmouth,#fscrc{filter:drop-shadow(0 0 8px rgba(125,211,252,.45))}
+.zface .eyes{filter:drop-shadow(0 0 10px rgba(125,211,252,.55))}.zface .vglow{filter:drop-shadow(0 0 8px rgba(125,211,252,.7)) drop-shadow(0 0 22px rgba(139,92,246,.45))}.zface .vessel{animation:vpulse 4s ease-in-out infinite}@keyframes vpulse{0%,100%{opacity:1}50%{opacity:.82}}#fmouth,#fscrc{filter:drop-shadow(0 0 8px rgba(125,211,252,.45))}
 #ffeat,#fscr{transition:opacity .6s ease}
 #fscr text{font-family:'Nunito',ui-rounded,system-ui,sans-serif;font-weight:900;fill:#7dd3fc}
 #fscr .s2{font-family:'Plus Jakarta Sans',system-ui,sans-serif;font-weight:700;fill:#a5f3fc;opacity:.85}
@@ -1537,7 +1537,7 @@ window.addEventListener('hashchange',route);
  const kick=()=>{const a=document.querySelector('nav a.on');if(a!==prev&&prev&&!RM()){pill.classList.add('go');setTimeout(()=>pill.classList.remove('go'),260)}prev=a;until=performance.now()+420;if(!raf)raf=requestAnimationFrame(track)};
  new MutationObserver(kick).observe(document.querySelector('.navbar'),{subtree:true,attributes:true,attributeFilter:['class']});addEventListener('resize',kick);setTimeout(kick,300)})();
 /* ---------- Orbi bot ---------- */
-const BOTDEF={on:true,wake:false,sfx:true,idle:60,vstyle:'beeps',ssv:'fly',name:'Orbi',look:'robot',color:'#8b5cf6',speed:'normal',talk:'normal',topics:{cls:1,pay:1,ev:1,doc:1,iou:1,tips:1},custom:[],sound:true,tone:'chime',voice:true,evLead:15};
+const BOTDEF={on:true,wake:false,sfx:true,idle:60,vstyle:'beeps',ssv:'fly',vessel:'capsule',name:'Orbi',look:'robot',color:'#8b5cf6',speed:'normal',talk:'normal',topics:{cls:1,pay:1,ev:1,doc:1,iou:1,tips:1},custom:[],sound:true,tone:'chime',voice:true,evLead:15};
 let BOT=(()=>{try{const o=JSON.parse(localStorage.getItem('orbi-bot')||'{}');if(!o.name||o.name==='Bolt')o.name='Orbi';return{...BOTDEF,...o,topics:{...BOTDEF.topics,...(o.topics||{})},custom:Array.isArray(o.custom)?o.custom:[]}}catch(e){return{...BOTDEF}}})();
 const saveBot=()=>{try{localStorage.setItem('orbi-bot',JSON.stringify(BOT))}catch(e){}};
 const BOTCOL=['#8b5cf6','#3b82f6','#10b981','#f59e0b','#ef4444','#ec4899','#64748b'];
@@ -1755,10 +1755,17 @@ function drawScr(it){const c=$('#fscrc');if(!c)return;const n=new Date();c.style
 function scrStart(now){const items=scrItems();FACE.scr={items,i:0,until:now+6500};$('#ffeat').style.opacity=0;$('#fscr').setAttribute('opacity',1);$('#fscanr').setAttribute('opacity',1);$('#fzz').setAttribute('opacity',0);$('#fblush').setAttribute('opacity',0);drawScr({...items[0],first:1});robo('chirp')}
 function scrTick(now){const s=FACE.scr;if(now<s.until)return;s.i++;if(s.i>=s.items.length){FACE.scr=null;$('#fscr').setAttribute('opacity',0);$('#fscanr').setAttribute('opacity',0);$('#ffeat').style.opacity=1;FACE.scrAt=now+5*60e3;FACE.next=now+400;setFace(now>FACE.sleepAt+60e3?'sleep':now>FACE.sleepAt?'sleepy':'happy');robo('bloop');return}
  const it=s.items[s.i];s.until=now+(it.k==='time'?6500:5500);drawScr(it);robo('blip'==='x'?0:'chirp')}
-function faceSVG(){const W=innerWidth,H=innerHeight;const vw=400,vh=Math.round(400*H/W);const k=Math.min(vw/300*.98,vh/170*(W>H?.78:.62));const cx=vw/2,cy=vh*(W>H?.5:.46);
- return `<svg viewBox="0 0 ${vw} ${vh}" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Orbi's face"><defs><radialGradient id="fvg" cx=".5" cy=".45" r=".75"><stop offset="0" stop-color="#120d22"/><stop offset="1" stop-color="#000"/></radialGradient><pattern id="fscan" width="4" height="5" patternUnits="userSpaceOnUse"><rect width="4" height="1.6" fill="#7dd3fc" opacity=".09"/></pattern></defs>
+function vesselSVG(){const v=BOT.vessel||'capsule';if(v==='none')return '';
+ const P={capsule:'M133 62 H267 A103 103 0 0 1 267 268 H133 A103 103 0 0 1 133 62Z',
+  round:'M200 40 C318 40 382 95 382 165 C382 235 318 290 200 290 C82 290 18 235 18 165 C18 95 82 40 200 40Z',
+  tv:'M76 56 H324 Q374 56 374 106 V224 Q374 274 324 274 H76 Q26 274 26 224 V106 Q26 56 76 56Z',
+  helmet:'M28 205 V150 Q28 36 200 36 Q372 36 372 150 V205 Q372 282 300 282 H100 Q28 282 28 205Z'}[v]||'';
+ const extra=v==='tv'?'<circle cx="46" cy="76" r="5" fill="#7dd3fc" opacity=".5"/><circle cx="354" cy="76" r="5" fill="#7dd3fc" opacity=".5"/><circle cx="46" cy="254" r="5" fill="#7dd3fc" opacity=".5"/><circle cx="354" cy="254" r="5" fill="#7dd3fc" opacity=".5"/>':v==='helmet'?'<path d="M90 70 Q200 30 310 70" stroke="#fff" stroke-width="7" opacity=".12" fill="none" stroke-linecap="round"/>':'<path d="M120 80 H230" stroke="#fff" stroke-width="9" opacity=".1" stroke-linecap="round"/>';
+ return `<g class="vessel"><path d="${P}" fill="#06040d" stroke="${BOT.color}" stroke-width="14" opacity=".9"/><path d="${P}" fill="url(#fvin)" stroke="#7dd3fc" stroke-width="3.5" class="vglow"/>${extra}</g>`}
+function faceSVG(){const W=innerWidth,H=innerHeight;const vw=400,vh=Math.round(400*H/W);const ves=(BOT.vessel||'capsule')!=='none';const k=Math.min(vw/(ves?390:300)*.98,vh/(ves?260:170)*(W>H?.86:.62));const cx=vw/2,cy=vh*(W>H?.5:.46);
+ return `<svg viewBox="0 0 ${vw} ${vh}" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Orbi's face"><defs><radialGradient id="fvg" cx=".5" cy=".45" r=".75"><stop offset="0" stop-color="#120d22"/><stop offset="1" stop-color="#000"/></radialGradient><radialGradient id="fvin" cx=".5" cy=".4" r=".7"><stop offset="0" stop-color="#1a1230"/><stop offset="1" stop-color="#05030b"/></radialGradient><pattern id="fscan" width="4" height="5" patternUnits="userSpaceOnUse"><rect width="4" height="1.6" fill="#7dd3fc" opacity=".09"/></pattern></defs>
  <rect x="0" y="0" width="${vw}" height="${vh}" fill="url(#fvg)"/>
- <g transform="translate(${cx} ${cy}) scale(${k.toFixed(3)}) translate(-200 -165)">
+ <g transform="translate(${cx} ${cy}) scale(${k.toFixed(3)}) translate(-200 -165)">${vesselSVG()}
  <g class="blush" id="fblush" opacity="0"><ellipse cx="95" cy="205" rx="24" ry="12" fill="#f472b6" opacity=".55"/><ellipse cx="305" cy="205" rx="24" ry="12" fill="#f472b6" opacity=".55"/></g>
  <g id="ffeat"><g transform="translate(200 165) scale(1.32) translate(-200 -165)"><g class="eyes" id="feyes"><g class="eyeL" id="feL"></g><g class="eyeR" id="feR"></g></g></g><g transform="translate(200 216) scale(1.25) translate(-200 -216)"><g id="fmouth"></g></g></g>
  <g id="fscr" opacity="0"><g id="fscrc"></g></g>
@@ -1851,6 +1858,7 @@ function botSettingsHTML(){const s=(k,v,l)=>`<button data-bot="${k}:${v}" class=
  <p class="hint" style="margin:10px 0 4px">Play mode when you leave the screen alone</p><div class="seg" style="margin:0">${s('idle','0','Off')}${s('idle','60','1 min')}${s('idle','180','3 min')}${s('idle','300','5 min')}</div>
  <p class="hint" style="margin:10px 0 4px">Screensaver style</p><div class="seg" style="margin:0">${s('ssv','fly','Flying '+esc(BOT.name))}${s('ssv','face','Big face')}</div>
  <p class="hint" style="margin:4px 0 0">Flying: the clock stays and ${esc(BOT.name)} flies around the stars. Big face: only ${esc(BOT.name)}’s face, making funny faces, and every 5 minutes its face turns into a screen showing the time and your reminders. Touch the screen to come back.</p>
+ <p class="hint" style="margin:10px 0 4px">Face shape (Big face)</p><div class="seg" style="margin:0">${s('vessel','capsule','Capsule')}${s('vessel','round','Round')}${s('vessel','tv','TV')}${s('vessel','helmet','Helmet')}${s('vessel','none','None')}</div>
  <div class="frow"><button type="button" class="btn ghost" id="ssvTry">Preview screensaver</button></div>
  <h3 class="sh3">Alerts and sound</h3>
  <div class="seg" style="margin:0 0 6px">${s('sound','true','Sound on')}${s('sound','false','Sound off')}</div>
