@@ -28,7 +28,7 @@ button{cursor:pointer}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 #space{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none;display:block}
 html{background:var(--bg)}body{background:transparent}
-</style></head><body><canvas id="space" aria-hidden="true"></canvas><div class="alertb" id="alertb" role="alert" aria-live="assertive"><span class="ui" id="alic"></span><div><b id="alt"></b><small id="als"></small></div><button type="button" class="btn ghost sm" id="alok">OK</button></div><div id="bot" class="bot" hidden><div class="bbub" id="bbub" role="status" aria-live="polite"><span id="bbt"></span><button type="button" class="bbx" id="bbx" aria-label="Hide message">×</button></div><button type="button" class="bbody" id="bbody" aria-label="Orbi bot. Tap for your next reminder"><span class="bflip" id="bflip"></span></button></div>
+</style></head><body><canvas id="space" aria-hidden="true"></canvas><div class="alertb" id="alertb" role="alert" aria-live="assertive"><span class="ui" id="alic"></span><div><b id="alt"></b><small id="als"></small></div><button type="button" class="btn ghost sm" id="alok">OK</button></div><div id="bot" class="bot" hidden><div class="bbub" id="bbub" role="status" aria-live="polite"><span id="bbt"></span><button type="button" class="bbx" id="bbx" aria-label="Hide message">×</button></div><button type="button" class="bbody" id="bbody" aria-label="Orbi bot. Tap for your next reminder"><span class="ear" aria-hidden="true"></span><span class="bflip" id="bflip"></span></button></div>
 
 <style>
 .app{max-width:760px;margin:0 auto;padding:calc(env(safe-area-inset-top) + 10px) 16px calc(96px + env(safe-area-inset-bottom))}
@@ -326,7 +326,9 @@ img.av{border-radius:50%;object-fit:cover;flex:none}
 .bot.wave .ar2{animation:bwave .3s ease-in-out 4 alternate}
 .bot .ey{transform-box:fill-box;transform-origin:center;animation:bblink 4.5s infinite}
 .bot .ant{animation:bant 1.6s ease-in-out infinite alternate}
-.bot.drag .bbody{cursor:grabbing}.bot.drag .bt{transform:rotate(-8deg)}
+.bot .ear{position:absolute;left:50%;top:-6px;width:10px;height:10px;margin-left:-5px;border-radius:50%;background:#34d399;box-shadow:0 0 0 0 rgba(52,211,153,.6);animation:mpulse2 1.4s infinite;display:none}.bot.listen .ear{display:block}.bot.heard .ear{background:#f472b6}
+@keyframes mpulse2{0%{box-shadow:0 0 0 0 rgba(52,211,153,.6)}70%{box-shadow:0 0 0 9px rgba(52,211,153,0)}100%{box-shadow:0 0 0 0 rgba(52,211,153,0)}}
+.bbody{position:relative}.bot.drag .bbody{cursor:grabbing}.bot.drag .bt{transform:rotate(-8deg)}
 @keyframes bleg{from{transform:rotate(22deg)}to{transform:rotate(-22deg)}}
 @keyframes barm{from{transform:rotate(18deg)}to{transform:rotate(-18deg)}}
 @keyframes bbob{from{transform:translateY(0)}to{transform:translateY(-2px)}}
@@ -1276,7 +1278,7 @@ document.addEventListener('click',e=>{
  if(g('#notesB')||g('#goNotes')){close();location.hash='notes';return}
  if(g('#themeB')){setTheme(isDay()?'night':'day');return}
  if(g('#homeEye')){homeHide=!homeHide;try{localStorage.setItem('alex-hh',homeHide?'1':'0')}catch(x){}render();return}
- if(b=g('[data-bot]')){const [k,v]=b.dataset.bot.split(':');BOT[k]=v==='true'?true:v==='false'?false:k==='evLead'?+v:v;if(k==='tone'){unlockAudio();setTimeout(()=>playTone(),50)}saveBot();botRender();const sc=$('#sheet').scrollTop;openSettings();$('#sheet').scrollTop=sc;return}
+ if(b=g('[data-bot]')){const [k,v]=b.dataset.bot.split(':');BOT[k]=v==='true'?true:v==='false'?false:k==='evLead'?+v:v;if(k==='wake'){if(BOT.wake)wakeStart(true);else wakeStop()}if(k==='tone'){unlockAudio();setTimeout(()=>playTone(),50)}saveBot();botRender();const sc=$('#sheet').scrollTop;openSettings();$('#sheet').scrollTop=sc;return}
  if(g('#botChat')){close();setTimeout(openChat,250);return}
  if(g('#alTest')){unlockAudio();close();setTimeout(()=>fireAlert({title:'Test alert',sub:'This is how class reminders will look and sound.',col:'#22c3e6',say:'This is a test alert. Your classes will sound like this.'}),250);return}
  if(g('#botTry')){close();setTimeout(()=>{if(!BOT.on){BOT.on=true;saveBot();botRender()}botHush();botNext()},250);return}
@@ -1338,8 +1340,8 @@ const VIEWS=['home','documents','finance','calendar','notes'];
 function route(){const h=location.hash.slice(1);view=VIEWS.includes(h)?h:'home';render();window.scrollTo(0,0)}
 window.addEventListener('hashchange',route);
 /* ---------- Orbi bot ---------- */
-const BOTDEF={on:true,name:'Bolt',look:'robot',color:'#8b5cf6',speed:'normal',talk:'normal',topics:{cls:1,pay:1,ev:1,doc:1,iou:1,tips:1},custom:[],sound:true,tone:'chime',voice:true,evLead:15};
-let BOT=(()=>{try{const o=JSON.parse(localStorage.getItem('orbi-bot')||'{}');return{...BOTDEF,...o,topics:{...BOTDEF.topics,...(o.topics||{})},custom:Array.isArray(o.custom)?o.custom:[]}}catch(e){return{...BOTDEF}}})();
+const BOTDEF={on:true,wake:false,name:'Orbi',look:'robot',color:'#8b5cf6',speed:'normal',talk:'normal',topics:{cls:1,pay:1,ev:1,doc:1,iou:1,tips:1},custom:[],sound:true,tone:'chime',voice:true,evLead:15};
+let BOT=(()=>{try{const o=JSON.parse(localStorage.getItem('orbi-bot')||'{}');if(!o.name||o.name==='Bolt')o.name='Orbi';return{...BOTDEF,...o,topics:{...BOTDEF.topics,...(o.topics||{})},custom:Array.isArray(o.custom)?o.custom:[]}}catch(e){return{...BOTDEF}}})();
 const saveBot=()=>{try{localStorage.setItem('orbi-bot',JSON.stringify(BOT))}catch(e){}};
 const BOTCOL=['#8b5cf6','#3b82f6','#10b981','#f59e0b','#ef4444','#ec4899','#64748b'];
 function botSVG(){const c=BOT.color,l=BOT.look,dk='rgba(0,0,0,.28)';
@@ -1436,11 +1438,11 @@ function openChat(){lastFocus=document.activeElement;unlockAudio();if(!CHAT.leng
  document.querySelectorAll('[data-chip]').forEach(b=>b.onclick=()=>ask(b.dataset.chip));if($('#micb'))$('#micb').onclick=listen;setTimeout(()=>$('#chi')&&$('#chi').focus(),80)}
 function drawChat(){const l=$('#chatl');if(!l)return;l.innerHTML=CHAT.slice(-30).map(m=>`<div class="cm ${m.me?'me':'bt'}">${m.me?esc(m.t):m.h}</div>`).join('');l.scrollTop=l.scrollHeight}
 async function ask(q){CHAT.push({me:1,t:q});drawChat();let r;try{r=await botBrain(q)}catch(e){r='Sorry, something went wrong. Try saying it another way.'}CHAT.push({me:0,h:r});drawChat();const d=document.createElement('div');d.innerHTML=r;speakOut(d.textContent)}
-function listen(){const b=$('#micb');if(!SR||!b)return;if(REC){try{REC.stop()}catch(e){}return}try{speechSynthesis&&speechSynthesis.cancel()}catch(e){}
+function listen(){const b=$('#micb');if(!SR||!b)return;if(REC){try{REC.stop()}catch(e){}return}WPAUSE=true;try{WREC&&WREC.abort()}catch(e){}WREC=null;try{speechSynthesis&&speechSynthesis.cancel()}catch(e){}
  try{REC=new SR();REC.lang='en-PH';REC.interimResults=true;REC.maxAlternatives=1;let fin='';
   REC.onresult=e=>{let t='';for(const r of e.results){t+=r[0].transcript;if(r.isFinal)fin=t}$('#chi').value=t};
   REC.onerror=e=>{CHAT.push({me:0,h:e.error==='not-allowed'||e.error==='service-not-allowed'?'I can’t hear you because microphone access is blocked here. Type instead, or allow the microphone for this site.':'I didn’t catch that. Tap the mic and try again.'});drawChat()};
-  REC.onend=()=>{b.classList.remove('rec');REC=null;const v=($('#chi')||{}).value;if(v&&v.trim()){$('#chi').value='';ask(v.trim())}};
+  REC.onend=()=>{b.classList.remove('rec');REC=null;WPAUSE=false;if(BOT.wake)setTimeout(wakeStart,400);const v=($('#chi')||{}).value;if(v&&v.trim()){$('#chi').value='';ask(v.trim())}};
   REC.start();b.classList.add('rec')}catch(e){REC=null;CHAT.push({me:0,h:'Voice isn’t available here. Type instead.'});drawChat()}}
 // parsing helpers
 const MON=['jan','feb','mar','apr','may','jun','jul','aug','sep','oct','nov','dec'];
@@ -1458,7 +1460,7 @@ async function botBrain(raw){const s=' '+raw.toLowerCase().replace(/[’']/g,"'"
  const TIMEP=/\b(at|by|@)\s*\d{1,2}(:\d{2})?\s*(a\.?m\.?|p\.?m\.?|am|pm)?|\b\d{1,2}(:\d{2})?\s*(am|pm)\b|\bnoon\b|\bmidnight\b/g,DATEP=/\b(on\s+)?(today|tonight|tomorrow|tmrw|bukas|next\s+\w+day|(on\s+)?(sun|mon|tues?|wed(nes)?|thu(rs)?|fri|sat(ur)?)(day)?|(jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\.?\s+\d{1,2}|\d{1,2}\s+(jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*|\d{1,2}\/\d{1,2})\b/g;
  if(/^\s*(hi|hello|hey|yo|good (morning|afternoon|evening)|kumusta)\b/.test(s))return `Hi ${nm}! What can I do for you?`;
  if(/\b(thank|thanks|salamat|ty)\b/.test(s))return 'You’re welcome! 😊';
- if(/\bhelp|what can you do\b/.test(s))return `I can:<br>• Tell you your <b>next class</b> or <b>today’s schedule</b><br>• <b>Remind you</b>: “Remind me to check papers at 4pm”, “in 20 minutes”, “tomorrow at 7am”<br>• <b>Add a class</b>: “Add class English on Tue Thu at 1pm to 2pm room 12”<br>• <b>Add an event</b>: “Add event Faculty meeting on Friday at 3pm”<br>• Tell you <b>payments due</b> or your <b>total money</b><br>• <b>Open</b> Finance, Documents, Calendar or Notes<br>• Turn the <b>sound</b> on or off`;
+ if(/\bhelp|what can you do\b/.test(s))return `I can:<br>• Tell you your <b>next class</b> or <b>today’s schedule</b><br>• <b>Remind you</b>: “Remind me to check papers at 4pm”, “in 20 minutes”, “tomorrow at 7am”<br>• <b>Add a class</b>: “Add class English on Tue Thu at 1pm to 2pm room 12”<br>• <b>Add an event</b>: “Add event Faculty meeting on Friday at 3pm”<br>• Tell you <b>payments due</b> or your <b>total money</b><br>• <b>Open</b> Finance, Documents, Calendar or Notes<br>• Turn the <b>sound</b> on or off<br><br>Tip: turn on <b>Hey ${esc(BOT.name)}</b> in Settings and just say my name first.`;
  if(/\b(mute|be quiet|sound off|turn off (the )?sound|stop talking)\b/.test(s)){BOT.sound=false;BOT.voice=false;saveBot();try{speechSynthesis.cancel()}catch(e){}return 'Okay, I’ll keep quiet. Alerts will still pop up on screen.'}
  if(/\b(unmute|sound on|turn on (the )?sound|talk again)\b/.test(s)){BOT.sound=true;BOT.voice=true;saveBot();playTone();return 'Sound is back on!'}
  const op=/\b(open|go to|show)\s+(finance|money|documents?|docs|calendar|notes|home|classes|schedule)\b/.exec(s);if(op){const k=op[2];if(/class|schedule/.test(k)){calTab='classes';location.hash='#calendar';render()}else location.hash='#'+({money:'finance',docs:'documents',document:'documents'}[k]||k);return `Opening ${esc(k)}.`}
@@ -1493,6 +1495,24 @@ async function botBrain(raw){const s=' '+raw.toLowerCase().replace(/[’']/g,"'"
  if(/\b(time|oras)\b/.test(s))return `It’s <b>${new Date().toLocaleTimeString('en-PH',{hour:'numeric',minute:'2-digit'})}</b>.`;
  if(/\b(who are you|your name)\b/.test(s))return `I’m <b>${esc(BOT.name)}</b>, your Orbi helper. 🤖`;
  return `Hmm, I didn’t get that. Try “What’s my next class?”, “Remind me to call Mom at 7pm” or “Help”.`}
+/* ---------- hands-free wake word ---------- */
+let WREC=null,WON=false,WAIT=0,WPAUSE=false;
+const wakeNames=()=>{const n=(BOT.name||'Orbi').toLowerCase();return [...new Set([n,'orbi','orby','orbie','orbit','hey orbi'])]};
+function wakeSet(on){const el=$('#bot');if(el)el.classList.toggle('listen',!!on)}
+function wakeStop(){WON=false;try{WREC&&WREC.abort()}catch(e){}WREC=null;wakeSet(false)}
+function wakeStart(fromTap){if(!SR||!BOT.wake||WPAUSE)return;if(WREC)return;WON=true;
+ try{const r=new SR();WREC=r;r.lang='en-PH';r.continuous=true;r.interimResults=false;
+  r.onresult=e=>{if(window.speechSynthesis&&speechSynthesis.speaking)return;for(let i=e.resultIndex;i<e.results.length;i++){if(!e.results[i].isFinal)continue;const t=e.results[i][0].transcript.trim();const low=t.toLowerCase();
+    if(Date.now()<WAIT){WAIT=0;$('#bot').classList.remove('heard');handleVoice(t);continue}
+    const nm=wakeNames().find(n=>new RegExp('\\b'+n.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'\\b').test(low));if(!nm)continue;
+    const cmd=t.slice(low.indexOf(nm)+nm.length).replace(/^[\s,.!?]+/,'').trim();
+    if(cmd.length>2)handleVoice(cmd);else{WAIT=Date.now()+9000;$('#bot').classList.add('heard');botHush();botSay({text:'Yes? I’m listening…',noAct:true,speak:true},4000);setTimeout(()=>$('#bot').classList.remove('heard'),9000)}}};
+  r.onerror=e=>{if(e.error==='not-allowed'||e.error==='service-not-allowed'){BOT.wake=false;saveBot();wakeStop();botHush();botSay({text:`I can’t use the microphone here, so “Hey ${esc(BOT.name)}” is off. You can still type to me: hold me for a moment.`,noAct:true},8000)}};
+  r.onend=()=>{WREC=null;if(WON&&BOT.wake&&!WPAUSE)setTimeout(()=>{if(!document.hidden)wakeStart()},400);else wakeSet(false)};
+  r.start();wakeSet(true);if(fromTap){botHush();botSay({text:`I’m listening! Say “Hey ${esc(BOT.name)}” and then what you need.`,noAct:true,speak:true},6000)}}catch(e){WREC=null;wakeSet(false)}}
+async function handleVoice(q){let r;try{r=await botBrain(q)}catch(e){r='Sorry, I didn’t get that.'}CHAT.push({me:1,t:q},{me:0,h:r});drawChat();botHush();botSay({text:r,noAct:true,speak:true},Math.max(6000,r.length*60))}
+document.addEventListener('pointerdown',()=>{if(BOT.wake&&!WREC&&!WPAUSE)wakeStart()},{capture:true});
+document.addEventListener('visibilitychange',()=>{if(document.hidden){try{WREC&&WREC.stop()}catch(e){}}else if(BOT.wake)setTimeout(wakeStart,500)});
 function botSettingsHTML(){const s=(k,v,l)=>`<button data-bot="${k}:${v}" class="${String(BOT[k])===String(v)?'on':''}">${l}</button>`;
  return `<h3 class="sh3">Orbi bot</h3>
  <div class="seg" style="margin:0 0 10px">${s('on','true','On')}${s('on','false','Off')}</div>
@@ -1503,6 +1523,8 @@ function botSettingsHTML(){const s=(k,v,l)=>`<button data-bot="${k}:${v}" class=
  <p class="hint" style="margin:10px 0 4px">How often it talks</p><div class="seg" style="margin:0">${s('talk','often','Often')}${s('talk','normal','Normal')}${s('talk','rare','Rarely')}</div>
  <p class="hint" style="margin:10px 0 4px">What it reminds you about</p><div class="bchk">${[['cls','Classes'],['pay','Payments'],['ev','Events'],['doc','Document expiry'],['iou','Money owed to you'],['tips','Tips']].map(([k,l])=>`<label><input type="checkbox" data-bottopic="${k}" ${BOT.topics[k]?'checked':''}>${l}</label>`).join('')}</div>
  <label class="fl" style="margin-top:10px"><span>Your own messages (one per line)</span><textarea id="botCustom" rows="3" placeholder="e.g. Drink water!&#10;No milk tea this week">${esc(BOT.custom.join('\n'))}</textarea></label>
+ <p class="hint" style="margin:10px 0 4px">Hands-free: say “Hey ${esc(BOT.name)}”</p><div class="seg" style="margin:0">${s('wake','true','On')}${s('wake','false','Off')}</div>
+ <p class="hint" style="margin:4px 0 0">${SR?`When it’s on, say “Hey ${esc(BOT.name)}, what’s my next class?” while Orbi is open. A small light on ${esc(BOT.name)}’s head means it’s listening.`:'Voice isn’t available in this browser.'}</p>
  <div class="frow"><button type="button" class="btn ghost" id="botTry">Say something now</button><button type="button" class="btn ghost" id="botChat">🎤 Talk to ${esc(BOT.name)}</button></div>
  <h3 class="sh3">Alerts and sound</h3>
  <div class="seg" style="margin:0 0 6px">${s('sound','true','Sound on')}${s('sound','false','Sound off')}</div>
@@ -1511,7 +1533,7 @@ function botSettingsHTML(){const s=(k,v,l)=>`<button data-bot="${k}:${v}" class=
  <p class="hint" style="margin:10px 0 4px">Remind me before events with a time</p><div class="seg" style="margin:0">${s('evLead','0','On time')}${s('evLead','15','15 min')}${s('evLead','30','30 min')}${s('evLead','60','1 hour')}</div>
  <div class="frow"><button type="button" class="btn ghost" id="alTest">Test the alert</button></div>
  <p class="hint">Classes use the reminder time set on each class. Alerts ring while Orbi is open on screen. For alerts when it’s closed, ask Claude to add your classes to your phone’s calendar.</p>`}
-function bindBotSettings(){const n=$('#botName'),c=$('#botCustom');if(n)n.oninput=()=>{BOT.name=n.value.trim()||'Bolt';saveBot();botRender()};if(c)c.oninput=()=>{BOT.custom=c.value.split('\n').map(s=>s.trim()).filter(Boolean).slice(0,30);saveBot()};
+function bindBotSettings(){const n=$('#botName'),c=$('#botCustom');if(n)n.oninput=()=>{BOT.name=n.value.trim()||'Orbi';saveBot();botRender()};if(c)c.oninput=()=>{BOT.custom=c.value.split('\n').map(s=>s.trim()).filter(Boolean).slice(0,30);saveBot()};
  document.querySelectorAll('[data-bottopic]').forEach(x=>x.onchange=()=>{BOT.topics[x.dataset.bottopic]=x.checked?1:0;saveBot()})}
 (()=>{const cv=document.getElementById('space');if(!cv||!cv.getContext)return;const cx=cv.getContext('2d');const RM=matchMedia('(prefers-reduced-motion: reduce)');
  let W=0,H=0,dpr=1,stars=[],shoot=null,t0=performance.now(),last=0,raf=0,nextShoot=4000;
