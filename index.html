@@ -382,6 +382,15 @@ body.zen .bbub{font-size:16px}
 .zface{position:fixed;inset:0;z-index:27;display:flex;align-items:center;justify-content:center;pointer-events:none;opacity:0;transition:opacity .9s ease;padding:calc(env(safe-area-inset-top) + 34vh) 4vw 8vh}
 body.zen.face .zface{opacity:1}
 body.zen.face #bot{opacity:0!important;pointer-events:none}
+body.zen.face .zclock{opacity:0!important}
+body.zen.face .zface{padding:calc(env(safe-area-inset-top) + 5vh) 4vw calc(env(safe-area-inset-bottom) + 9vh)!important}
+body.zen.face .zface svg{width:min(94vw,100%)!important}
+#ffeat,#fscr{transition:opacity .6s ease}
+#fscr text{font-family:'Nunito',ui-rounded,system-ui,sans-serif;font-weight:900;fill:#7dd3fc}
+#fscr .s2{font-family:'Plus Jakarta Sans',system-ui,sans-serif;font-weight:700;fill:#a5f3fc;opacity:.85}
+#fscr .s3{font-family:'Plus Jakarta Sans',system-ui,sans-serif;font-weight:800;fill:#f9a8d4;letter-spacing:3px}
+#fscrc{transition:opacity .35s ease}
+.zface .scan{animation:fscan 3s linear infinite}@keyframes fscan{from{transform:translateY(0)}to{transform:translateY(8px)}}
 .zface svg{width:min(92vw,100%);height:100%;max-height:100%;overflow:visible;animation:fbob 4s ease-in-out infinite;filter:drop-shadow(0 24px 50px rgba(0,0,0,.45))}
 @keyframes fbob{0%,100%{transform:translateY(0) rotate(-1.5deg)}50%{transform:translateY(-10px) rotate(1.5deg)}}
 .zface .eyes{transition:transform .45s cubic-bezier(.3,1.4,.4,1)}
@@ -393,7 +402,7 @@ body.zen.face #bot{opacity:0!important;pointer-events:none}
 .zface .zzf{font:800 34px/1 system-ui;fill:#c4b5fd}.zface .zzf tspan{animation:bzz 2.4s ease-in-out infinite}
 .zface .blush{transition:opacity .4s}
 body.zen.face .zclock .zt{font-size:clamp(64px,13vmin,150px)}
-@media(orientation:landscape){.zface{padding:6vh 4vw 8vh 44vw}body.zen.face .zclock{left:4vw;top:50%;transform:translateY(-50%);width:40vw}body.zen.face .zclock .zt{font-size:clamp(64px,15vmin,170px)}.zface svg{width:100%}}
+@media(orientation:landscape){body:not(.face) .zface{padding:6vh 4vw 8vh 44vw}.zface{padding:6vh 4vw 8vh 44vw}body.zen.face .zclock{left:4vw;top:50%;transform:translateY(-50%);width:40vw}body.zen.face .zclock .zt{font-size:clamp(64px,15vmin,170px)}.zface svg{width:100%}}
 @media(prefers-reduced-motion:reduce){.zface svg{animation:none}}
 .zenhint{white-space:nowrap;position:fixed;left:50%;bottom:calc(26px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:29;font-size:13px;font-weight:600;color:rgba(255,255,255,.55);letter-spacing:.02em;pointer-events:none;opacity:0;transition:opacity 1s}
 body.zen .zenhint{opacity:1!important;filter:none!important}
@@ -1729,14 +1738,26 @@ function playOK(){return BOT.on&&+BOT.idle>0&&!PLAY.on&&!document.querySelector(
 function enterPlay(){if(!playOK())return;PLAY.on=true;PLAY.swallow=true;botHush();document.body.classList.add('zen');document.body.classList.toggle('face',BOT.ssv==='face');if(BOT.ssv==='face')faceStart();$('#bot').classList.remove('walk');BS.mode='play';PLAY.tx=innerWidth/2-30;PLAY.ty=innerHeight/2-40;PLAY.next=performance.now()+1500;PLAY.sleepAt=performance.now()+4*60e3;robo('chirp');zclock();
  try{wakeStop&&0}catch(e){}}
 /* ---------- big face screensaver ---------- */
-const FACE={ex:'normal',next:0,gnext:0,blinkAt:0,sleepAt:0};
+const FACE={ex:'normal',next:0,gnext:0,blinkAt:0,sleepAt:0,scrAt:0,scr:null};
+const fsx=s=>esc(String(s||''));
+function scrLines(t,max){const w=String(t).split(/\s+/);const L=[''];w.forEach(x=>{const cur=L[L.length-1];if((cur+' '+x).trim().length<=max)L[L.length-1]=(cur+' '+x).trim();else L.push(x)});if(L.length>2){L.length=2;L[1]=L[1].slice(0,max-1)+'…'}return L.map(x=>x.length>max?x.slice(0,max-1)+'…':x)}
+function scrItems(){const n=new Date();const out=[{k:'time'}];const nx=nextClass();if(nx&&days(nx.d)<=1){const ms=nx.st-n;out.push({lab:ms<=0?'CLASS NOW':'NEXT CLASS',title:nx.o.name,sub:(days(nx.d)?'Tomorrow ':'')+fmtT(nx.o.time)+(ms>0&&!days(nx.d)?' · '+relMin(ms):'')+(nx.o.room?' · '+nx.o.room:'')})}
+ const nm=n.getHours()*60+n.getMinutes();occ(today(),addDays(today(),3)).filter(x=>!x.paid&&!x.got&&(days(x.d)>0||!x.time||hm(x.time)>=nm)).slice(0,3).forEach(x=>out.push({lab:x.pay?'PAYMENT DUE':x.c==='docs'?'DOCUMENT':'REMINDER',title:x.title,sub:(days(x.d)===0?'Today':days(x.d)===1?'Tomorrow':x.d.toLocaleDateString('en-PH',{weekday:'short',month:'short',day:'numeric'}))+(x.time?' · '+fmtT(x.time):'')+(x.amt?' · '+peso(x.amt):'')}));
+ if(out.length===1)out.push({lab:'ALL CLEAR',title:'Nothing coming up',sub:'Enjoy your day! ✨'});return out}
+function drawScr(it){const c=$('#fscrc');if(!c)return;const n=new Date();c.style.opacity=0;setTimeout(()=>{
+ if(it.k==='time'){const H=n.getHours(),M=n.getMinutes();c.innerHTML=`<text x="200" y="182" text-anchor="middle" font-size="84">${(H%12)||12}:${String(M).padStart(2,'0')}</text><text class="s3" x="200" y="118" text-anchor="middle" font-size="15">${H<12?'GOOD MORNING':H<18?'GOOD AFTERNOON':'GOOD EVENING'}</text><text class="s2" x="200" y="218" text-anchor="middle" font-size="19">${fsx(n.toLocaleDateString('en-PH',{weekday:'long',month:'short',day:'numeric'}))}</text>`}
+ else{const L=scrLines(it.title,15);const mx=Math.max(...L.map(l=>l.length));const big=Math.min(L.length>1?34:42,Math.floor(240/(mx*.6)));c.innerHTML=`<text class="s3" x="200" y="${L.length>1?118:128}" text-anchor="middle" font-size="15">${fsx(it.lab)}</text>${L.map((l,i)=>`<text x="200" y="${(L.length>1?158:172)+i*38}" text-anchor="middle" font-size="${big}">${fsx(l)}</text>`).join('')}<text class="s2" x="200" y="${L.length>1?232:212}" text-anchor="middle" font-size="16">${fsx(String(it.sub||'').slice(0,34))}</text>`}
+ c.style.opacity=1},it.first?0:350)}
+function scrStart(now){const items=scrItems();FACE.scr={items,i:0,until:now+6500};$('#ffeat').style.opacity=0;$('#fscr').setAttribute('opacity',1);$('#fzz').setAttribute('opacity',0);$('#fblush').setAttribute('opacity',0);drawScr({...items[0],first:1});robo('chirp')}
+function scrTick(now){const s=FACE.scr;if(now<s.until)return;s.i++;if(s.i>=s.items.length){FACE.scr=null;$('#fscr').setAttribute('opacity',0);$('#ffeat').style.opacity=1;FACE.scrAt=now+5*60e3;FACE.next=now+400;setFace(now>FACE.sleepAt+60e3?'sleep':now>FACE.sleepAt?'sleepy':'happy');robo('bloop');return}
+ const it=s.items[s.i];s.until=now+(it.k==='time'?6500:5500);drawScr(it);robo('blip'==='x'?0:'chirp')}
 function faceSVG(){const c=BOT.color;return `<svg viewBox="-20 -70 440 400" role="img" aria-label="Orbi's face"><defs><linearGradient id="fgl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".3"/><stop offset="1" stop-color="#000" stop-opacity=".15"/></linearGradient><radialGradient id="fvg" cx=".5" cy=".3" r=".8"><stop offset="0" stop-color="#241a3f"/><stop offset="1" stop-color="#0d0a18"/></radialGradient></defs>
  <line x1="200" y1="40" x2="200" y2="-30" stroke="#cfc6f5" stroke-width="10" stroke-linecap="round"/><circle cx="200" cy="-40" r="18" fill="#f472b6"><animate attributeName="opacity" values="1;.55;1" dur="1.6s" repeatCount="indefinite"/></circle>
  <rect x="-8" y="120" width="30" height="90" rx="15" fill="${c}"/><rect x="378" y="120" width="30" height="90" rx="15" fill="${c}"/>
  <rect x="10" y="30" width="380" height="270" rx="90" fill="${c}"/><rect x="10" y="30" width="380" height="270" rx="90" fill="url(#fgl)"/>
  <rect x="50" y="80" width="300" height="170" rx="70" fill="url(#fvg)"/><rect x="72" y="92" width="120" height="22" rx="11" fill="#fff" opacity=".12"/>
  <g class="blush" id="fblush" opacity="0"><ellipse cx="95" cy="205" rx="24" ry="12" fill="#f472b6" opacity=".55"/><ellipse cx="305" cy="205" rx="24" ry="12" fill="#f472b6" opacity=".55"/></g>
- <g transform="translate(200 165) scale(1.32) translate(-200 -165)"><g class="eyes" id="feyes"><g class="eyeL" id="feL"></g><g class="eyeR" id="feR"></g></g></g><g transform="translate(200 216) scale(1.25) translate(-200 -216)"><g id="fmouth"></g></g><text class="zzf" id="fzz" x="330" y="40" opacity="0"><tspan>z</tspan><tspan dx="6" dy="-14" style="animation-delay:.6s">z</tspan><tspan dx="6" dy="-14" style="animation-delay:1.2s">z</tspan></text></svg>`}
+ <g id="ffeat"><g transform="translate(200 165) scale(1.32) translate(-200 -165)"><g class="eyes" id="feyes"><g class="eyeL" id="feL"></g><g class="eyeR" id="feR"></g></g></g><g transform="translate(200 216) scale(1.25) translate(-200 -216)"><g id="fmouth"></g></g></g><g id="fscr" opacity="0"><clipPath id="fclip"><rect x="50" y="80" width="300" height="170" rx="70"/></clipPath><g clip-path="url(#fclip)"><g id="fscrc"></g><g class="scan" opacity=".12"><rect x="50" y="80" width="300" height="3" fill="#7dd3fc"/><rect x="50" y="88" width="300" height="3" fill="#7dd3fc"/><rect x="50" y="96" width="300" height="3" fill="#7dd3fc"/><rect x="50" y="104" width="300" height="3" fill="#7dd3fc"/><rect x="50" y="112" width="300" height="3" fill="#7dd3fc"/><rect x="50" y="120" width="300" height="3" fill="#7dd3fc"/><rect x="50" y="128" width="300" height="3" fill="#7dd3fc"/><rect x="50" y="136" width="300" height="3" fill="#7dd3fc"/><rect x="50" y="144" width="300" height="3" fill="#7dd3fc"/><rect x="50" y="152" width="300" height="3" fill="#7dd3fc"/><rect x="50" y="160" width="300" height="3" fill="#7dd3fc"/><rect x="50" y="168" width="300" height="3" fill="#7dd3fc"/><rect x="50" y="176" width="300" height="3" fill="#7dd3fc"/><rect x="50" y="184" width="300" height="3" fill="#7dd3fc"/><rect x="50" y="192" width="300" height="3" fill="#7dd3fc"/><rect x="50" y="200" width="300" height="3" fill="#7dd3fc"/><rect x="50" y="208" width="300" height="3" fill="#7dd3fc"/><rect x="50" y="216" width="300" height="3" fill="#7dd3fc"/><rect x="50" y="224" width="300" height="3" fill="#7dd3fc"/><rect x="50" y="232" width="300" height="3" fill="#7dd3fc"/><rect x="50" y="240" width="300" height="3" fill="#7dd3fc"/><rect x="50" y="248" width="300" height="3" fill="#7dd3fc"/></g></g></g><text class="zzf" id="fzz" x="330" y="40" opacity="0"><tspan>z</tspan><tspan dx="6" dy="-14" style="animation-delay:.6s">z</tspan><tspan dx="6" dy="-14" style="animation-delay:1.2s">z</tspan></text></svg>`}
 const FEYE={normal:(x,y)=>`<rect x="${x-20}" y="${y-30}" width="40" height="60" rx="20" fill="#7dd3fc"/><circle cx="${x-7}" cy="${y-14}" r="7" fill="#fff" opacity=".85"/>`,
  happy:(x,y)=>`<path d="M${x-26} ${y+8} Q${x} ${y-26} ${x+26} ${y+8}" stroke="#7dd3fc" stroke-width="12" fill="none" stroke-linecap="round"/>`,
  sleepy:(x,y)=>`<rect x="${x-22}" y="${y-2}" width="44" height="16" rx="8" fill="#7dd3fc"/><path d="M${x-28} ${y-6} L${x+28} ${y-2}" stroke="#0d0a18" stroke-width="8" stroke-linecap="round"/>`,
@@ -1754,8 +1775,8 @@ const FMOUTH={line:`<rect x="184" y="212" width="32" height="8" rx="4" fill="#7d
 const FACES={normal:['normal','normal','line'],happy:['happy','happy','smile'],wink:['normal','happy','smile'],heart:['heart','heart','smile'],star:['star','star','grin'],dizzy:['dizzy','dizzy','wavy'],surprised:['big','big','o'],silly:['sqL','sqR','tongue'],sleepy:['sleepy','sleepy','small'],sleep:['closed','closed','small']};
 function setFace(name){const f=FACES[name]||FACES.normal;FACE.ex=name;const L=$('#feL'),Rr=$('#feR'),M=$('#fmouth');if(!L)return;L.innerHTML=FEYE[f[0]](150,160);Rr.innerHTML=FEYE[f[1]](250,160);M.innerHTML=FMOUTH[f[2]];
  $('#fblush').setAttribute('opacity',/happy|heart|wink|silly|star/.test(name)?1:0);$('#fzz').setAttribute('opacity',name==='sleep'||name==='sleepy'?1:0)}
-function faceStart(){const z=$('#zface');z.innerHTML=faceSVG();setFace('happy');const n=performance.now();FACE.next=n+1800;FACE.gnext=n+800;FACE.blinkAt=n+2500;FACE.sleepAt=n+3*60e3}
-function faceTick(now){const z=$('#zface');if(!z.firstChild)return;
+function faceStart(){const z=$('#zface');z.innerHTML=faceSVG();setFace('happy');const n=performance.now();FACE.scr=null;FACE.scrAt=n+20000;FACE.next=n+1800;FACE.gnext=n+800;FACE.blinkAt=n+2500;FACE.sleepAt=n+3*60e3}
+function faceTick(now){const z=$('#zface');if(!z.firstChild)return;if(FACE.scr){scrTick(now);return}if(now>FACE.scrAt){scrStart(now);return}
  if(now>FACE.sleepAt+60e3){if(FACE.ex!=='sleep'){setFace('sleep');robo('yawn');$('#feyes').style.transform=''}return}
  if(now>FACE.sleepAt){if(FACE.ex!=='sleepy'){setFace('sleepy');robo('yawn')}if(now>FACE.gnext){FACE.gnext=now+2500;$('#feyes').style.transform=`translate(${(Math.random()*16-8).toFixed(0)}px,6px)`}return}
  if(now>FACE.gnext&&/normal|wink|happy/.test(FACE.ex)){FACE.gnext=now+900+Math.random()*2200;const dx=(Math.random()*2-1)*22,dy=(Math.random()*2-1)*12;$('#feyes').style.transform=Math.random()<.25?'':`translate(${dx.toFixed(0)}px,${dy.toFixed(0)}px)`}
@@ -1822,7 +1843,7 @@ function botSettingsHTML(){const s=(k,v,l)=>`<button data-bot="${k}:${v}" class=
  <p class="hint" style="margin:10px 0 4px">Funny robot sounds</p><div class="seg" style="margin:0">${s('sfx','true','On')}${s('sfx','false','Off')}</div>
  <p class="hint" style="margin:10px 0 4px">Play mode when you leave the screen alone</p><div class="seg" style="margin:0">${s('idle','0','Off')}${s('idle','60','1 min')}${s('idle','180','3 min')}${s('idle','300','5 min')}</div>
  <p class="hint" style="margin:10px 0 4px">Screensaver style</p><div class="seg" style="margin:0">${s('ssv','fly','Flying '+esc(BOT.name))}${s('ssv','face','Big face')}</div>
- <p class="hint" style="margin:4px 0 0">Everything fades away except the clock. ${esc(BOT.name)} flies around the stars, or shows a big face that looks around and makes funny faces. Touch the screen to come back.</p>
+ <p class="hint" style="margin:4px 0 0">Flying: the clock stays and ${esc(BOT.name)} flies around the stars. Big face: only ${esc(BOT.name)}’s face, making funny faces, and every 5 minutes its face turns into a screen showing the time and your reminders. Touch the screen to come back.</p>
  <div class="frow"><button type="button" class="btn ghost" id="ssvTry">Preview screensaver</button></div>
  <h3 class="sh3">Alerts and sound</h3>
  <div class="seg" style="margin:0 0 6px">${s('sound','true','Sound on')}${s('sound','false','Sound off')}</div>
