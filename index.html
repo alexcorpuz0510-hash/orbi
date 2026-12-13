@@ -28,7 +28,7 @@ button{cursor:pointer}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 #space{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none;display:block}
 html{background:var(--bg)}body{background:transparent}
-</style></head><body><canvas id="space" aria-hidden="true"></canvas><div class="alertb" id="alertb" role="alert" aria-live="assertive"><span class="ui" id="alic"></span><div><b id="alt"></b><small id="als"></small></div><button type="button" class="btn ghost sm" id="alok">OK</button></div><div class="zclock" id="zclock" aria-hidden="true"><div class="zt" id="zt"></div><div class="zd" id="zd"></div><div class="zn" id="zn"></div></div><div class="zenhint" id="zenhint">Touch anywhere to come back</div><div id="bot" class="bot" hidden><div class="bbub" id="bbub" role="status" aria-live="polite"><span id="bbt"></span><button type="button" class="bbx" id="bbx" aria-label="Hide message">×</button></div><button type="button" class="bbody" id="bbody" aria-label="Orbi bot. Tap for your next reminder"><span class="ear" aria-hidden="true"></span><span class="zz" aria-hidden="true">z z</span><span class="bflip" id="bflip"></span></button></div>
+</style></head><body><canvas id="space" aria-hidden="true"></canvas><div class="alertb" id="alertb" role="alert" aria-live="assertive"><span class="ui" id="alic"></span><div><b id="alt"></b><small id="als"></small></div><button type="button" class="btn ghost sm" id="alok">OK</button></div><div class="zclock" id="zclock" aria-hidden="true"><div class="zt" id="zt"></div><div class="zd" id="zd"></div><div class="zn" id="zn"></div></div><div class="zface" id="zface" aria-hidden="true"></div><div class="zenhint" id="zenhint">Touch anywhere to come back</div><div id="bot" class="bot" hidden><div class="bbub" id="bbub" role="status" aria-live="polite"><span id="bbt"></span><button type="button" class="bbx" id="bbx" aria-label="Hide message">×</button></div><button type="button" class="bbody" id="bbody" aria-label="Orbi bot. Tap for your next reminder"><span class="ear" aria-hidden="true"></span><span class="zz" aria-hidden="true">z z</span><span class="bflip" id="bflip"></span></button></div>
 
 <style>
 .app{max-width:760px;margin:0 auto;padding:calc(env(safe-area-inset-top) + 10px) 16px calc(96px + env(safe-area-inset-bottom))}
@@ -347,8 +347,8 @@ img.av{border-radius:50%;object-fit:cover;flex:none}
 .bchk{display:flex;flex-wrap:wrap;gap:8px 16px;margin:4px 0}.bchk label{display:flex;align-items:center;gap:6px;font-size:14px}
 @media(prefers-reduced-motion:reduce){.bot *{animation:none!important}}
 /* play mode */
-body>*:not(#space):not(#bot):not(#alertb):not(#zenhint):not(#zclock):not(script):not(style){transition:opacity .9s ease,filter .9s ease}
-body.zen>*:not(#space):not(#bot):not(#alertb):not(#zenhint):not(#zclock):not(script):not(style){opacity:0!important;pointer-events:none!important;filter:blur(6px)}
+body>*:not(#space):not(#bot):not(#alertb):not(#zenhint):not(#zclock):not(#zface):not(script):not(style){transition:opacity .9s ease,filter .9s ease}
+body.zen>*:not(#space):not(#bot):not(#alertb):not(#zenhint):not(#zclock):not(#zface):not(script):not(style){opacity:0!important;pointer-events:none!important;filter:blur(6px)}
 body.zen{cursor:pointer}
 body.zen #bot{z-index:30}
 .bot.spin .bflip svg{animation:bspin .9s cubic-bezier(.4,1.4,.5,1)}.bot.flip .bflip svg{animation:bflip 1s ease-in-out}.bot.dance .bt{animation:bdance .35s ease-in-out 6 alternate!important}
@@ -379,6 +379,22 @@ body.zen .zclock{opacity:1;transform:translate(-50%,0)}
 body.zen .bot .bbody{width:124px;height:148px}
 .bot .bbody{transition:width .8s cubic-bezier(.3,1.3,.4,1),height .8s cubic-bezier(.3,1.3,.4,1)}
 body.zen .bbub{font-size:16px}
+.zface{position:fixed;inset:0;z-index:27;display:flex;align-items:center;justify-content:center;pointer-events:none;opacity:0;transition:opacity .9s ease;padding:calc(env(safe-area-inset-top) + 34vh) 4vw 8vh}
+body.zen.face .zface{opacity:1}
+body.zen.face #bot{opacity:0!important;pointer-events:none}
+.zface svg{width:min(92vw,100%);height:100%;max-height:100%;overflow:visible;animation:fbob 4s ease-in-out infinite;filter:drop-shadow(0 24px 50px rgba(0,0,0,.45))}
+@keyframes fbob{0%,100%{transform:translateY(0) rotate(-1.5deg)}50%{transform:translateY(-10px) rotate(1.5deg)}}
+.zface .eyes{transition:transform .45s cubic-bezier(.3,1.4,.4,1)}
+.zface .eyeL,.zface .eyeR{transform-box:fill-box;transform-origin:center}
+.zface.blink .eyeL,.zface.blink .eyeR{animation:fblink .22s ease-in-out}
+@keyframes fblink{50%{transform:scaleY(.08)}}
+.zface .ex{transform-box:fill-box;transform-origin:center;animation:fpop .35s cubic-bezier(.3,1.6,.4,1)}
+@keyframes fpop{from{transform:scale(.4);opacity:0}to{transform:none;opacity:1}}
+.zface .zzf{font:800 34px/1 system-ui;fill:#c4b5fd}.zface .zzf tspan{animation:bzz 2.4s ease-in-out infinite}
+.zface .blush{transition:opacity .4s}
+body.zen.face .zclock .zt{font-size:clamp(64px,13vmin,150px)}
+@media(orientation:landscape){.zface{padding:6vh 4vw 8vh 44vw}body.zen.face .zclock{left:4vw;top:50%;transform:translateY(-50%);width:40vw}body.zen.face .zclock .zt{font-size:clamp(64px,15vmin,170px)}.zface svg{width:100%}}
+@media(prefers-reduced-motion:reduce){.zface svg{animation:none}}
 .zenhint{white-space:nowrap;position:fixed;left:50%;bottom:calc(26px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:29;font-size:13px;font-weight:600;color:rgba(255,255,255,.55);letter-spacing:.02em;pointer-events:none;opacity:0;transition:opacity 1s}
 body.zen .zenhint{opacity:1!important;filter:none!important}
 @media(prefers-reduced-motion:reduce){body.zen>*:not(#space):not(#bot):not(#alertb){filter:none}}
@@ -1419,6 +1435,7 @@ document.addEventListener('click',e=>{
  if(g('#homeEye')){homeHide=!homeHide;try{localStorage.setItem('alex-hh',homeHide?'1':'0')}catch(x){}render();return}
  if(b=g('[data-bot]')){const [k,v]=b.dataset.bot.split(':');BOT[k]=v==='true'?true:v==='false'?false:k==='evLead'||k==='idle'?+v:v;if(k==='wake'){if(BOT.wake)wakeStart(true);else wakeStop()}if(k==='tone'){unlockAudio();setTimeout(()=>playTone(),50)}if(k==='vstyle'){BOT.voice=v!=='off';unlockAudio();setTimeout(()=>{if(v==='robot')speakOut('Beep boop. I am '+BOT.name+'.');else if(v==='beeps')roboSpeak('Beep boop, I am '+BOT.name+'!')},80)}saveBot();botRender();const sc=$('#sheet').scrollTop;openSettings();$('#sheet').scrollTop=sc;return}
  if(g('#botChat')){close();setTimeout(openChat,250);return}
+ if(g('#ssvTry')){close();setTimeout(()=>{PLAY.last=Date.now();enterPlay()},450);return}
  if(g('#alTest')){unlockAudio();close();setTimeout(()=>fireAlert({title:'Test alert',sub:'This is how class reminders will look and sound.',col:'#22c3e6',say:'This is a test alert. Your classes will sound like this.'}),250);return}
  if(g('#botTry')){close();setTimeout(()=>{if(!BOT.on){BOT.on=true;saveBot();botRender()}botHush();botNext()},250);return}
  if(g('[data-cfnew]')){openCatForm();return}
@@ -1507,7 +1524,7 @@ window.addEventListener('hashchange',route);
  const kick=()=>{const a=document.querySelector('nav a.on');if(a!==prev&&prev&&!RM()){pill.classList.add('go');setTimeout(()=>pill.classList.remove('go'),260)}prev=a;until=performance.now()+420;if(!raf)raf=requestAnimationFrame(track)};
  new MutationObserver(kick).observe(document.querySelector('.navbar'),{subtree:true,attributes:true,attributeFilter:['class']});addEventListener('resize',kick);setTimeout(kick,300)})();
 /* ---------- Orbi bot ---------- */
-const BOTDEF={on:true,wake:false,sfx:true,idle:60,vstyle:'beeps',name:'Orbi',look:'robot',color:'#8b5cf6',speed:'normal',talk:'normal',topics:{cls:1,pay:1,ev:1,doc:1,iou:1,tips:1},custom:[],sound:true,tone:'chime',voice:true,evLead:15};
+const BOTDEF={on:true,wake:false,sfx:true,idle:60,vstyle:'beeps',ssv:'fly',name:'Orbi',look:'robot',color:'#8b5cf6',speed:'normal',talk:'normal',topics:{cls:1,pay:1,ev:1,doc:1,iou:1,tips:1},custom:[],sound:true,tone:'chime',voice:true,evLead:15};
 let BOT=(()=>{try{const o=JSON.parse(localStorage.getItem('orbi-bot')||'{}');if(!o.name||o.name==='Bolt')o.name='Orbi';return{...BOTDEF,...o,topics:{...BOTDEF.topics,...(o.topics||{})},custom:Array.isArray(o.custom)?o.custom:[]}}catch(e){return{...BOTDEF}}})();
 const saveBot=()=>{try{localStorage.setItem('orbi-bot',JSON.stringify(BOT))}catch(e){}};
 const BOTCOL=['#8b5cf6','#3b82f6','#10b981','#f59e0b','#ef4444','#ec4899','#64748b'];
@@ -1584,7 +1601,7 @@ function playTone(kind){if(!BOT.sound)return;unlockAudio();const a=ACX;if(!a)ret
  else if(kind==='beep'){[0,.28,.56].forEach(s=>note(880,s,.18,'square',.08))}
  else{[[659,0],[784,.16],[988,.32],[1319,.5]].forEach(([f,s])=>{note(f,s,1.1,'sine',.2);note(f*2,s,.4,'sine',.04)})}}
 let VOICES=[];const loadV=()=>{try{VOICES=speechSynthesis.getVoices()}catch(e){}};if(window.speechSynthesis){loadV();speechSynthesis.onvoiceschanged=loadV}
-function speakOut(text,already){if(!BOT.voice||!text||BOT.vstyle==='off')return;if(BOT.vstyle!=='robot'){if(!already)roboSpeak(text);return}if(!window.speechSynthesis)return;try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text.replace(/₱/g,'pesos ').replace(/[\u{1F300}-\u{1FAFF}\u2600-\u27BF]/gu,'').replace(/\s+/g,' '));const rv=VOICES.find(v=>/zarvox|trinoids|ralph|fred|robot/i.test(v.name));const v=rv||VOICES.find(v=>/en-PH/i.test(v.lang))||VOICES.find(v=>/^en/i.test(v.lang));if(v)u.voice=v;u.rate=rv?1:.92;u.pitch=rv?1:.1;speechSynthesis.speak(u)}catch(e){}}
+function speakOut(text,already){if(!BOT.voice||!text||BOT.vstyle==='off')return;if(BOT.vstyle!=='robot'){if(!already)roboSpeak(text);return}if(!window.speechSynthesis)return;try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text.replace(/₱/g,'pesos ').replace(/[\u{1F300}-\u{1FAFF}\u2600-\u27BF]/gu,'').replace(/\s+/g,' '));const rv=VOICES.find(v=>/zarvox|trinoids|ralph|fred|robot/i.test(v.name));const v=rv||VOICES.find(v=>/en-PH/i.test(v.lang))||VOICES.find(v=>/^en/i.test(v.lang));if(v)u.voice=v;u.rate=1.12;u.pitch=rv?1.7:1.9;speechSynthesis.speak(u)}catch(e){}}
 let ALT=0;function fireAlert({title,sub,col,say,go}){if(PLAY.on)exitPlay();const b=$('#alertb');$('#alt').textContent=title;$('#als').textContent=sub||'';b.style.setProperty('--cc',col||'var(--acc)');$('#alic').innerHTML=ICN.book;$('#alic').style.setProperty('--tc',col||'var(--acc)');b.dataset.go=go||'';b.classList.add('on');playTone();clearTimeout(ALT);ALT=setTimeout(()=>b.classList.remove('on'),45000);
  if(BOT.on&&!$('#bot').hidden){botHush();botSay({text:esc(say||title),go,speak:true,noAct:true},9000)}else speakOut(say||title);
  try{if(window.Notification&&Notification.permission==='granted'&&document.hidden)new Notification(title,{body:sub||'',icon:'icons/icon-192.png'})}catch(e){}}
@@ -1688,7 +1705,7 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden){try{WREC&&
 function robo(kind,len){if(!BOT.sfx||!BOT.sound)return;const a=ACX;if(!a||a.state!=='running')return;const t0=a.currentTime+.01;
  const tone=(f1,f2,s,d,type='square',v=.05)=>{const o=a.createOscillator(),g=a.createGain(),fl=a.createBiquadFilter();fl.type='lowpass';fl.frequency.value=2600;o.type=type;o.frequency.setValueAtTime(f1,t0+s);o.frequency.exponentialRampToValueAtTime(Math.max(40,f2),t0+s+d);g.gain.setValueAtTime(0,t0+s);g.gain.linearRampToValueAtTime(v,t0+s+.012);g.gain.exponentialRampToValueAtTime(.0006,t0+s+d);o.connect(fl);fl.connect(g);g.connect(a.destination);o.start(t0+s);o.stop(t0+s+d+.03)};
  const r=(a1,b1)=>a1+Math.random()*(b1-a1);
- if(kind==='babble'){let s=0;const L=len||.6;while(s<L){const f=r(900,1700),d=r(.05,.09);tone(f*.9,f*r(1.1,1.4),s,d,'sine',.07);s+=d+r(.02,.05)}}
+ if(kind==='babble'){let s=0;const L=len||.6;while(s<L){const f=r(1300,2300),d=r(.05,.09);tone(f*.9,f*r(1.1,1.4),s,d,'sine',.07);s+=d+r(.02,.05)}}
  else if(kind==='giggle'){[0,.08,.16,.24,.32].forEach((s,i)=>tone(1300+i*90,1900+i*120,s,.06,'sine',.08))}
  else if(kind==='wheee'){tone(700,2600,0,.55,'sine',.08);tone(1400,4200,0,.55,'sine',.02)}
  else if(kind==='boing'){tone(500,1100,0,.12,'sine',.08);tone(1100,700,.12,.18,'sine',.06)}
@@ -1698,19 +1715,53 @@ function robo(kind,len){if(!BOT.sfx||!BOT.sound)return;const a=ACX;if(!a||a.stat
  else if(kind==='tada'){[[1046,0],[1318,.09],[1568,.18],[2093,.3]].forEach(([f,s])=>tone(f,f*1.02,s,.2,'sine',.08))}
  else if(kind==='spin'){tone(800,2400,0,.35,'sine',.07);tone(2400,1200,.35,.25,'sine',.06)}}
 function blip(ch,when){const a=ACX;if(!a||a.state!=='running'||!BOT.sound)return;const c=(ch||'a').toLowerCase();if(!/[a-z0-9]/.test(c))return;const t0=(when||a.currentTime)+.005;
- const base=880+((c.charCodeAt(0)*37)%12)*70;const vow='aeiouy'.includes(c);const d=vow?.085:.055;const o=a.createOscillator(),o2=a.createOscillator(),g=a.createGain(),f=a.createBiquadFilter();
+ const base=1250+((c.charCodeAt(0)*37)%12)*85;const vow='aeiouy'.includes(c);const d=vow?.07:.045;const o=a.createOscillator(),o2=a.createOscillator(),g=a.createGain(),f=a.createBiquadFilter();
  o.type='sine';o2.type='triangle';o.frequency.setValueAtTime(base*.9,t0);o.frequency.exponentialRampToValueAtTime(base*(vow?1.35:1.12),t0+d*.6);o.frequency.exponentialRampToValueAtTime(base*(vow?1.2:1.02),t0+d);o2.frequency.setValueAtTime(base*2,t0);o2.frequency.exponentialRampToValueAtTime(base*2.4,t0+d);
  f.type='lowpass';f.frequency.value=4200;f.Q.value=3;g.gain.setValueAtTime(0,t0);g.gain.linearRampToValueAtTime(.07,t0+.006);g.gain.exponentialRampToValueAtTime(.025,t0+d*.6);g.gain.exponentialRampToValueAtTime(.0004,t0+d);
  const g2=a.createGain();g2.gain.value=.18;o2.disconnect&&0;
  o.connect(f);o2.connect(g2);g2.connect(f);f.connect(g);g.connect(a.destination);o.start(t0);o2.start(t0);o.stop(t0+d+.02);o2.stop(t0+d+.02)}
 function roboSpeak(text){if(!BOT.sfx&&BOT.vstyle!=='beeps')return;unlockAudio();const a=ACX;if(!a||a.state!=='running')return;let t=a.currentTime+.02;const s=text.replace(/₱/g,'P').slice(0,90);
- for(let i=0;i<s.length;i+=2){const ch=s[i];if(/[.,!?;:…]/.test(ch)){t+=.13;continue}if(ch===' '){t+=.035;continue}blip(ch,t);t+=.07}}
+ for(let i=0;i<s.length;i+=2){const ch=s[i];if(/[.,!?;:…]/.test(ch)){t+=.13;continue}if(ch===' '){t+=.035;continue}blip(ch,t);t+=.06}}
 /* ---------- play mode (idle screensaver) ---------- */
 const PLAY={on:false,last:Date.now(),tx:0,ty:0,vx:0,vy:0,next:0,trick:0,sleepAt:0,swallow:false};
 const PLAYLINES=['Wheee! 🚀','Beep boop! Just floating around…','Is anyone there? 👀','I’m a little star ✨','Zoom zoom!','Space is so big…','I could do this all day!','Boop! 🤖','La la la 🎵','Catching stardust…','Look, no hands!','Doing my space dance 💃'];
 function playOK(){return BOT.on&&+BOT.idle>0&&!PLAY.on&&!document.querySelector('.ov.on,.addm.on')&&$('#fv').hidden&&!document.querySelector('.lock:not([hidden])')&&!(document.activeElement&&document.activeElement.matches('input,textarea,select'))&&!$('#alertb').classList.contains('on')}
-function enterPlay(){if(!playOK())return;PLAY.on=true;PLAY.swallow=true;botHush();document.body.classList.add('zen');$('#bot').classList.remove('walk');BS.mode='play';PLAY.tx=innerWidth/2-30;PLAY.ty=innerHeight/2-40;PLAY.next=performance.now()+1500;PLAY.sleepAt=performance.now()+4*60e3;robo('chirp');zclock();
+function enterPlay(){if(!playOK())return;PLAY.on=true;PLAY.swallow=true;botHush();document.body.classList.add('zen');document.body.classList.toggle('face',BOT.ssv==='face');if(BOT.ssv==='face')faceStart();$('#bot').classList.remove('walk');BS.mode='play';PLAY.tx=innerWidth/2-30;PLAY.ty=innerHeight/2-40;PLAY.next=performance.now()+1500;PLAY.sleepAt=performance.now()+4*60e3;robo('chirp');zclock();
  try{wakeStop&&0}catch(e){}}
+/* ---------- big face screensaver ---------- */
+const FACE={ex:'normal',next:0,gnext:0,blinkAt:0,sleepAt:0};
+function faceSVG(){const c=BOT.color;return `<svg viewBox="-20 -70 440 400" role="img" aria-label="Orbi's face"><defs><linearGradient id="fgl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".3"/><stop offset="1" stop-color="#000" stop-opacity=".15"/></linearGradient><radialGradient id="fvg" cx=".5" cy=".3" r=".8"><stop offset="0" stop-color="#241a3f"/><stop offset="1" stop-color="#0d0a18"/></radialGradient></defs>
+ <line x1="200" y1="40" x2="200" y2="-30" stroke="#cfc6f5" stroke-width="10" stroke-linecap="round"/><circle cx="200" cy="-40" r="18" fill="#f472b6"><animate attributeName="opacity" values="1;.55;1" dur="1.6s" repeatCount="indefinite"/></circle>
+ <rect x="-8" y="120" width="30" height="90" rx="15" fill="${c}"/><rect x="378" y="120" width="30" height="90" rx="15" fill="${c}"/>
+ <rect x="10" y="30" width="380" height="270" rx="90" fill="${c}"/><rect x="10" y="30" width="380" height="270" rx="90" fill="url(#fgl)"/>
+ <rect x="50" y="80" width="300" height="170" rx="70" fill="url(#fvg)"/><rect x="72" y="92" width="120" height="22" rx="11" fill="#fff" opacity=".12"/>
+ <g class="blush" id="fblush" opacity="0"><ellipse cx="95" cy="205" rx="24" ry="12" fill="#f472b6" opacity=".55"/><ellipse cx="305" cy="205" rx="24" ry="12" fill="#f472b6" opacity=".55"/></g>
+ <g transform="translate(200 165) scale(1.32) translate(-200 -165)"><g class="eyes" id="feyes"><g class="eyeL" id="feL"></g><g class="eyeR" id="feR"></g></g></g><g transform="translate(200 216) scale(1.25) translate(-200 -216)"><g id="fmouth"></g></g><text class="zzf" id="fzz" x="330" y="40" opacity="0"><tspan>z</tspan><tspan dx="6" dy="-14" style="animation-delay:.6s">z</tspan><tspan dx="6" dy="-14" style="animation-delay:1.2s">z</tspan></text></svg>`}
+const FEYE={normal:(x,y)=>`<rect x="${x-20}" y="${y-30}" width="40" height="60" rx="20" fill="#7dd3fc"/><circle cx="${x-7}" cy="${y-14}" r="7" fill="#fff" opacity=".85"/>`,
+ happy:(x,y)=>`<path d="M${x-26} ${y+8} Q${x} ${y-26} ${x+26} ${y+8}" stroke="#7dd3fc" stroke-width="12" fill="none" stroke-linecap="round"/>`,
+ sleepy:(x,y)=>`<rect x="${x-22}" y="${y-2}" width="44" height="16" rx="8" fill="#7dd3fc"/><path d="M${x-28} ${y-6} L${x+28} ${y-2}" stroke="#0d0a18" stroke-width="8" stroke-linecap="round"/>`,
+ closed:(x,y)=>`<path d="M${x-26} ${y} Q${x} ${y+18} ${x+26} ${y}" stroke="#7dd3fc" stroke-width="10" fill="none" stroke-linecap="round"/>`,
+ heart:(x,y)=>`<path class="ex" d="M${x} ${y+26} C${x-46} ${y-4} ${x-24} ${y-40} ${x} ${y-16} C${x+24} ${y-40} ${x+46} ${y-4} ${x} ${y+26}Z" fill="#f472b6"/>`,
+ star:(x,y)=>{const p=[];for(let i=0;i<10;i++){const r=i%2?13:32,a=-Math.PI/2+i*Math.PI/5;p.push((x+r*Math.cos(a)).toFixed(1)+','+(y+r*Math.sin(a)).toFixed(1))}return `<polygon class="ex" points="${p.join(' ')}" fill="#fde047" stroke="#fde047" stroke-width="4" stroke-linejoin="round"/>`},
+ dizzy:(x,y)=>`<g class="ex" stroke="#7dd3fc" stroke-width="10" stroke-linecap="round"><path d="M${x-20} ${y-20} L${x+20} ${y+20}M${x+20} ${y-20} L${x-20} ${y+20}"/></g>`,
+ big:(x,y)=>`<circle class="ex" cx="${x}" cy="${y}" r="32" fill="#7dd3fc"/><circle cx="${x}" cy="${y}" r="13" fill="#0d0a18"/><circle cx="${x-10}" cy="${y-12}" r="7" fill="#fff"/>`,
+ sqL:(x,y)=>`<path class="ex" d="M${x-20} ${y-18} L${x+18} ${y} L${x-20} ${y+18}" stroke="#7dd3fc" stroke-width="11" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`,
+ sqR:(x,y)=>`<path class="ex" d="M${x+20} ${y-18} L${x-18} ${y} L${x+20} ${y+18}" stroke="#7dd3fc" stroke-width="11" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`};
+const FMOUTH={line:`<rect x="184" y="212" width="32" height="8" rx="4" fill="#7dd3fc"/>`,smile:`<path d="M170 206 Q200 236 230 206" stroke="#7dd3fc" stroke-width="9" fill="none" stroke-linecap="round"/>`,
+ o:`<ellipse class="ex" cx="200" cy="218" rx="13" ry="16" fill="#7dd3fc"/>`,small:`<ellipse cx="200" cy="218" rx="7" ry="6" fill="#7dd3fc"/>`,
+ tongue:`<path d="M168 204 Q200 238 232 204Z" fill="#7dd3fc"/><path class="ex" d="M192 218 Q200 240 214 220" fill="#f472b6"/>`,wavy:`<path d="M166 216 q8 -10 17 0 t17 0 t17 0 t17 0" stroke="#7dd3fc" stroke-width="8" fill="none" stroke-linecap="round"/>`,
+ grin:`<path d="M164 202 Q200 246 236 202Z" fill="#7dd3fc"/><rect x="178" y="203" width="44" height="8" rx="3" fill="#0d0a18" opacity=".5"/>`};
+const FACES={normal:['normal','normal','line'],happy:['happy','happy','smile'],wink:['normal','happy','smile'],heart:['heart','heart','smile'],star:['star','star','grin'],dizzy:['dizzy','dizzy','wavy'],surprised:['big','big','o'],silly:['sqL','sqR','tongue'],sleepy:['sleepy','sleepy','small'],sleep:['closed','closed','small']};
+function setFace(name){const f=FACES[name]||FACES.normal;FACE.ex=name;const L=$('#feL'),Rr=$('#feR'),M=$('#fmouth');if(!L)return;L.innerHTML=FEYE[f[0]](150,160);Rr.innerHTML=FEYE[f[1]](250,160);M.innerHTML=FMOUTH[f[2]];
+ $('#fblush').setAttribute('opacity',/happy|heart|wink|silly|star/.test(name)?1:0);$('#fzz').setAttribute('opacity',name==='sleep'||name==='sleepy'?1:0)}
+function faceStart(){const z=$('#zface');z.innerHTML=faceSVG();setFace('happy');const n=performance.now();FACE.next=n+1800;FACE.gnext=n+800;FACE.blinkAt=n+2500;FACE.sleepAt=n+3*60e3}
+function faceTick(now){const z=$('#zface');if(!z.firstChild)return;
+ if(now>FACE.sleepAt+60e3){if(FACE.ex!=='sleep'){setFace('sleep');robo('yawn');$('#feyes').style.transform=''}return}
+ if(now>FACE.sleepAt){if(FACE.ex!=='sleepy'){setFace('sleepy');robo('yawn')}if(now>FACE.gnext){FACE.gnext=now+2500;$('#feyes').style.transform=`translate(${(Math.random()*16-8).toFixed(0)}px,6px)`}return}
+ if(now>FACE.gnext&&/normal|wink|happy/.test(FACE.ex)){FACE.gnext=now+900+Math.random()*2200;const dx=(Math.random()*2-1)*22,dy=(Math.random()*2-1)*12;$('#feyes').style.transform=Math.random()<.25?'':`translate(${dx.toFixed(0)}px,${dy.toFixed(0)}px)`}
+ if(now>FACE.blinkAt&&FACE.ex==='normal'){FACE.blinkAt=now+2500+Math.random()*3500;z.classList.remove('blink');void z.offsetWidth;z.classList.add('blink');if(Math.random()<.3)setTimeout(()=>{z.classList.remove('blink');void z.offsetWidth;z.classList.add('blink')},300)}
+ if(now>FACE.next){const k=Math.random();let nm='normal';if(FACE.ex==='normal'){nm=k<.16?'happy':k<.3?'wink':k<.42?'heart':k<.54?'star':k<.65?'surprised':k<.76?'silly':k<.84?'dizzy':'normal'}
+  FACE.next=now+(nm==='normal'?2500+Math.random()*3000:1600+Math.random()*1400);if(nm!==FACE.ex){setFace(nm);if(nm!=='normal'){$('#feyes').style.transform='';robo({happy:'chirp',wink:'giggle',heart:'giggle',star:'tada',surprised:'boing',silly:'babble',dizzy:'spin'}[nm]||'chirp',.5)}}}}
 function zclock(){if(!PLAY.on)return;const n=new Date();const H=n.getHours(),M=n.getMinutes();const hs=String((H%12)||12),ms=String(M).padStart(2,'0');const key=hs+ms;if($('#zt').dataset.k!==key){$('#zt').dataset.k=key;let i=0;const dg=c=>`<span class="zg ${i++%2?'zl':'zk'}">${c}</span>`;$('#zt').innerHTML=`<span class="zrow">${[...hs].map(dg).join('')}<span class="zcol"><b></b><b></b></span>${[...ms].map(dg).join('')}</span><small>${H<12?'AM':'PM'}</small>`}
  $('#zd').textContent=n.toLocaleDateString('en-PH',{weekday:'long',month:'long',day:'numeric',year:'numeric'});
  const rows=[];const nx=nextClass();if(nx&&days(nx.d)<=1){const ms=nx.st-n;rows.push(`<span><i style="background:${clsCol(nx.o)}"></i>${ms<=0?'Now':'Next class'}: ${esc(nx.o.name)} · ${days(nx.d)===1?'tomorrow ':''}${fmtT(nx.o.time)}${ms>0&&days(nx.d)===0?' ('+relMin(ms)+')':''}</span>`)}
@@ -1718,8 +1769,8 @@ function zclock(){if(!PLAY.on)return;const n=new Date();const H=n.getHours(),M=n
  if(ev)rows.push(`<span><i style="background:${COL[ev.mod]||'var(--acc)'}"></i>${days(ev.d)?'Tomorrow':'Today'}: ${esc(ev.title)}${ev.time?' · '+fmtT(ev.time):''}${ev.amt?' · '+peso(ev.amt):''}</span>`);
  $('#zn').innerHTML=rows.join('')}
 setInterval(zclock,1000);
-function exitPlay(){if(!PLAY.on)return;PLAY.on=false;document.body.classList.remove('zen');const el=$('#bot');['spin','flip','dance','zzz'].forEach(c=>el.classList.remove(c));BS.mode='idle';BS.v=0;BS.until=performance.now()+800;PLAY.last=Date.now();robo('bloop');setTimeout(()=>{botSay({text:`Welcome back, <b>${esc(me().name||'friend')}</b>! 👋`,noAct:true,quiet:true},3500)},500)}
-function playTick(now,dt){const el=$('#bot');const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function exitPlay(){if(!PLAY.on)return;PLAY.on=false;document.body.classList.remove('zen');setTimeout(()=>{if(!PLAY.on){document.body.classList.remove('face');$('#zface').innerHTML=''}},900);const el=$('#bot');['spin','flip','dance','zzz'].forEach(c=>el.classList.remove(c));BS.mode='idle';BS.v=0;BS.until=performance.now()+800;PLAY.last=Date.now();robo('bloop');setTimeout(()=>{botSay({text:`Welcome back, <b>${esc(me().name||'friend')}</b>! 👋`,noAct:true,quiet:true},3500)},500)}
+function playTick(now,dt){if(BOT.ssv==='face'){faceTick(now);return}const el=$('#bot');const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
  if(now>PLAY.sleepAt&&!el.classList.contains('zzz')){el.classList.add('zzz');robo('yawn');botSay({text:'Getting sleepy… 😴',noAct:true,quiet:true},3000)}
  if(el.classList.contains('zzz')){PLAY.vx*=.95;PLAY.vy*=.95;BS.v=0;return}
  if(RM)return;
@@ -1770,7 +1821,9 @@ function botSettingsHTML(){const s=(k,v,l)=>`<button data-bot="${k}:${v}" class=
  <div class="frow"><button type="button" class="btn ghost" id="botTry">Say something now</button><button type="button" class="btn ghost" id="botChat">🎤 Talk to ${esc(BOT.name)}</button></div>
  <p class="hint" style="margin:10px 0 4px">Funny robot sounds</p><div class="seg" style="margin:0">${s('sfx','true','On')}${s('sfx','false','Off')}</div>
  <p class="hint" style="margin:10px 0 4px">Play mode when you leave the screen alone</p><div class="seg" style="margin:0">${s('idle','0','Off')}${s('idle','60','1 min')}${s('idle','180','3 min')}${s('idle','300','5 min')}</div>
- <p class="hint" style="margin:4px 0 0">Everything fades away and ${esc(BOT.name)} flies around the stars. Touch the screen to come back.</p>
+ <p class="hint" style="margin:10px 0 4px">Screensaver style</p><div class="seg" style="margin:0">${s('ssv','fly','Flying '+esc(BOT.name))}${s('ssv','face','Big face')}</div>
+ <p class="hint" style="margin:4px 0 0">Everything fades away except the clock. ${esc(BOT.name)} flies around the stars, or shows a big face that looks around and makes funny faces. Touch the screen to come back.</p>
+ <div class="frow"><button type="button" class="btn ghost" id="ssvTry">Preview screensaver</button></div>
  <h3 class="sh3">Alerts and sound</h3>
  <div class="seg" style="margin:0 0 6px">${s('sound','true','Sound on')}${s('sound','false','Sound off')}</div>
  <p class="hint" style="margin:10px 0 4px">Alert sound</p><div class="seg" style="margin:0">${s('tone','chime','Chime')}${s('tone','bell','School bell')}${s('tone','beep','Beep')}</div>
